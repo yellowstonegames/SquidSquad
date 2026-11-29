@@ -61,8 +61,8 @@ public class NoiseSelector implements INoise, ISerializersNeeded {
      */
     public NoiseSelector(NoiseSelector other) {
         this.highNoise = other.highNoise.copy();
-        this.highNoise = other.lowNoise.copy();
-        this.highNoise = other.selector.copy();
+        this.lowNoise = other.lowNoise.copy();
+        this.selector = other.selector.copy();
         this.threshold = other.threshold;
     }
 
