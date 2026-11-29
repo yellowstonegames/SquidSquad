@@ -74,6 +74,7 @@ public final class JsonGrid {
         registerLightingManagerRgb(json);
         registerVisionFramework(json);
         registerVisionFrameworkRgb(json);
+
 //        registerBasicHashNoise(json); // Cannot be serialized to JSON without IPointHash being serializable, too.
         registerBadgerNoise(json);
         registerBitNoise(json);
@@ -89,6 +90,8 @@ public final class JsonGrid {
         registerMutantNoiseWrapper(json);
         registerNoiseAdjustment(json);
         registerNoise(json);
+        registerNoiseCombiner(json);
+        registerNoiseSelector(json);
         registerNoiseWrapper(json);
         registerNoiseWrapperDetailed(json);
         registerOpenSimplex2(json);
@@ -1051,6 +1054,31 @@ public final class JsonGrid {
             public RadialNoiseWrapper read(Json json, JsonValue jsonData, Class type) {
                 if (jsonData == null || jsonData.isNull() || !jsonData.has("v")) return null;
                 return new RadialNoiseWrapper().stringDeserialize(jsonData.get("v").asString());
+            }
+        });
+    }
+
+    /**
+     * Registers NoiseCombiner with the given Json object, so NoiseCombiner can be written to and read from JSON.
+     * This is a simple combiner around NoiseCombiner's built-in {@link NoiseCombiner#stringSerialize()} and
+     * {@link NoiseCombiner#stringDeserialize(String)} methods.
+     *
+     * @param json a libGDX Json object that will have a serializer registered
+     */
+    public static void registerNoiseCombiner(Json json) {
+        json.addClassTag("NCmb", NoiseCombiner.class);
+        json.setSerializer(NoiseCombiner.class, new Json.Serializer<NoiseCombiner>() {
+            @Override
+            public void write(Json json, NoiseCombiner object, Class knownType) {
+                json.writeObjectStart(NoiseCombiner.class, knownType);
+                json.writeValue("v", object.stringSerialize());
+                json.writeObjectEnd();
+            }
+
+            @Override
+            public NoiseCombiner read(Json json, JsonValue jsonData, Class type) {
+                if (jsonData == null || jsonData.isNull() || !jsonData.has("v")) return null;
+                return new NoiseCombiner().stringDeserialize(jsonData.get("v").asString());
             }
         });
     }

@@ -588,6 +588,20 @@ public class JsonGridTest {
     }
 
     @Test
+    public void testNoiseCombiner() {
+        Json json = new Json(JsonWriter.OutputType.minimal);
+        JsonGrid.registerNoiseCombiner(json);
+        NoiseCombiner noise, noise2;
+        noise = new NoiseCombiner(new Noise(-2345, 0.1f, Noise.VALUE_FRACTAL, 3, 2.5f, 0.4f), new FoamplexNoise(123), Combiners.addClamped);
+        String data = json.toJson(noise);
+        System.out.println(data);
+        noise2 = json.fromJson(NoiseCombiner.class, data);
+        Assert.assertEquals(noise, noise2);
+        Assert.assertEquals(noise.getNoise(-123f, 0.4f, 0.625f, -1.12f), noise2.getNoise(-123f, 0.4f, 0.625f, -1.12f), Double.MIN_NORMAL);
+        System.out.println();
+    }
+
+    @Test
     public void testNoiseSelector() {
         Json json = new Json(JsonWriter.OutputType.minimal);
         JsonGrid.registerNoiseSelector(json);
