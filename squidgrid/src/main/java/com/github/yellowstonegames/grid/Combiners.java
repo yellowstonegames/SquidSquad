@@ -239,8 +239,27 @@ public final class Combiners {
      */
     public static final Combiner cosine = new Combiner("cosine", (x, y) -> TrigTools.cosSmootherTurns(x * y * 0.5f));
     /**
-     * A <a href="https://en.wikipedia.org/wiki/Smooth_maximum#LogSumExp">smooth max</a> function, LogSumExp.
+     * A <a href="https://en.wikipedia.org/wiki/Smooth_maximum#LogSumExp">smooth max</a> function, LogSumExp
+     * with alpha equal to 1.0 .
      */
-    public static final Combiner logSumExp = new Combiner("logSumExp", (x, y) -> RoughMath.logRough(RoughMath.expRough(x) + RoughMath.expRough(y)));
+    public static final Combiner logSumExp1 = new Combiner("logSumExp1.0", (x, y) -> RoughMath.logRough(RoughMath.expRough(x) + RoughMath.expRough(y)));
+    /**
+     * A <a href="https://en.wikipedia.org/wiki/Smooth_maximum#LogSumExp">smooth min</a> function, LogSumExp
+     * with alpha equal to -1.0 .
+     */
+    public static final Combiner logSumExp_1 = new Combiner("logSumExp-1.0", (x, y) -> -RoughMath.logRough(RoughMath.expRough(-x) + RoughMath.expRough(-y)));
+    /**
+     * Produces a <a href="https://en.wikipedia.org/wiki/Smooth_maximum#LogSumExp">smooth max</a> function
+     * using LogSumExp with the given alpha. If alpha is negative, this acts as a smooth minimum.
+     * There are existing constants for the cases where alpha is 1, {@link #logSumExp1} and -1, {@link #logSumExp_1}.
+     * If {@code alpha} has already been registered, this returns the existing Combiner that matches it. Otherwise,
+     * this registers a new Combiner using the name {@code "logSumExp" + alpha} .
+     */
+    public static Combiner logSumExp(final float alpha){
+        final String name = "logSumExp" + alpha;
+        Combiner existing = Combiners.get(name);
+        if(existing != null) return existing;
+        return new Combiner(name, (x, y) -> RoughMath.logRough(RoughMath.expRough(alpha * x) + RoughMath.expRough(alpha * y)) / alpha);
+    }
 
 }
