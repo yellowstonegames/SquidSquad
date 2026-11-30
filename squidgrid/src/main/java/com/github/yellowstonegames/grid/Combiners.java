@@ -203,6 +203,8 @@ public final class Combiners {
     public static final FloatFloatToFloatBiFunction minFunction = (a, b) -> Math.min(a, b);
     /**
      * Returns the minimum of the two arguments.
+     * @see #smoothMinUnit1 a smooth variant on min()
+     * @see #logSumExp_1 another smooth variant on min()
      */
     public static final Combiner min = new Combiner("min", minFunction);
 
@@ -212,6 +214,8 @@ public final class Combiners {
     public static final FloatFloatToFloatBiFunction maxFunction = (a, b) -> Math.max(a, b);
     /**
      * Returns the maximum of the two arguments.
+     * @see #smoothMaxUnit1 a smooth variant on max()
+     * @see #logSumExp1 another smooth variant on max()
      */
     public static final Combiner max = new Combiner("max", maxFunction);
 
@@ -244,6 +248,9 @@ public final class Combiners {
      * There are existing constants for the cases where alpha is 1, {@link #logSumExp1} and -1, {@link #logSumExp_1}.
      * If {@code alpha} has already been registered, this returns the existing Combiner that matches it. Otherwise,
      * this registers a new Combiner using the name {@code "logSumExp" + alpha} .
+     *
+     * @param alpha the alpha (or t) parameter for logSumExp, which may be negative to get a smooth min or positive for a smooth max
+     * @return a Combiner with the same alpha, if one already exists, or a new Combiner registered with the given alpha
      */
     public static Combiner logSumExp(final float alpha){
         final String name = "logSumExp" + alpha;
@@ -265,6 +272,7 @@ public final class Combiners {
      * this registers a new Combiner using the name {@code "smoothMaxUnit" + epsilon} .
      *
      * @param epsilon must be non-negative; if 0, this will be equivalent to {@link Math#max(float, float)}
+     * @return a Combiner with the same epsilon, if one already exists, or a new Combiner registered with the given epsilon
      */
     public static Combiner smoothMaxUnit(final float epsilon) {
         if (epsilon >= 0f) {
@@ -290,6 +298,7 @@ public final class Combiners {
      * this registers a new Combiner using the name {@code "smoothMinUnit" + epsilon} .
      *
      * @param epsilon must be non-negative; if 0, this will be equivalent to {@link Math#min(float, float)}
+     * @return a Combiner with the same epsilon, if one already exists, or a new Combiner registered with the given epsilon
      */
     public static Combiner smoothMinUnit(final float epsilon) {
         if (epsilon >= 0f) {
@@ -299,5 +308,23 @@ public final class Combiners {
             return new Combiner(name, (x, y) -> ((float) Math.sqrt((x - y) * (x - y) + epsilon) - x - y) * -0.5f);
         }
         throw new IllegalArgumentException("The given epsilon must be non-negative; it was " + epsilon);
+    }
+
+    /**
+     * Produces a Combiner that returns the negative result of {@code other}.
+     * That is, when other would produce 1f, this Combiner will produce -1f. When other would produce -0.4f, this
+     * will produce 0.4f, and so on.
+     * If {@code other} already has a registered negative, this returns the existing Combiner that matches it.
+     * Otherwise, this registers a new Combiner using the name {@code "-" + other.tag} .
+     *
+     * @param other a non-null existing Combiner
+     * @return a Combiner that returns the negative result of other, registered if it doesn't already exist
+     */
+    public static Combiner negate(final Combiner other){
+        final String name = "-" + other.tag;
+        Combiner existing = Combiners.get(name);
+        if(existing != null) return existing;
+        return new Combiner(name, (x, y) -> -other.applyAsFloat(x, y));
+
     }
 }
