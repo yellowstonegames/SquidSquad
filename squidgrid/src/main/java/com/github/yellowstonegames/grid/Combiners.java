@@ -158,37 +158,30 @@ public final class Combiners {
      * Adds its arguments and returns them, without further changes.
      */
     public static final FloatFloatToFloatBiFunction addFunction = (a, b) -> a + b;
-
     /**
      * Plain addition of the two arguments.
      */
     public static final Combiner add = new Combiner("add", addFunction);
-
     /**
      * Subtracts second from first and returns that, without further changes.
      */
     public static final FloatFloatToFloatBiFunction subtractFunction = (a, b) -> a - b;
-
     /**
      * Plain subtraction of the two arguments.
      */
     public static final Combiner subtract = new Combiner("subtract", subtractFunction);
-
     /**
      * Adds its arguments and clamps that if it exceeds the -1 to 1 range.
      */
     public static final FloatFloatToFloatBiFunction addClampedFunction = (a, b) -> Math.min(Math.max(a + b, -1), 1);
-
     /**
      * Adds its arguments and clamps them if they exceed the -1 to 1 range.
      */
     public static final Combiner addClamped = new Combiner("addClamped", addClampedFunction);
-
     /**
      * Subtracts second from first and clamps that if it exceeds the -1 to 1 range.
      */
     public static final FloatFloatToFloatBiFunction subtractClampedFunction = (a, b) -> Math.min(Math.max(a - b, -1), 1);
-
     /**
      * Subtracts second from first and clamps that if it exceeds the -1 to 1 range.
      */
@@ -198,7 +191,6 @@ public final class Combiners {
      * Averages the two arguments. Just adds first and second, then multiplies by 0.5f .
      */
     public static final Combiner average = new Combiner("average", (a, b) -> (a + b) * 0.5f);
-
     /**
      * Like {@link #average}, but subtracts instead of adding.
      * Subtracts second from first, then multiplies by 0.5f .
@@ -209,7 +201,6 @@ public final class Combiners {
      * Returns the minimum of the two arguments.
      */
     public static final FloatFloatToFloatBiFunction minFunction = (a, b) -> Math.min(a, b);
-
     /**
      * Returns the minimum of the two arguments.
      */
@@ -219,7 +210,6 @@ public final class Combiners {
      * Returns the maximum of the two arguments.
      */
     public static final FloatFloatToFloatBiFunction maxFunction = (a, b) -> Math.max(a, b);
-
     /**
      * Returns the maximum of the two arguments.
      */
@@ -229,7 +219,6 @@ public final class Combiners {
      * Range is from -1 to 1, but can only gradually approach -1, while this returns 1 when x and y are both 0.
      */
     public static final Combiner gaussian = new Combiner("gaussian", (x, y) -> 2 * RoughMath.expRough(-x * x - y * y) - 1);
-
     /**
      * Range is from -1 to 1; this returns -1 when x and y are both 0, and returns 1 when both x and y are 1 or -1.
      */
@@ -238,6 +227,7 @@ public final class Combiners {
      * Range is from -1 to 1; this returns 1 when x or y is 0, and returns -1 when both x and y are 1 or -1.
      */
     public static final Combiner cosine = new Combiner("cosine", (x, y) -> TrigTools.cosSmootherTurns(x * y * 0.5f));
+
     /**
      * A <a href="https://en.wikipedia.org/wiki/Smooth_maximum#LogSumExp">smooth max</a> function, LogSumExp
      * with alpha equal to 1.0 .
@@ -262,4 +252,27 @@ public final class Combiners {
         return new Combiner(name, (x, y) -> RoughMath.logRough(RoughMath.expRough(alpha * x) + RoughMath.expRough(alpha * y)) / alpha);
     }
 
+    /**
+     * A <a href="https://en.wikipedia.org/wiki/Smooth_maximum#Smooth_maximum_unit">smooth max</a> function,
+     * SmoothMaxUnit with epsilon equal to 1.0 .
+     */
+    public static final Combiner smoothMaxUnit1 = new Combiner("smoothMaxUnit1.0", (x, y) -> ((float)Math.sqrt((x - y) * (x - y) + 1f) + x + y) * 0.5f);
+    /**
+     * Produces a <a href="https://en.wikipedia.org/wiki/Smooth_maximum#Smooth_maximum_unit">smooth max</a> function
+     * using SmoothMaxUnit with the given epsilon. The epsilon must be non-negative.
+     * There is an existing constant for the case where epsilon is 1, {@link #smoothMaxUnit1}.
+     * If {@code epsilon} has already been registered, this returns the existing Combiner that matches it. Otherwise,
+     * this registers a new Combiner using the name {@code "smoothMaxUnit" + epsilon} .
+     *
+     * @param epsilon must be non-negative; if 0, this will be equivalent to {@link Math#max(float, float)}
+     */
+    public static Combiner smoothMaxUnit(final float epsilon) {
+        if (epsilon >= 0f) {
+            final String name = "smoothMaxUnit" + epsilon;
+            Combiner existing = Combiners.get(name);
+            if (existing != null) return existing;
+            return new Combiner(name, (x, y) -> ((float) Math.sqrt((x - y) * (x - y) + epsilon) + x + y) * 0.5f);
+        }
+        throw new IllegalArgumentException("The given epsilon must be non-negative; it was " + epsilon);
+    }
 }
