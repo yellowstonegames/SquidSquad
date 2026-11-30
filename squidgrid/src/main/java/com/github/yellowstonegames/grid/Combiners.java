@@ -220,6 +220,27 @@ public final class Combiners {
     public static final Combiner max = new Combiner("max", maxFunction);
 
     /**
+     * Returns {@code (x * y)}. The sign this produces is less predictable than for a Combiner like add or average.
+     */
+    public static final Combiner mul = new Combiner("mul", (x, y) -> x * y);
+    /**
+     * Returns {@code (x * 0.5f + 0.5f) * y}. This has a range of -1 to 1, inclusive. This uses x to shrink y.
+     */
+    public static final Combiner mulRemappedX = new Combiner("mulRemappedX", (x, y) -> (x * 0.5f + 0.5f) * y);
+    /**
+     * Returns {@code x * (y * 0.5f + 0.5f)}. This has a range of -1 to 1, inclusive. This uses y to shrink x.
+     */
+    public static final Combiner mulRemappedY = new Combiner("mulRemappedY", (x, y) -> x * (y * 0.5f + 0.5f));
+    /**
+     * Returns {@code (x * 0.5f + 0.5f) * (y * 0.5f + 0.5f)}. This has a range of 0 to 1, inclusive.
+     */
+    public static final Combiner mulRemappedXY = new Combiner("mulRemappedXY", (x, y) -> (x * 0.5f + 0.5f) * (y * 0.5f + 0.5f));
+    /**
+     * Returns {@code ((x * 0.5f + 0.5f) * (y * 0.5f + 0.5f) - 0.5f) * 2f}. This has a range of -1 to 1, inclusive.
+     */
+    public static final Combiner mulRemappedXYExpandedOut = new Combiner("mulRemappedXYExpandedOut", (x, y) -> ((x * 0.5f + 0.5f) * (y * 0.5f + 0.5f) - 0.5f) * 2f);
+
+    /**
      * Returns {@code Math.pow(x, y)}. In most cases this cannot be assumed to return usable results.
      * If x is negative, raising it to a y value like 0.5 doesn't produce a real number.
      */
