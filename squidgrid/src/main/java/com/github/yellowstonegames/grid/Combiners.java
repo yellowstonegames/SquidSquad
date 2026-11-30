@@ -275,4 +275,29 @@ public final class Combiners {
         }
         throw new IllegalArgumentException("The given epsilon must be non-negative; it was " + epsilon);
     }
+
+    /**
+     * A <a href="https://en.wikipedia.org/wiki/Smooth_maximum#Smooth_maximum_unit">smooth min</a> function,
+     * SmoothMaxUnit with epsilon equal to 1.0 and everything negated so it gets the min, rather than max.
+     */
+    public static final Combiner smoothMinUnit1 = new Combiner("smoothMinUnit1.0", (x, y) -> ((float)Math.sqrt((x - y) * (x - y) + 1f) - x - y) * -0.5f);
+    /**
+     * Produces a <a href="https://en.wikipedia.org/wiki/Smooth_maximum#Smooth_maximum_unit">smooth min</a> function
+     * using SmoothMaxUnit with the given epsilon and everything negated so it gets the min, rather than max.
+     * The epsilon must be non-negative.
+     * There is an existing constant for the case where epsilon is 1, {@link #smoothMinUnit1}.
+     * If {@code epsilon} has already been registered, this returns the existing Combiner that matches it. Otherwise,
+     * this registers a new Combiner using the name {@code "smoothMinUnit" + epsilon} .
+     *
+     * @param epsilon must be non-negative; if 0, this will be equivalent to {@link Math#min(float, float)}
+     */
+    public static Combiner smoothMinUnit(final float epsilon) {
+        if (epsilon >= 0f) {
+            final String name = "smoothMinUnit" + epsilon;
+            Combiner existing = Combiners.get(name);
+            if (existing != null) return existing;
+            return new Combiner(name, (x, y) -> ((float) Math.sqrt((x - y) * (x - y) + epsilon) - x - y) * -0.5f);
+        }
+        throw new IllegalArgumentException("The given epsilon must be non-negative; it was " + epsilon);
+    }
 }
