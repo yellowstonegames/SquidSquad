@@ -220,6 +220,28 @@ public final class Combiners {
     public static final Combiner max = new Combiner("max", maxFunction);
 
     /**
+     * Returns {@code Math.pow(x, y)}. In most cases this cannot be assumed to return usable results.
+     * If x is negative, raising it to a y value like 0.5 doesn't produce a real number.
+     */
+    public static final Combiner pow = new Combiner("pow", (x, y) -> (float)Math.pow(x, y));
+    /**
+     * Returns {@code Math.pow(x * 0.5f + 0.5f, y)}. This has a range of 0 to 1, inclusive.
+     */
+    public static final Combiner powRemappedX = new Combiner("powRemappedX", (x, y) -> (float)Math.pow(x * 0.5f + 0.5f, y));
+    /**
+     * Returns {@code Math.pow(x * 0.5f + 0.5f, y * 0.5f + 0.5f)}. This has a range of 0 to 1, inclusive.
+     */
+    public static final Combiner powRemappedXY = new Combiner("powRemappedXY", (x, y) -> (float)Math.pow(x * 0.5f + 0.5f, y * 0.5f + 0.5f));
+    /**
+     * Returns {@code (Math.pow(x * 0.5f + 0.5f, y) - 0.5f) * 2f)}. This has a range of -1 to 1, inclusive.
+     */
+    public static final Combiner powRemappedXExpandedOut = new Combiner("powRemappedXExpandedOut", (x, y) -> ((float)Math.pow(x * 0.5f + 0.5f, y) - 0.5f) * 2f);
+    /**
+     * Returns {@code (Math.pow(x * 0.5f + 0.5f, y * 0.5f + 0.5f) - 0.5f) * 2f)}. This has a range of -1 to 1, inclusive.
+     */
+    public static final Combiner powRemappedXYExpandedOut = new Combiner("powRemappedXYExpandedOut", (x, y) -> ((float)Math.pow(x * 0.5f + 0.5f, y * 0.5f + 0.5f) - 0.5f) * 2f);
+
+    /**
      * Range is from -1 to 1, but can only gradually approach -1, while this returns 1 when x and y are both 0.
      */
     public static final Combiner gaussian = new Combiner("gaussian", (x, y) -> 2 * RoughMath.expRough(-x * x - y * y) - 1);
@@ -325,6 +347,5 @@ public final class Combiners {
         Combiner existing = Combiners.get(name);
         if(existing != null) return existing;
         return new Combiner(name, (x, y) -> -other.applyAsFloat(x, y));
-
     }
 }
