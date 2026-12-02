@@ -19,6 +19,7 @@ package com.github.yellowstonegames.grid;
 import com.github.tommyettinger.digital.Interpolations;
 import com.github.tommyettinger.digital.Interpolations.InterpolationFunction;
 import com.github.tommyettinger.digital.Interpolations.Interpolator;
+import com.github.tommyettinger.digital.TrigTools;
 import com.github.yellowstonegames.core.ISerializersNeeded;
 import com.github.yellowstonegames.core.annotations.GwtIncompatible;
 
@@ -239,5 +240,35 @@ public class NoiseAdjustment implements INoise, ISerializersNeeded {
     @GwtIncompatible
     public List<Class<?>> getSerializersNeeded() {
         return Collections.singletonList(wrapped.getClass());
+    }
+
+    /**
+     * Defines some extra Interpolator instances that are mostly useful with NoiseAdjustment.
+     * The middle for these refers to noise results that are 0 before adjusting, and the ends are
+     * noise results that are either -1 or 1.
+     */
+    public static final class ExtraInterpolators {
+        /**
+         * An Interpolator that reaches its final value halfway through, then slowly drops back down to the start value.
+         */
+        public static final Interpolator middleHighEndsLow = new Interpolator("middleHighEndsLow", (a) -> TrigTools.sinSmootherTurns(a * 0.5f));
+        /**
+         * An Interpolator that starts and ends at its final value, dropping slowly to the start value in the middle.
+         */
+        public static final Interpolator middleLowEndsHigh= new Interpolator("middleLowEndsHigh", (a) -> 1f - TrigTools.sinSmootherTurns(a * 0.5f));
+        /**
+         * An Interpolator that suddenly reaches its final value halfway through, then rapidly drops back down to the start value.
+         */
+        public static final Interpolator middleSpike = new Interpolator("middleSpike", (a) -> {
+            if(a > 0.5f) a = 1f - a;
+            return 1f - TrigTools.cosSmootherTurns(a * 0.5f);
+        });
+        /**
+         * An Interpolator that starts and ends at its final value, dropping rapidly to the start value in the middle.
+         */
+        public static final Interpolator middleDrop = new Interpolator("middleDrop", (a) -> {
+            if(a > 0.5f) a = 1f - a;
+            return TrigTools.cosSmootherTurns(a * 0.5f);
+        });
     }
 }
