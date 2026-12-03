@@ -282,5 +282,30 @@ public class NoiseAdjustment implements INoise, ISerializersNeeded {
         public static Interpolator toPower(String newTag, InterpolationFunction existing, float power) {
             return new Interpolator(newTag, (a) -> (float)Math.pow(existing.apply(a), power));
         }
+
+        /**
+         * {@link #middleHighEndsLow} raised to the 2.0 power.
+         */
+        public static final Interpolator smoothMiddleHighEndsLow = toPower("smoothMiddleHighEndsLow", middleHighEndsLow.fn, 2f);
+        /**
+         * like {@link #smoothMiddleHighEndsLow}, but complemented so it starts high and drops smoothly.
+         */
+        public static final Interpolator smoothMiddleLowEndsHigh = new Interpolator("smoothMiddleLowEndsHigh",
+            (a) -> {
+                a = TrigTools.sinSmootherTurns(a * 0.5f);
+                return 1 - a * a;
+            });
+        /**
+         * {@link #middleSpike} raised to the 2.0 power.
+         */
+        public static final Interpolator thinMiddleSpike = toPower("thinMiddleSpike", middleSpike.fn, 2f);
+        /**
+         * Like {@link #thinMiddleSpike}, but complemented so it has a thin valley going down rather than a spike up.
+         */
+        public static final Interpolator thinMiddleDrop = new Interpolator("thinMiddleDrop", (a) -> {
+            if(a > 0.5f) a = 1f - a;
+            a = 1f - TrigTools.cosSmootherTurns(a * 0.5f);
+            return 1 - a * a;
+        });
     }
 }
