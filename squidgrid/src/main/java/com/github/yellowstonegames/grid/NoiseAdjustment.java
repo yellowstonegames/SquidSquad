@@ -270,5 +270,17 @@ public class NoiseAdjustment implements INoise, ISerializersNeeded {
             if(a > 0.5f) a = 1f - a;
             return TrigTools.cosSmootherTurns(a * 0.5f);
         });
+
+        /**
+         * Creates and registers a new Interpolator with the given {@code newTag}, based on an existing Interpolator
+         * raised to the given power.
+         * @param newTag the tag to register the new Interpolator with
+         * @param existing an existing InterpolationFunction; this can be an Interpolator's {@link Interpolator#fn}
+         * @param power the exponent to raise the output of {@code existing.fn.apply()} to.
+         * @return a newly-registered Interpolator with the given newTag
+         */
+        public static Interpolator toPower(String newTag, InterpolationFunction existing, float power) {
+            return new Interpolator(newTag, (a) -> (float)Math.pow(existing.apply(a), power));
+        }
     }
 }
