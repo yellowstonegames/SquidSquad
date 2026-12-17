@@ -25,7 +25,8 @@ import java.util.Arrays;
 import java.util.List;
 
 /**
- * Switches between two possible {@link INoise} objects based on the result of a third compared to a threshold.
+ * An {@link INoise} that switches between two possible INoise generators based on the result of a third compared to a
+ * threshold.
  */
 public class NoiseSelector implements INoise, ISerializersNeeded {
     public INoise highNoise;

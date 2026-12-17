@@ -20,7 +20,7 @@ import com.github.tommyettinger.digital.Base;
 import com.github.tommyettinger.digital.BitConversion;
 
 /**
- * Makes 2D through 6D value noise that effectively produces a random float result for every different set of arguments
+ * Makes 2D through 7D value noise that effectively produces a random float result for every different set of arguments
  * given to a {@link #getNoise} or {@link #getNoiseWithSeed} call.
  */
 public class WhiteNoise implements INoise {

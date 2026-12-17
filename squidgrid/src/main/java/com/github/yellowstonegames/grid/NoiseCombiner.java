@@ -28,7 +28,7 @@ import java.util.List;
  * This is not guaranteed to stay in the normal output range for noise unless the Combiner specifically limits its
  * outputs to the -1 to 1 range. Some do this by clamping, like {@link Combiners#addClamped}, which guarantees the
  * output will be in-range. Some use other ways, like {@link Combiners#average}, which only guarantees its output will
- * be in-range if both inputs are in-range.
+ * be in-range if both inputs are in-range. Some don't guarantee a range at all, like {@link Combiners#add}.
  */
 public class NoiseCombiner implements INoise, ISerializersNeeded {
     public INoise noiseA;
