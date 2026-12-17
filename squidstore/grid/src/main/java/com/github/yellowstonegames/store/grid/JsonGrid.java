@@ -1763,6 +1763,31 @@ public final class JsonGrid {
     }
 
     /**
+     * Registers ConstantNoise with the given Json object, so ConstantNoise can be written to and read from JSON.
+     * This is a simple wrapper around ConstantNoise's built-in {@link ConstantNoise#stringSerialize()} and
+     * {@link ConstantNoise#recreateFromString(String)} methods.
+     *
+     * @param json a libGDX Json object that will have a serializer registered
+     */
+    public static void registerConstantNoise(Json json) {
+        json.addClassTag("CnsN", ConstantNoise.class);
+        json.setSerializer(ConstantNoise.class, new Json.Serializer<ConstantNoise>() {
+            @Override
+            public void write(Json json, ConstantNoise object, Class knownType) {
+                json.writeObjectStart(ConstantNoise.class, knownType);
+                json.writeValue("v", object.stringSerialize());
+                json.writeObjectEnd();
+            }
+
+            @Override
+            public ConstantNoise read(Json json, JsonValue jsonData, Class type) {
+                if (jsonData == null || jsonData.isNull() || !jsonData.has("v")) return null;
+                return ConstantNoise.recreateFromString(jsonData.get("v").asString());
+            }
+        });
+    }
+
+    /**
      * Registers BitNoise with the given Json object, so BitNoise can be written to and read from JSON.
      * This is a simple wrapper around BitNoise's built-in {@link BitNoise#stringSerialize()} and
      * {@link BitNoise#recreateFromString(String)} methods.
