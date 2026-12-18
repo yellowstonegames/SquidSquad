@@ -48,13 +48,13 @@ public class BasicHashNoise implements INoise, ISerializersNeeded {
     }
 
     /**
-     * Gets the minimum dimension supported by this generator, which is 2.
+     * Gets the minimum dimension supported by this generator, which is 1.
      *
-     * @return the minimum supported dimension, 2
+     * @return the minimum supported dimension, 1
      */
     @Override
     public int getMinDimension() {
-        return 2;
+        return 1;
     }
 
     /**
@@ -161,7 +161,7 @@ public class BasicHashNoise implements INoise, ISerializersNeeded {
                 x0 = fastFloor(x),
                 y0 = fastFloor(y);
         final float xf = x - x0, yf = y - y0;
-        
+
         int s = (int) seed;
         x = xf * xf * xf * (xf * (xf * 6.0f - 15.0f) + 9.999998f);
         y = yf * yf * yf * (yf * (yf * 6.0f - 15.0f) + 9.999998f);

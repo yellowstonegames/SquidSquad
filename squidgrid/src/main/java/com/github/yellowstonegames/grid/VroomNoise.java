@@ -896,13 +896,13 @@ public class VroomNoise implements INoise {
     }
 
     /**
-     * Gets the minimum dimension supported by this generator, which is 2.
+     * Gets the minimum dimension supported by this generator, which is 1.
      *
-     * @return the minimum supported dimension, which is 2 inclusive
+     * @return the minimum supported dimension, which is 1 inclusive
      */
     @Override
     public int getMinDimension() {
-        return 2;
+        return 1;
     }
 
     /**

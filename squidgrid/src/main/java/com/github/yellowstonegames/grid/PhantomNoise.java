@@ -131,7 +131,7 @@ public class PhantomNoise implements INoise {
      * @param sharpness typically about {@code 0.825f * dimension}; higher makes more contrasting noise
      */
     public PhantomNoise(long seed, int dimension, float sharpness) {
-        dim = Math.max(2, dimension);
+        dim = Math.max(1, dimension);
         this.sharpness = sharpness;
         input = new float[dim];
         working = new float[dim+1];
@@ -178,9 +178,9 @@ public class PhantomNoise implements INoise {
      */
     public PhantomNoise reassign(long seed, int dimension, float sharpness) {
         this.sharpness = sharpness;
-        boolean unchanged = (dim == Math.max(2, dimension)) && hasher.seed == seed;
+        boolean unchanged = (dim == Math.max(1, dimension)) && hasher.seed == seed;
         if(!unchanged) {
-            dim = Math.max(2, dimension);
+            dim = Math.max(1, dimension);
             input = new float[dim];
             working = new float[dim + 1];
             points = new float[dim + 1];
@@ -285,20 +285,20 @@ public class PhantomNoise implements INoise {
         int bit;
         for (int i = 0; i < 4; i++) {
             temp = 1f;
-            
+
             bit = i & 1;
             temp *= bit + (1|-bit) * working[0];
             hashFloors[0] = floors[0] - bit;
-            
+
             bit = i >>> 1;
             temp *= bit + (1|-bit) * working[1];
             hashFloors[1] = floors[1] - bit;
-            
+
             sum += temp * hasher.hash(hashFloors, 3);
         }
         return (sum * 0x1p-32f + 0.5f);
     }
-    
+
     public float getNoise(float... args) {
         return noise(args.length, args);
     }
@@ -331,7 +331,7 @@ public class PhantomNoise implements INoise {
 //        return (result <= 0.5)
 //                ? Math.pow(result * 2, dim) - 1.0
 //                : Math.pow((result - 1) * 2, dim) * (((dim & 1) << 1) - 1) + 1.0;
-        
+
 //        for (int i = 1; i < dim; i++) {
 //            result *= result * (3.0 - 2.0 * result);
 //        }
@@ -386,7 +386,7 @@ public class PhantomNoise implements INoise {
                         System.out.print(" + ");
                     if(vertices[v][i] == 1f)
                         System.out.print(dimNames.charAt(i % dimNames.length()));
-                    else 
+                    else
                         System.out.print(dimNames.charAt(i % dimNames.length()) + " * " + vertices[v][i] + "f");
                 }
             }
@@ -396,7 +396,7 @@ public class PhantomNoise implements INoise {
 
     @Override
     public int getMinDimension() {
-        return 2;
+        return 1;
     }
 
     @Override
@@ -417,6 +417,22 @@ public class PhantomNoise implements INoise {
     @Override
     public void setSeed(long seed) {
         reassign(seed, dim, sharpness);
+    }
+
+    @Override
+    public float getNoiseWithSeed(float x, long seed) {
+        if (dim >= 1) {
+            return INoise.super.getNoiseWithSeed(x, seed);
+        }
+        throw new UnsupportedOperationException("Insufficient dimensions available for 1D noise.");
+    }
+
+    @Override
+    public float getNoise(float x) {
+        if(dim >= 1) {
+            return INoise.super.getNoise(x);
+        }
+        throw new UnsupportedOperationException("Insufficient dimensions available for 1D noise.");
     }
 
     @Override

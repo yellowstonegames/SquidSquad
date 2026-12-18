@@ -44,19 +44,19 @@ public class OpenSimplex2Smooth implements INoise {
     }
 
     /**
-     * Gets the minimum dimension supported by this generator, which is 2 here. This generator can produce 2D, 3D, or 4D
-     * noise.
+     * Gets the minimum dimension supported by this generator, which is 1 here.
+     * This generator can produce 1D, 2D, 3D, or 4D noise.
      *
-     * @return the minimum supported dimension, which is 2 here
+     * @return the minimum supported dimension, which is 1 here
      */
     @Override
     public int getMinDimension() {
-        return 2;
+        return 1;
     }
 
     /**
-     * Gets the maximum dimension supported by this generator, which is 4 here. This generator can produce 2D, 3D, or 4D
-     * noise.
+     * Gets the maximum dimension supported by this generator, which is 4 here.
+     * This generator can produce 1D, 2D, 3D, or 4D noise.
      *
      * @return the maximum supported dimension, which is 4 here
      */
@@ -744,18 +744,18 @@ public class OpenSimplex2Smooth implements INoise {
 
         return noise4_UnskewedBase(seed, xs, ys, zs, ws);
     }
-    
+
     /**
      * 4D SuperSimplex noise, with XY and ZW forming orthogonal triangular-based planes.
      * Recommended for 3D terrain, where X and Y (or Z and W) are horizontal.
      * Recommended for noise(x, y, sin(time), cos(time)) trick.
      */
     public static float noise4_ImproveXY_ImproveZW(long seed, float x, float y, float z, float w) {
-        
+
         float s2 = (x + y) * -0.28522513987434876941f + (z + w) * 0.83897065470611435718f;
         float t2 = (z + w) * 0.21939749883706435719f + (x + y) * -0.48214856493302476942f;
         float xs = x + s2, ys = y + s2, zs = z + t2, ws = w + t2;
-        
+
         return noise4_UnskewedBase(seed, xs, ys, zs, ws);
     }
 

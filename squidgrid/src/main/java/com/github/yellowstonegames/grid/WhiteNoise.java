@@ -39,13 +39,13 @@ public class WhiteNoise implements INoise {
     }
 
     /**
-     * Gets the minimum dimension supported by this generator, which is 2.
+     * Gets the minimum dimension supported by this generator, which is 1.
      *
-     * @return the minimum supported dimension, 2
+     * @return the minimum supported dimension, 1
      */
     @Override
     public int getMinDimension() {
-        return 2;
+        return 1;
     }
 
     /**
@@ -126,6 +126,19 @@ public class WhiteNoise implements INoise {
     @Override
     public WhiteNoise copy() {
         return new WhiteNoise(this.seed);
+    }
+
+    @Override
+    public float getNoise(float x) {
+        return getNoiseWithSeed(x, seed);
+    }
+
+    @Override
+    public float getNoiseWithSeed(float x, long seed) {
+        final int bits = BitConversion.floatToIntBits(x);
+        return IntPointHash.hashAll(
+            bits, bits,
+            (int)seed) * 0x1p-31f;
     }
 
     @Override

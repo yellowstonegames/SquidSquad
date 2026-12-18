@@ -17,7 +17,6 @@
 package com.github.yellowstonegames.grid;
 
 import com.github.tommyettinger.digital.MathTools;
-import com.github.tommyettinger.random.LineWobble;
 import com.github.yellowstonegames.core.DigitTools;
 import com.github.yellowstonegames.core.annotations.GwtIncompatible;
 
@@ -107,17 +106,6 @@ public class CellularNoise implements INoise {
     @Override
     public boolean hasEfficientSetSeed() {
         return true;
-    }
-
-    /**
-     * Gets 1D noise with using this generator's {@link #getSeed() seed}.
-     * Delegates to {@link LineWobble#bicubicWobble(int, float)}.
-     *
-     * @param x x position; can be any finite float
-     * @return a noise value between -1.0f and 1.0f, both inclusive
-     */
-    public float getNoise(float x) {
-        return LineWobble.bicubicWobble(seed, x);
     }
 
     @Override
@@ -498,17 +486,6 @@ public class CellularNoise implements INoise {
             default:
                 return 0;
         }
-    }
-
-    /**
-     * Gets 1D noise with using a specific seed.
-     * Delegates to {@link LineWobble#bicubicWobble(int, float)}.
-     *
-     * @param x x position; can be any finite float
-     * @return a noise value between -1.0f and 1.0f, both inclusive
-     */
-    public float getNoiseWithSeed(float x, long seed) {
-        return LineWobble.bicubicWobble(seed, x);
     }
 
     @Override

@@ -285,7 +285,7 @@ public class PuffyNoise implements INoise {
 
     @Override
     public int getMinDimension() {
-        return 2;
+        return 1;
     }
 
     @Override

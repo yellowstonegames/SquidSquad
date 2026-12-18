@@ -330,7 +330,7 @@ public class BitNoise implements INoise {
                         lorp(lorp(x0y0z1w1, x1y0z1w1, xr, resolution), lorp(x0y1z1w1, x1y1z1w1, xr, resolution), yr, resolution), zr, resolution),
                 wr, resolution) >>> -resolution - bits;
     }
-    
+
     /**
      * 5D bit noise.
      *
@@ -542,7 +542,7 @@ public class BitNoise implements INoise {
 
     @Override
     public int getMinDimension() {
-        return 2;
+        return 1;
     }
 
     @Override

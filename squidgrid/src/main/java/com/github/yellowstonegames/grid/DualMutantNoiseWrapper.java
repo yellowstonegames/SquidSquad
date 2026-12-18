@@ -110,13 +110,13 @@ public class DualMutantNoiseWrapper implements INoise, ISerializersNeeded {
     }
 
     /**
-     * Minimum dimension is 2, unless the basis INoise has a minimum dimension of 5 or greater.
-     * With the default basis, a FoamNoise, this will be 2.
-     * @return 2, in almost all cases
+     * Minimum dimension is 1, unless the basis INoise has a minimum dimension of 4 or greater.
+     * With the default basis, a FoamNoise, this will be 1.
+     * @return 1, in almost all cases
      */
     @Override
     public int getMinDimension() {
-        return Math.min(basis.getMaxDimension() - 2, Math.max(2, basis.getMinDimension() - 2));
+        return Math.min(basis.getMaxDimension() - 2, Math.max(1, basis.getMinDimension() - 2));
     }
 
     /**

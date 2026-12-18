@@ -1512,7 +1512,7 @@ public class Noise implements INoise {
      * @return noise as a float from -1f to 1f
      */
     public float getConfiguredNoise(float x) {
-        return getConfiguredNoise(x * 0.5307790241f + 0.3f, x * 0.8475102522f + 0.2f);
+        return getConfiguredNoise(x * 0.5307790241f + 0.31f, x * 0.8475102522f + 0.23f);
     }
 
     /**

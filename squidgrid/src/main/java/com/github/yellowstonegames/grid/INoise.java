@@ -19,7 +19,6 @@ package com.github.yellowstonegames.grid;
 import com.github.tommyettinger.ds.ObjectList;
 import com.github.tommyettinger.ds.ObjectObjectMap;
 import com.github.tommyettinger.ds.ObjectSet;
-import com.github.tommyettinger.random.LineWobble;
 import com.github.yellowstonegames.core.annotations.GwtIncompatible;
 
 import java.io.Externalizable;
@@ -67,15 +66,16 @@ public interface INoise extends Externalizable {
 
     /**
      * Gets 1D noise with a default or pre-set seed.
-     * This defaults to calling {@link LineWobble#bicubicWobble(long, float)} with {@link #getSeed()} as the seed,
-     * unless overridden.
+     * This defaults to returning {@code getNoise(x * 0.5307790241f + 0.31f, x * 0.8475102522f + 0.23f)}.
+     * The multipliers are an arbitrarily-selected unit vector, and the offsets are meant to avoid certain artifacts on
+     * lattice points. If this generator cannot produce 2D noise, this will fail.
      *
      * @param x x position; can be any finite float
      * @return a noise value between -1.0f and 1.0f, both inclusive
-     * @throws UnsupportedOperationException if 1D noise cannot be produced by this generator
+     * @throws UnsupportedOperationException if 2D noise cannot be produced by this generator
      */
     default float getNoise(float x) {
-        return LineWobble.bicubicWobble(getSeed(), x);
+        return getNoise(x * 0.5307790241f + 0.31f, x * 0.8475102522f + 0.23f);
     }
 
     /**
@@ -273,15 +273,17 @@ public interface INoise extends Externalizable {
 
     /**
      * Gets 1D noise with a specific seed.
-     * This defaults to calling {@link LineWobble#bicubicWobble(long, float)} unless overridden.
+     * This defaults to returning {@code getNoiseWithSeed(x * 0.5307790241f + 0.31f, x * 0.8475102522f + 0.23f, seed)}.
+     * The multipliers are an arbitrarily-selected unit vector, and the offsets are meant to avoid certain artifacts on
+     * lattice points. If this generator cannot produce 2D noise, this will fail.
      *
      * @param x x position; can be any finite float
      * @param seed can be any long
      * @return a noise value between -1.0f and 1.0f, both inclusive
-     * @throws UnsupportedOperationException if 1D noise cannot be produced by this generator
+     * @throws UnsupportedOperationException if 2D noise cannot be produced by this generator
      */
     default float getNoiseWithSeed(float x, long seed) {
-        return LineWobble.bicubicWobble(seed, x);
+        return getNoiseWithSeed(x * 0.5307790241f + 0.31f, x * 0.8475102522f + 0.23f, seed);
     }
 
     /**
