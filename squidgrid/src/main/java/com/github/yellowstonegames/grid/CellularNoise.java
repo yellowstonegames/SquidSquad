@@ -143,14 +143,33 @@ public class CellularNoise implements INoise {
         return seed;
     }
 
+    /**
+     * Gets the current {@link NoiseType} this uses to evaluate cells.
+     * You can get the {@link NoiseType#ordinal()} if you need to treat this as an int, and can pass that to
+     * {@link #setNoiseType(int)}.
+     *
+     * @return the current NoiseType enum constant
+     */
     public NoiseType getNoiseType() {
         return noiseType;
     }
 
+    /**
+     * Sets the current {@link NoiseType} to the given NoiseType enum constant directly.
+     *
+     * @param noiseType any NoiseType enum constant; if null, will be ignored
+     */
     public void setNoiseType(NoiseType noiseType) {
-        this.noiseType = NoiseType.ALL[(noiseType.ordinal() % 9 + 9) % 9];
+        if(noiseType != null)
+            this.noiseType = noiseType;
     }
 
+    /**
+     * Sets the current {@link NoiseType} given the ordinal of the NoiseType to use, or really any int that will be
+     * wrapped into a valid ordinal. You can get the ordinal from a NoiseType with {@link NoiseType#ordinal()}.
+     *
+     * @param noiseType any int, which will be wrapped into the valid range for {@link NoiseType} ordinals
+     */
     public void setNoiseType(int noiseType) {
         this.noiseType = NoiseType.ALL[(noiseType % 9 + 9) % 9];
     }
