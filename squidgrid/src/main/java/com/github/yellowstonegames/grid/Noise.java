@@ -1136,6 +1136,10 @@ public class Noise implements INoise {
         this.seed = (int)(seed ^ seed >>> 32);
     }
 
+    public double getNoise(double x) {
+        return getConfiguredNoise((float)x);
+    }
+
     public double getNoise(double x, double y) {
         return getConfiguredNoise((float)x, (float)y);
     }
@@ -1157,6 +1161,14 @@ public class Noise implements INoise {
     }
 
 
+
+    public double getNoiseWithSeed(double x, long seed) {
+        int s = this.seed;
+        this.seed = (int) (seed ^ seed >>> 32);
+        double r = getConfiguredNoise((float)x);
+        this.seed = s;
+        return r;
+    }
 
     public double getNoiseWithSeed(double x, double y, long seed) {
         int s = this.seed;
@@ -1199,6 +1211,10 @@ public class Noise implements INoise {
     }
 
 
+    public float getNoise(float x) {
+        return getConfiguredNoise(x);
+    }
+
     public float getNoise(float x, float y) {
         return getConfiguredNoise(x, y);
     }
@@ -1219,6 +1235,13 @@ public class Noise implements INoise {
         return getConfiguredNoise(x, y, z, w, u, v);
     }
 
+    public float getNoiseWithSeed(float x, int seed) {
+        final int s = this.seed;
+        this.seed = seed;
+        float r = getConfiguredNoise(x);
+        this.seed = s;
+        return r;
+    }
     public float getNoiseWithSeed(float x, float y, int seed) {
         final int s = this.seed;
         this.seed = seed;
@@ -1257,6 +1280,13 @@ public class Noise implements INoise {
         return r;
     }
 
+    public float getNoiseWithSeed(float x, long seed) {
+        final int s = this.seed;
+        this.seed = (int) (seed ^ seed >>> 32);
+        float r = getConfiguredNoise(x);
+        this.seed = s;
+        return r;
+    }
     public float getNoiseWithSeed(float x, float y, long seed) {
         final int s = this.seed;
         this.seed = (int) (seed ^ seed >>> 32);
@@ -1475,7 +1505,21 @@ public class Noise implements INoise {
     /**
      * After being configured with the setters in this class, such as {@link #setNoiseType(int)},
      * {@link #setFrequency(float)}, {@link #setFractalOctaves(int)}, and {@link #setFractalType(int)}, among others,
+     * you can call this method to get the particular variety of noise you specified, in 1D. This delegates to
+     * 2D noise, scaling the 2D x and y by different constants.
+     *
+     * @param x x position, as a float; the range this should have depends on {@link #getFrequency()}
+     * @return noise as a float from -1f to 1f
+     */
+    public float getConfiguredNoise(float x) {
+        return getConfiguredNoise(x * 0.5307790241f + 0.3f, x * 0.8475102522f + 0.2f);
+    }
+
+    /**
+     * After being configured with the setters in this class, such as {@link #setNoiseType(int)},
+     * {@link #setFrequency(float)}, {@link #setFractalOctaves(int)}, and {@link #setFractalType(int)}, among others,
      * you can call this method to get the particular variety of noise you specified, in 2D.
+     *
      * @param x x position, as a float; the range this should have depends on {@link #getFrequency()}
      * @param y y position, as a float; the range this should have depends on {@link #getFrequency()}
      * @return noise as a float from -1f to 1f
@@ -1527,6 +1571,7 @@ public class Noise implements INoise {
      * After being configured with the setters in this class, such as {@link #setNoiseType(int)},
      * {@link #setFrequency(float)}, {@link #setFractalOctaves(int)}, and {@link #setFractalType(int)}, among others,
      * you can call this method to get the particular variety of noise you specified, in 3D.
+     *
      * @param x x position, as a float; the range this should have depends on {@link #getFrequency()}
      * @param y y position, as a float; the range this should have depends on {@link #getFrequency()}
      * @param z z position, as a float; the range this should have depends on {@link #getFrequency()}
@@ -1578,6 +1623,7 @@ public class Noise implements INoise {
      * After being configured with the setters in this class, such as {@link #setNoiseType(int)},
      * {@link #setFrequency(float)}, {@link #setFractalOctaves(int)}, and {@link #setFractalType(int)}, among others,
      * you can call this method to get the particular variety of noise you specified, in 4D.
+     *
      * @param x x position, as a float; the range this should have depends on {@link #getFrequency()}
      * @param y y position, as a float; the range this should have depends on {@link #getFrequency()}
      * @param z z position, as a float; the range this should have depends on {@link #getFrequency()}
@@ -1627,6 +1673,7 @@ public class Noise implements INoise {
      * After being configured with the setters in this class, such as {@link #setNoiseType(int)},
      * {@link #setFrequency(float)}, {@link #setFractalOctaves(int)}, and {@link #setFractalType(int)}, among others,
      * you can call this method to get the particular variety of noise you specified, in 5D.
+     *
      * @param x x position, as a float; the range this should have depends on {@link #getFrequency()}
      * @param y y position, as a float; the range this should have depends on {@link #getFrequency()}
      * @param z z position, as a float; the range this should have depends on {@link #getFrequency()}
@@ -1673,6 +1720,7 @@ public class Noise implements INoise {
      * After being configured with the setters in this class, such as {@link #setNoiseType(int)},
      * {@link #setFrequency(float)}, {@link #setFractalOctaves(int)}, and {@link #setFractalType(int)}, among others,
      * you can call this method to get the particular variety of noise you specified, in 6D.
+     *
      * @param x x position, as a float; the range this should have depends on {@link #getFrequency()}
      * @param y y position, as a float; the range this should have depends on {@link #getFrequency()}
      * @param z z position, as a float; the range this should have depends on {@link #getFrequency()}
@@ -2588,7 +2636,8 @@ public class Noise implements INoise {
     /**
      * A smooth 1D noise function that produces results between 0.0 and 1.0, and is optimized for
      * usage on GWT. This uses cubic interpolation between random peak or valley points.
-     * @param seed an int seed that will determine the pattern of peaks and valleys this will generate as value changes; this should not change between calls
+     *
+     * @param seed  an int seed that will determine the pattern of peaks and valleys this will generate as value changes; this should not change between calls
      * @param value a float that typically changes slowly, by less than 2.0, with direction changes at integer inputs
      * @return a pseudo-random float between 0f and 1f (both inclusive), smoothly changing with value
      */
@@ -2637,6 +2686,7 @@ public class Noise implements INoise {
 
     /**
      * Produces noise from 0 to 1, instead of the normal -1 to 1.
+     *
      * @param seed
      * @param x
      * @param y
@@ -2697,6 +2747,7 @@ public class Noise implements INoise {
     }
     /**
      * Produces noise from 0 to 1, instead of the normal -1 to 1.
+     *
      * @param seed
      * @param x
      * @param y
@@ -4804,6 +4855,7 @@ public class Noise implements INoise {
     /**
      * Generates FBM simplex noise with the given amount of octaves and default frequency (0.03125), lacunarity
      * (2) and gain (0.5) in 2D.
+     *
      * @param x
      * @param y
      * @param seed
@@ -4817,6 +4869,7 @@ public class Noise implements INoise {
     /**
      * Generates FBM simplex noise with the given amount of octaves, given frequency, default lacunarity
      * (2) and default gain (0.5) in 2D.
+     *
      * @param x
      * @param y
      * @param seed
@@ -4844,6 +4897,7 @@ public class Noise implements INoise {
     /**
      * Generates FBM simplex noise with the given amount of octaves and specified lacunarity (the amount of
      * frequency change between octaves) and gain ({@code 1.0f / lacunarity}) in 2D.
+     *
      * @param x
      * @param y
      * @param seed
@@ -4878,6 +4932,7 @@ public class Noise implements INoise {
     /**
      * Generates FBM simplex noise with the given amount of octaves and specified lacunarity (the amount of
      * frequency change between octaves) and gain (loosely, how much to emphasize lower-frequency octaves) in 2D.
+     *
      * @param x
      * @param y
      * @param seed
@@ -4911,6 +4966,7 @@ public class Noise implements INoise {
     /**
      * Generates ridged-multi simplex noise with the given amount of octaves and default frequency (0.03125), lacunarity
      * (2) and gain (0.5).
+     *
      * @param x
      * @param y
      * @param seed
@@ -4924,6 +4980,7 @@ public class Noise implements INoise {
     /**
      * Generates ridged-multi simplex noise with the given amount of octaves and default frequency (0.03125), lacunarity
      * (2) and gain (0.5).
+     *
      * @param x
      * @param y
      * @param seed
@@ -4937,11 +4994,12 @@ public class Noise implements INoise {
     /**
      * Generates ridged-multi simplex noise with the given amount of octaves and specified lacunarity (the amount of
      * frequency change between octaves); gain is not used.
+     *
      * @param x
      * @param y
-     * @param seed any int
-     * @param octaves how many "layers of detail" to generate; at least 1, but note this slows down with many octaves
-     * @param frequency often about {@code 1f / 32f}, but generally adjusted for the use case
+     * @param seed       any int
+     * @param octaves    how many "layers of detail" to generate; at least 1, but note this slows down with many octaves
+     * @param frequency  often about {@code 1f / 32f}, but generally adjusted for the use case
      * @param lacunarity when {@code octaves} is 2 or more, this affects the change between layers
      * @return noise as a float between -1f and 1f
      */
