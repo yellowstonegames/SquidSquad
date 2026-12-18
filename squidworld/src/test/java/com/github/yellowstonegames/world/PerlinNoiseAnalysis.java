@@ -37,6 +37,7 @@ public class PerlinNoiseAnalysis implements INoise {
     public static final PerlinNoiseAnalysis instance = new PerlinNoiseAnalysis();
     public long seed;
 
+    public float min1 = Float.MAX_VALUE, max1 = -Float.MAX_VALUE;
     public float min2 = Float.MAX_VALUE, max2 = -Float.MAX_VALUE;
     public float min3 = Float.MAX_VALUE, max3 = -Float.MAX_VALUE;
     public float min4 = Float.MAX_VALUE, max4 = -Float.MAX_VALUE;
@@ -52,13 +53,13 @@ public class PerlinNoiseAnalysis implements INoise {
     }
 
     /**
-     * Gets the minimum dimension supported by this generator, which is 2.
+     * Gets the minimum dimension supported by this generator, which is 1.
      *
-     * @return the minimum supported dimension, 2
+     * @return the minimum supported dimension, 1
      */
     @Override
     public int getMinDimension() {
-        return 2;
+        return 1;
     }
 
     /**
@@ -230,6 +231,31 @@ public class PerlinNoiseAnalysis implements INoise {
     {
         a = a * 0.5f + 0.5f;
         return a * a * (6.0f - 4.0f * a) - 1.0f;
+    }
+
+    @Override
+    public float getNoise(float x) {
+        return getNoiseWithSeed(x, seed);
+    }
+
+    @Override
+    public float getNoiseWithSeed(float x, long seed) {
+        final float a = x * 0.5307790241f + 0.31f;
+        final float b = x * 0.8475102522f + 0.23f;
+        final int
+            x0 = fastFloor(a),
+            y0 = fastFloor(b);
+        final float xf = a - x0, yf = b - y0;
+
+        final float xa = xf * xf * xf * (xf * (xf * 6.0f - 15.0f) + 9.999998f);
+        final float ya = yf * yf * yf * (yf * (yf * 6.0f - 15.0f) + 9.999998f);
+        final float value = lerp(lerp(gradCoord2D(seed, x0, y0, xf, yf), gradCoord2D(seed, x0+1, y0, xf - 1, yf), xa),
+            lerp(gradCoord2D(seed, x0, y0+1, xf, yf-1), gradCoord2D(seed, x0+1, y0+1, xf - 1, yf - 1), xa),
+            ya) * MathTools.ROOT2; // * 1.4142;
+        min1 = min(min1, value);
+        max1 = max(max1, value);
+        return value;
+
     }
 
     @Override
