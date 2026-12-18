@@ -19,6 +19,7 @@ package com.github.yellowstonegames.grid;
 import com.github.tommyettinger.ds.ObjectList;
 import com.github.tommyettinger.ds.ObjectObjectMap;
 import com.github.tommyettinger.ds.ObjectSet;
+import com.github.tommyettinger.random.LineWobble;
 import com.github.yellowstonegames.core.annotations.GwtIncompatible;
 
 import java.io.Externalizable;
@@ -28,7 +29,7 @@ import java.io.ObjectOutput;
 
 /**
  * Shared interface for all continuous noise algorithms that can produce at least one dimensionality of noise between
- * 2D and 7D. An INoise can be used as the base algorithm by {@link NoiseWrapper}, which adds functionality like
+ * 1D and 7D. An INoise can be used as the base algorithm by {@link NoiseWrapper}, which adds functionality like
  * changing the frequency, using multiple octaves and having different ways of combining those octaves. You can also
  * manipulate an INoise with {@link NoiseAdjustment}. An INoise can be serialized to a String or using Externalizable.
  * {@link Serializer#deserialize(String)} allows returning an arbitrary INoise from the String serialized format, as
@@ -42,14 +43,14 @@ public interface INoise extends Externalizable {
     /**
      * Gets the minimum dimension supported by this generator, such as 2 for a generator that only is defined for flat
      * surfaces, or 3 for one that is only defined for 3D or higher-dimensional spaces.
-     * @return the minimum supported dimension, from 2 to 7 inclusive
+     * @return the minimum supported dimension, from 1 to 7 inclusive
      */
     int getMinDimension();
 
     /**
      * Gets the maximum dimension supported by this generator, such as 2 for a generator that only is defined for flat
      * surfaces, or 7 for one that is defined up to the highest dimension this interface knows about (7D).
-     * @return the maximum supported dimension, from 2 to 7 inclusive
+     * @return the maximum supported dimension, from 1 to 7 inclusive
      */
     int getMaxDimension();
 
@@ -63,6 +64,19 @@ public interface INoise extends Externalizable {
      * @return whether {@link #setSeed(long)} should be efficient to call in every {@link #getNoiseWithSeed} call
      */
     boolean hasEfficientSetSeed();
+
+    /**
+     * Gets 1D noise with a default or pre-set seed.
+     * This defaults to calling {@link LineWobble#bicubicWobble(long, float)} with {@link #getSeed()} as the seed,
+     * unless overridden.
+     *
+     * @param x x position; can be any finite float
+     * @return a noise value between -1.0f and 1.0f, both inclusive
+     * @throws UnsupportedOperationException if 1D noise cannot be produced by this generator
+     */
+    default float getNoise(float x) {
+        return LineWobble.bicubicWobble(getSeed(), x);
+    }
 
     /**
      * Gets 2D noise with a default or pre-set seed.
@@ -256,6 +270,19 @@ public interface INoise extends Externalizable {
     }
 
     boolean equals(Object other);
+
+    /**
+     * Gets 1D noise with a specific seed.
+     * This defaults to calling {@link LineWobble#bicubicWobble(long, float)} unless overridden.
+     *
+     * @param x x position; can be any finite float
+     * @param seed can be any long
+     * @return a noise value between -1.0f and 1.0f, both inclusive
+     * @throws UnsupportedOperationException if 1D noise cannot be produced by this generator
+     */
+    default float getNoiseWithSeed(float x, long seed) {
+        return LineWobble.bicubicWobble(seed, x);
+    }
 
     /**
      * Gets 2D noise with a specific seed. If the seed cannot be retrieved or changed per-call, then this falls back to
