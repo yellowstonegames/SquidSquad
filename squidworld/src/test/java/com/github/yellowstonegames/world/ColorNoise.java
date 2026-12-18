@@ -96,6 +96,28 @@ public class ColorNoise implements INoise {
                 "seed=" + seed +
                 '}';
     }
+    public static float valueNoise(float x, int seed) {
+        final int STEPX = 0x9E377;
+        int xFloor = MathTools.fastFloor(x);
+        x -= xFloor;
+        x *= x * (3 - (x + x)); /* Won't go outside 0f to 1f range. */
+        xFloor *= STEPX;
+        return DescriptiveColor.oklabIntToFloat(
+            lerpColors(hashPart1024(xFloor, seed), hashPart1024(xFloor + STEPX, seed), x));
+
+    }
+
+    /**
+     * Doesn't need anything special, selects a pseudo-random color from a list of 49 opaque colors.
+     * @param x should be premultiplied by 0x9E377
+     * @param s state, any int
+     * @return a pseudo-random color from a list of 49 opaque colors
+     */
+    private static int hashPart1024(final int x, int s) {
+        s ^= x;
+        return DescriptiveColor.LIST.get((int)(49 * ((s ^ (s << 19 | s >>> 13) ^ (s << 5 | s >>> 27) ^ 0xD1B54A35) * 0x125493 & 0xFFFFFFFFL) >>> 32));
+
+    }
 
     public static float valueNoise(float x, float y, int seed)
     {
@@ -123,7 +145,7 @@ public class ColorNoise implements INoise {
      * @param x should be premultiplied by 0xD1B55
      * @param y should be premultiplied by 0xABC99
      * @param s state, any int
-     * @return a mediocre 10-bit hash
+     * @return a pseudo-random color from a list of 49 opaque colors
      */
     private static int hashPart1024(final int x, final int y, int s) {
         s += x ^ y;
@@ -164,7 +186,7 @@ public class ColorNoise implements INoise {
      * @param y should be premultiplied by 0xBBE05
      * @param z should be premultiplied by 0xA0F2F
      * @param s state, any int
-     * @return a mediocre 10-bit hash
+     * @return a pseudo-random color from a list of 49 opaque colors
      */
     private static int hashPart1024(final int x, final int y, final int z, int s) {
         s += x ^ y ^ z;
@@ -218,7 +240,7 @@ public class ColorNoise implements INoise {
      * @param z should be premultiplied by 0xAF36D
      * @param w should be premultiplied by 0x9A695
      * @param s state, any int
-     * @return a mediocre 10-bit hash
+     * @return a pseudo-random color from a list of 49 opaque colors
      */
     private static int hashPart1024(final int x, final int y, final int z, final int w, int s) {
         s += x ^ y ^ z ^ w;
@@ -296,7 +318,7 @@ public class ColorNoise implements INoise {
      * @param w should be premultiplied by 0xA6F57
      * @param u should be premultiplied by 0x9609D
      * @param s state, any int
-     * @return a mediocre 10-bit hash
+     * @return a pseudo-random color from a list of 49 opaque colors
      */
     private static int hashPart1024(final int x, final int y, final int z, final int w, final int u, int s) {
         s += x ^ y ^ z ^ w ^ u;
@@ -414,7 +436,7 @@ public class ColorNoise implements INoise {
      * @param u should be premultiplied by 0xA127B
      * @param v should be premultiplied by 0x92E85
      * @param s state, any int
-     * @return a mediocre 10-bit hash
+     * @return a pseudo-random color from a list of 49 opaque colors
      */
     private static int hashPart1024(final int x, final int y, final int z, final int w, final int u, final int v, int s) {
         s += x ^ y ^ z ^ w ^ u ^ v;
@@ -607,7 +629,7 @@ public class ColorNoise implements INoise {
      * @param v should be premultiplied by 0x9CDA5
      * @param m should be premultiplied by 0x908E3
      * @param s state, any int
-     * @return a mediocre 10-bit hash
+     * @return a pseudo-random color from a list of 49 opaque colors
      */
     private static int hashPart1024(final int x, final int y, final int z, final int w, final int u, final int v, final int m, int s) {
         s += x ^ y ^ z ^ w ^ u ^ v ^ m;
@@ -616,7 +638,7 @@ public class ColorNoise implements INoise {
 
     @Override
     public int getMinDimension() {
-        return 2;
+        return 1;
     }
 
     @Override
@@ -627,6 +649,11 @@ public class ColorNoise implements INoise {
     @Override
     public boolean hasEfficientSetSeed() {
         return true;
+    }
+
+    @Override
+    public float getNoise(float x) {
+        return valueNoise(x, seed);
     }
 
     @Override
@@ -662,6 +689,11 @@ public class ColorNoise implements INoise {
     @Override
     public long getSeed() {
         return seed;
+    }
+
+    @Override
+    public float getNoiseWithSeed(float x, long seed) {
+        return valueNoise(x, (int) seed);
     }
 
     @Override
