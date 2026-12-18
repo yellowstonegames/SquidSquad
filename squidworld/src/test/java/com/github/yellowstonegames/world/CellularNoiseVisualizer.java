@@ -106,10 +106,10 @@ public class CellularNoiseVisualizer extends ApplicationAdapter {
                             Pixmap p = new Pixmap(w, h, Pixmap.Format.RGBA8888);
                             for (int x = 0; x < w; x++) {
                                 for (int y = 0; y < h; y++) {
-//                                    float color = basicPrepare(noise.getConfiguredNoise(x, y, c));
-                                    float color = circleInPrepare(
+                                    float color = basicPrepare(
                                             noise.getNoise(
-                                            x, y, c - inv * ((x - halfW) * (x - halfW) + (y - halfH) * (y - halfH)))
+                                            x, y, c)
+//                                            x, y, c - inv * ((x - halfW) * (x - halfW) + (y - halfH) * (y - halfH)))
                                     );
 //                                            * 0.5f + 0.25f + TrigTools.sinTurns(c * 0x1p-7f) * 0.25f;
 //                                    color = color * 0x0.FFp0f + 0x1p-8f;
@@ -121,68 +121,68 @@ public class CellularNoiseVisualizer extends ApplicationAdapter {
                         }
                         Gdx.files.local("out/").mkdirs();
 
-//                            float hue = 0.94f; // pink
-//                            float hue = 0.2f; // apricot
-//                            float hue = 0.11f; // fire
-//                            float hue = 0.625f; // a soft blue
-//                            float hue = 0.45f; // bright green
-//                            float hue = 0.425f; // Brazil green
-//                            float hue = 0.08f; // bright red
-
-                            float hueBase = 0.675f; // a slightly violet-ish blue
-//                            float hueHigh = 0.15f; // apricot
-//                            float hueBase = 0.11f; // embers
-//                            float hueHigh = 0.2f; // orange glow
-//                            float hueBase = 0.575f; // blue-cyan
-//                            float hueHigh = 0.45f; // bright green
-//                            float hueBase = 0.45f; // bright green
-                            float hueHigh = 0.425f; // Brazil green
-//                            float hueHigh = 0.27f; // gold
-
-
-                        IntList g = ColorGradients.toRGBA8888(ColorGradients.appendGradientChain(new IntList(256), 256, Interpolations.smooth,
-//                                  DescriptiveColor.oklabByHSL(0.375f, 0.6f, 0.2f, 1f)
-//                                  DescriptiveColor.oklabByHSL(0.7f, 0.6f, 0.7f, 1f)
-//                                  DescriptiveColor.oklabByHSL(0.85f, 0.9f, 0.2f, 1f)
-
-//                                  DescriptiveColor.oklabByHSL(0.85f, 0.9f, 0.4f, 1f)
-//                                , DescriptiveColor.oklabByHSL(0.99f, 0.9f, 0.55f, 1f)
-//                                , DescriptiveColor.oklabByHSL(0.8f, 1f, 0.99f, 1f)
-
-//                                , DescriptiveColor.oklabByHSL(0.1f, 0.85f, 0.95f, 1f)
-
-                                DescriptiveColor.oklabByHSL(0.4f, 0.8f, 0.05f, 1f),
-                                DescriptiveColor.oklabByHSL(0.42f, 0.8f, 0.16f, 1f),
-                                DescriptiveColor.oklabByHSL(0.44f, 1f, 0.6f, 1f),
-                                DescriptiveColor.oklabByHSL(0.41f, 0.75f, 0.75f, 1f)
-
-//                                DescriptiveColor.oklabByHSL(0.94f, 0.8f, 0.05f, 1f),
-//                                DescriptiveColor.oklabByHSL(0.97f, 0.8f, 0.2f, 1f),
-//                                DescriptiveColor.oklabByHSL(0.04f, 1f, 0.65f, 1f),
-//                                DescriptiveColor.oklabByHSL(0.2f, 0.75f, 0.9f, 1f)
+////                            float hue = 0.94f; // pink
+////                            float hue = 0.2f; // apricot
+////                            float hue = 0.11f; // fire
+////                            float hue = 0.625f; // a soft blue
+////                            float hue = 0.45f; // bright green
+////                            float hue = 0.425f; // Brazil green
+////                            float hue = 0.08f; // bright red
 //
-//                                DescriptiveColor.oklabByHSL(0.14f, 0.9f, 0.3f, 1f),
-//                                DescriptiveColor.oklabByHSL(0.07f, 0.65f, 0.03f, 1f),
-//                                DescriptiveColor.oklabByHSL(0.1f, 1.0f, 0.5f, 1f),
-//                                DescriptiveColor.oklabByHSL(0.05f, 0.85f, 0.8f, 1f)
-
-//                                DescriptiveColor.oklabByHSL(0.52f, 0.9f, 0.35f, 1f),
-//                                DescriptiveColor.oklabByHSL(0.47f, 0.8f, 0.0f, 1f),
-//                                DescriptiveColor.oklabByHSL(0.54f, 0.9f, 0.5f, 1f),
-//                                DescriptiveColor.oklabByHSL(0.4f, 0.85f, 0.8f, 1f)
+//                            float hueBase = 0.675f; // a slightly violet-ish blue
+////                            float hueHigh = 0.15f; // apricot
+////                            float hueBase = 0.11f; // embers
+////                            float hueHigh = 0.2f; // orange glow
+////                            float hueBase = 0.575f; // blue-cyan
+////                            float hueHigh = 0.45f; // bright green
+////                            float hueBase = 0.45f; // bright green
+//                            float hueHigh = 0.425f; // Brazil green
+////                            float hueHigh = 0.27f; // gold
 //
-//                                DescriptiveColor.oklabByHSL(0.02f, 0.9f, 0.35f, 1f),
-//                                DescriptiveColor.oklabByHSL(0.97f, 0.8f, 0.0f, 1f),
-//                                DescriptiveColor.oklabByHSL(0.04f, 0.9f, 0.5f, 1f),
-//                                DescriptiveColor.oklabByHSL(0.1f, 0.85f, 0.8f, 1f)
-
-//                                  DescriptiveColor.oklabByHSL(0.65f, 1f, 0.3f, 1f)
-//                                , DescriptiveColor.oklabByHSL(0.475f, 0.75f, 0.65f, 1f)
-//                                , DescriptiveColor.oklabByHSL(0.7f, 0.85f, 0.87f, 1f)
-//                                , DescriptiveColor.oklabByHSL(0.5f, 0.9f, 0.72f, 1f)
-
-                        ));
-                        g.toArray(gif.palette.paletteArray);
+//
+//                        IntList g = ColorGradients.toRGBA8888(ColorGradients.appendGradientChain(new IntList(256), 256, Interpolations.smooth,
+////                                  DescriptiveColor.oklabByHSL(0.375f, 0.6f, 0.2f, 1f)
+////                                  DescriptiveColor.oklabByHSL(0.7f, 0.6f, 0.7f, 1f)
+////                                  DescriptiveColor.oklabByHSL(0.85f, 0.9f, 0.2f, 1f)
+//
+////                                  DescriptiveColor.oklabByHSL(0.85f, 0.9f, 0.4f, 1f)
+////                                , DescriptiveColor.oklabByHSL(0.99f, 0.9f, 0.55f, 1f)
+////                                , DescriptiveColor.oklabByHSL(0.8f, 1f, 0.99f, 1f)
+//
+////                                , DescriptiveColor.oklabByHSL(0.1f, 0.85f, 0.95f, 1f)
+//
+//                                DescriptiveColor.oklabByHSL(0.4f, 0.8f, 0.05f, 1f),
+//                                DescriptiveColor.oklabByHSL(0.42f, 0.8f, 0.16f, 1f),
+//                                DescriptiveColor.oklabByHSL(0.44f, 1f, 0.6f, 1f),
+//                                DescriptiveColor.oklabByHSL(0.41f, 0.75f, 0.75f, 1f)
+//
+////                                DescriptiveColor.oklabByHSL(0.94f, 0.8f, 0.05f, 1f),
+////                                DescriptiveColor.oklabByHSL(0.97f, 0.8f, 0.2f, 1f),
+////                                DescriptiveColor.oklabByHSL(0.04f, 1f, 0.65f, 1f),
+////                                DescriptiveColor.oklabByHSL(0.2f, 0.75f, 0.9f, 1f)
+////
+////                                DescriptiveColor.oklabByHSL(0.14f, 0.9f, 0.3f, 1f),
+////                                DescriptiveColor.oklabByHSL(0.07f, 0.65f, 0.03f, 1f),
+////                                DescriptiveColor.oklabByHSL(0.1f, 1.0f, 0.5f, 1f),
+////                                DescriptiveColor.oklabByHSL(0.05f, 0.85f, 0.8f, 1f)
+//
+////                                DescriptiveColor.oklabByHSL(0.52f, 0.9f, 0.35f, 1f),
+////                                DescriptiveColor.oklabByHSL(0.47f, 0.8f, 0.0f, 1f),
+////                                DescriptiveColor.oklabByHSL(0.54f, 0.9f, 0.5f, 1f),
+////                                DescriptiveColor.oklabByHSL(0.4f, 0.85f, 0.8f, 1f)
+////
+////                                DescriptiveColor.oklabByHSL(0.02f, 0.9f, 0.35f, 1f),
+////                                DescriptiveColor.oklabByHSL(0.97f, 0.8f, 0.0f, 1f),
+////                                DescriptiveColor.oklabByHSL(0.04f, 0.9f, 0.5f, 1f),
+////                                DescriptiveColor.oklabByHSL(0.1f, 0.85f, 0.8f, 1f)
+//
+////                                  DescriptiveColor.oklabByHSL(0.65f, 1f, 0.3f, 1f)
+////                                , DescriptiveColor.oklabByHSL(0.475f, 0.75f, 0.65f, 1f)
+////                                , DescriptiveColor.oklabByHSL(0.7f, 0.85f, 0.87f, 1f)
+////                                , DescriptiveColor.oklabByHSL(0.5f, 0.9f, 0.72f, 1f)
+//
+//                        ));
+//                        g.toArray(gif.palette.paletteArray);
                         String ser = noise.stringSerialize() + "_" + System.currentTimeMillis();
                         System.out.println(ser);
 //                        gif.write(Gdx.files.local("out/cube" + System.currentTimeMillis() + ".gif"), frames, 16);
