@@ -137,6 +137,9 @@ public class BasicHashNoise implements INoise {
         pointHash = IPointHash.Serializer.deserialize(data.substring(tilde + 1, data.length() - 1));
         return this;
     }
+    public static BasicHashNoise recreateFromString(String data) {
+        return new BasicHashNoise().stringDeserialize(data);
+    }
 
     /**
      * Creates a copy of this BasicHashNoise, which also deep-copies the {@link #pointHash}.

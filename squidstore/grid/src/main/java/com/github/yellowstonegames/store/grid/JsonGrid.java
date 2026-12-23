@@ -1788,6 +1788,31 @@ public final class JsonGrid {
     }
 
     /**
+     * Registers BasicHashNoise with the given Json object, so BasicHashNoise can be written to and read from JSON.
+     * This is a simple wrapper around BasicHashNoise's built-in {@link BasicHashNoise#stringSerialize()} and
+     * {@link BasicHashNoise#recreateFromString(String)} methods.
+     *
+     * @param json a libGDX Json object that will have a serializer registered
+     */
+    public static void registerBasicHashNoise(Json json) {
+        json.addClassTag("BaHN", BasicHashNoise.class);
+        json.setSerializer(BasicHashNoise.class, new Json.Serializer<BasicHashNoise>() {
+            @Override
+            public void write(Json json, BasicHashNoise object, Class knownType) {
+                json.writeObjectStart(BasicHashNoise.class, knownType);
+                json.writeValue("v", object.stringSerialize());
+                json.writeObjectEnd();
+            }
+
+            @Override
+            public BasicHashNoise read(Json json, JsonValue jsonData, Class type) {
+                if (jsonData == null || jsonData.isNull() || !jsonData.has("v")) return null;
+                return BasicHashNoise.recreateFromString(jsonData.get("v").asString());
+            }
+        });
+    }
+
+    /**
      * Registers BitNoise with the given Json object, so BitNoise can be written to and read from JSON.
      * This is a simple wrapper around BitNoise's built-in {@link BitNoise#stringSerialize()} and
      * {@link BitNoise#recreateFromString(String)} methods.
