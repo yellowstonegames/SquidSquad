@@ -16,6 +16,8 @@
 
 package com.github.yellowstonegames.grid;
 
+import com.github.tommyettinger.digital.Base;
+
 /**
  * A group of similar methods for getting hashes of points based on long coordinates in 2, 3, 4, 5, or 6 dimensions and
  * a long for state. This implementation has high enough quality to be useful as a source of random numbers based on
@@ -42,6 +44,22 @@ public final class LongPointHash extends IPointHash.LongImpl
     @Override
     public String getTag() {
         return "LongPointHash";
+    }
+
+    @Override
+    public String stringSerialize() {
+        return "`" + state + "`";
+    }
+
+    @Override
+    public LongPointHash stringDeserialize(String data) {
+        state = Base.BASE10.readLong(data, 1, data.length() - 1);
+        return this;
+    }
+
+    @Override
+    public LongPointHash copy() {
+        return new LongPointHash(state);
     }
 
     @Override

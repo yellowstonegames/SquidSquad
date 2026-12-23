@@ -16,6 +16,7 @@
 
 package com.github.yellowstonegames.grid;
 
+import com.github.tommyettinger.digital.Base;
 import com.github.tommyettinger.digital.BitConversion;
 import com.github.yellowstonegames.core.IFlawed;
 import com.github.yellowstonegames.core.annotations.Beta;
@@ -48,6 +49,22 @@ public interface FlawedPointHash extends IPointHash, IFlawed {
         @Override
         public String getTag() {
             return "RugHash";
+        }
+
+        @Override
+        public String stringSerialize() {
+            return "`" + state + "`";
+        }
+
+        @Override
+        public RugHash stringDeserialize(String data) {
+            state = Base.BASE10.readLong(data, 1, data.length() - 1);
+            return this;
+        }
+
+        @Override
+        public RugHash copy() {
+            return new RugHash(state);
         }
 
         public long getState() {
@@ -194,6 +211,24 @@ public interface FlawedPointHash extends IPointHash, IFlawed {
         @Override
         public String getTag() {
             return "QuiltHash";
+        }
+
+        @Override
+        public String stringSerialize() {
+            return "`" + state + "~" + size + "`";
+        }
+
+        @Override
+        public QuiltHash stringDeserialize(String data) {
+            int tilde = data.indexOf('~');
+            state = Base.BASE10.readLong(data, 1, tilde);
+            setSize(Base.BASE10.readInt(data, tilde + 1, data.length() - 1));
+            return this;
+        }
+
+        @Override
+        public QuiltHash copy() {
+            return new QuiltHash(state, size);
         }
 
         public long getState() {
@@ -367,6 +402,24 @@ public interface FlawedPointHash extends IPointHash, IFlawed {
         @Override
         public String getTag() {
             return "CubeHash";
+        }
+
+        @Override
+        public String stringSerialize() {
+            return "`" + state + "~" + size + "`";
+        }
+
+        @Override
+        public CubeHash stringDeserialize(String data) {
+            int tilde = data.indexOf('~');
+            state = Base.BASE10.readLong(data, 1, tilde);
+            setSize(Base.BASE10.readInt(data, tilde + 1, data.length() - 1));
+            return this;
+        }
+
+        @Override
+        public CubeHash copy() {
+            return new CubeHash(state, size);
         }
 
         public long getState() {
@@ -570,6 +623,24 @@ public interface FlawedPointHash extends IPointHash, IFlawed {
             return "SquishedCubeHash";
         }
 
+        @Override
+        public String stringSerialize() {
+            return "`" + state + "~" + size + "`";
+        }
+
+        @Override
+        public SquishedCubeHash stringDeserialize(String data) {
+            int tilde = data.indexOf('~');
+            state = Base.BASE10.readLong(data, 1, tilde);
+            setSize(Base.BASE10.readInt(data, tilde + 1, data.length() - 1));
+            return this;
+        }
+
+        @Override
+        public SquishedCubeHash copy() {
+            return new SquishedCubeHash(state, size);
+        }
+
         public long getState() {
             return state;
         }
@@ -766,9 +837,26 @@ public interface FlawedPointHash extends IPointHash, IFlawed {
             return "FNVHash";
         }
 
+        @Override
+        public String stringSerialize() {
+            return "`" + state + "`";
+        }
+
+        @Override
+        public FNVHash stringDeserialize(String data) {
+            state = Base.BASE10.readInt(data, 1, data.length() - 1);
+            return this;
+        }
+
+        @Override
+        public FNVHash copy() {
+            return new FNVHash(state);
+        }
+
         public int getState() {
             return state;
         }
+
         @Override
         public int hashWithState(int x, int y, int state) {
             return ((state ^ 0x811c9dc5 ^ x) * 0x1000193 ^ y) * 0x1000193;
@@ -845,6 +933,22 @@ public interface FlawedPointHash extends IPointHash, IFlawed {
         @Override
         public String getTag() {
             return "FlowerHash";
+        }
+
+        @Override
+        public String stringSerialize() {
+            return "`" + state + "`";
+        }
+
+        @Override
+        public FlowerHash stringDeserialize(String data) {
+            state = Base.BASE10.readLong(data, 1, data.length() - 1);
+            return this;
+        }
+
+        @Override
+        public FlowerHash copy() {
+            return new FlowerHash(state);
         }
 
         public long getState() {
@@ -976,6 +1080,22 @@ public interface FlawedPointHash extends IPointHash, IFlawed {
         @Override
         public String getTag() {
             return "LowLeaningHash";
+        }
+
+        @Override
+        public String stringSerialize() {
+            return "`" + state + "`";
+        }
+
+        @Override
+        public LowLeaningHash stringDeserialize(String data) {
+            state = Base.BASE10.readInt(data, 1, data.length() - 1);
+            return this;
+        }
+
+        @Override
+        public LowLeaningHash copy() {
+            return new LowLeaningHash(state);
         }
 
         public int getState() {

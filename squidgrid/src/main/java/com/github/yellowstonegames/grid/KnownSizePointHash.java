@@ -16,6 +16,8 @@
 
 package com.github.yellowstonegames.grid;
 
+import com.github.tommyettinger.digital.Base;
+
 /**
  * A very simple point hash meant only for fixed-size grids, and only for when the hash must be unique but does
  * not need to be randomized. If a hashed collection such as a Map has sufficient capacity to hold all items on
@@ -27,7 +29,11 @@ package com.github.yellowstonegames.grid;
  */
 public class KnownSizePointHash extends IPointHash.IntImpl {
 
-    public final int width;
+    /**
+     * The known width of the area of points being hashed; must always be greater than 0.
+     */
+    public int width;
+
     /**
      * Creates a KnownSizePointHash with a grid width of 80.
      */
@@ -56,6 +62,24 @@ public class KnownSizePointHash extends IPointHash.IntImpl {
     @Override
     public String getTag() {
         return "KnownSizePointHash";
+    }
+
+    @Override
+    public String stringSerialize() {
+        return "`" + state + "~" + width + "`";
+    }
+
+    @Override
+    public KnownSizePointHash stringDeserialize(String data) {
+        int tilde = data.indexOf('~');
+        state = Base.BASE10.readInt(data, 1, tilde);
+        width = Base.BASE10.readInt(data, tilde + 1, data.length() - 1);
+        return this;
+    }
+
+    @Override
+    public KnownSizePointHash copy() {
+        return new KnownSizePointHash(state, width);
     }
 
     @Override

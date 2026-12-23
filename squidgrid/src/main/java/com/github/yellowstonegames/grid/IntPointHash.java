@@ -16,6 +16,8 @@
 
 package com.github.yellowstonegames.grid;
 
+import com.github.tommyettinger.digital.Base;
+
 /**
  * A group of similar methods for getting hashes of points based on int coordinates in 2, 3, 4, or 6 dimensions and
  * an int for state; the code is similar to {@link LongPointHash} but will be much faster on GWT. This hash has high
@@ -45,6 +47,22 @@ public final class IntPointHash extends IPointHash.IntImpl {
     @Override
     public String getTag() {
         return "IntPointHash";
+    }
+
+    @Override
+    public String stringSerialize() {
+        return "`" + state + "`";
+    }
+
+    @Override
+    public IntPointHash stringDeserialize(String data) {
+        state = Base.BASE10.readInt(data, 1, data.length() - 1);
+        return this;
+    }
+
+    @Override
+    public IntPointHash copy() {
+        return new IntPointHash(state);
     }
 
     public int getState() {
