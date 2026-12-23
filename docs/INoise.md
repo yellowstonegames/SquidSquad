@@ -60,6 +60,546 @@ NoiseWrapper{wrapped=BadgerNoise{seed=1}, frequency=0.0625, mode=4, octaves=3, f
 
 ![Noise Preview](noise/_0.0625~4~3~0~BdgN_1__.png)
 
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=IntPointHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=0, octaves=1, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~0~1~0~BaHN_1~IntPointHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=IntPointHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=0, octaves=2, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~0~2~0~BaHN_1~IntPointHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=IntPointHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=0, octaves=3, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~0~3~0~BaHN_1~IntPointHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=IntPointHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=1, octaves=1, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~1~1~0~BaHN_1~IntPointHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=IntPointHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=1, octaves=2, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~1~2~0~BaHN_1~IntPointHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=IntPointHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=1, octaves=3, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~1~3~0~BaHN_1~IntPointHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=IntPointHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=2, octaves=1, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~2~1~0~BaHN_1~IntPointHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=IntPointHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=2, octaves=2, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~2~2~0~BaHN_1~IntPointHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=IntPointHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=2, octaves=3, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~2~3~0~BaHN_1~IntPointHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=IntPointHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=3, octaves=1, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~3~1~0~BaHN_1~IntPointHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=IntPointHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=3, octaves=2, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~3~2~0~BaHN_1~IntPointHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=IntPointHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=3, octaves=3, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~3~3~0~BaHN_1~IntPointHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=IntPointHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=4, octaves=1, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~4~1~0~BaHN_1~IntPointHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=IntPointHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=4, octaves=2, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~4~2~0~BaHN_1~IntPointHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=IntPointHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=4, octaves=3, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~4~3~0~BaHN_1~IntPointHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=LongPointHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=0, octaves=1, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~0~1~0~BaHN_1~LongPointHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=LongPointHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=0, octaves=2, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~0~2~0~BaHN_1~LongPointHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=LongPointHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=0, octaves=3, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~0~3~0~BaHN_1~LongPointHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=LongPointHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=1, octaves=1, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~1~1~0~BaHN_1~LongPointHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=LongPointHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=1, octaves=2, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~1~2~0~BaHN_1~LongPointHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=LongPointHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=1, octaves=3, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~1~3~0~BaHN_1~LongPointHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=LongPointHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=2, octaves=1, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~2~1~0~BaHN_1~LongPointHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=LongPointHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=2, octaves=2, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~2~2~0~BaHN_1~LongPointHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=LongPointHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=2, octaves=3, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~2~3~0~BaHN_1~LongPointHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=LongPointHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=3, octaves=1, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~3~1~0~BaHN_1~LongPointHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=LongPointHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=3, octaves=2, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~3~2~0~BaHN_1~LongPointHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=LongPointHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=3, octaves=3, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~3~3~0~BaHN_1~LongPointHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=LongPointHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=4, octaves=1, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~4~1~0~BaHN_1~LongPointHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=LongPointHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=4, octaves=2, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~4~2~0~BaHN_1~LongPointHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=LongPointHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=4, octaves=3, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~4~3~0~BaHN_1~LongPointHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=RugHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=0, octaves=1, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~0~1~0~BaHN_1~RugHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=RugHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=0, octaves=2, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~0~2~0~BaHN_1~RugHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=RugHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=0, octaves=3, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~0~3~0~BaHN_1~RugHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=RugHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=1, octaves=1, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~1~1~0~BaHN_1~RugHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=RugHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=1, octaves=2, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~1~2~0~BaHN_1~RugHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=RugHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=1, octaves=3, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~1~3~0~BaHN_1~RugHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=RugHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=2, octaves=1, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~2~1~0~BaHN_1~RugHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=RugHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=2, octaves=2, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~2~2~0~BaHN_1~RugHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=RugHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=2, octaves=3, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~2~3~0~BaHN_1~RugHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=RugHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=3, octaves=1, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~3~1~0~BaHN_1~RugHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=RugHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=3, octaves=2, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~3~2~0~BaHN_1~RugHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=RugHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=3, octaves=3, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~3~3~0~BaHN_1~RugHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=RugHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=4, octaves=1, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~4~1~0~BaHN_1~RugHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=RugHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=4, octaves=2, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~4~2~0~BaHN_1~RugHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=RugHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=4, octaves=3, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~4~3~0~BaHN_1~RugHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=CubeHash, pointHash (serialized)=`1~8`}, frequency=0.0625, mode=0, octaves=1, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~0~1~0~BaHN_1~CubeHash_1~8___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=CubeHash, pointHash (serialized)=`1~8`}, frequency=0.0625, mode=0, octaves=2, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~0~2~0~BaHN_1~CubeHash_1~8___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=CubeHash, pointHash (serialized)=`1~8`}, frequency=0.0625, mode=0, octaves=3, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~0~3~0~BaHN_1~CubeHash_1~8___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=CubeHash, pointHash (serialized)=`1~8`}, frequency=0.0625, mode=1, octaves=1, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~1~1~0~BaHN_1~CubeHash_1~8___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=CubeHash, pointHash (serialized)=`1~8`}, frequency=0.0625, mode=1, octaves=2, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~1~2~0~BaHN_1~CubeHash_1~8___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=CubeHash, pointHash (serialized)=`1~8`}, frequency=0.0625, mode=1, octaves=3, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~1~3~0~BaHN_1~CubeHash_1~8___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=CubeHash, pointHash (serialized)=`1~8`}, frequency=0.0625, mode=2, octaves=1, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~2~1~0~BaHN_1~CubeHash_1~8___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=CubeHash, pointHash (serialized)=`1~8`}, frequency=0.0625, mode=2, octaves=2, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~2~2~0~BaHN_1~CubeHash_1~8___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=CubeHash, pointHash (serialized)=`1~8`}, frequency=0.0625, mode=2, octaves=3, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~2~3~0~BaHN_1~CubeHash_1~8___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=CubeHash, pointHash (serialized)=`1~8`}, frequency=0.0625, mode=3, octaves=1, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~3~1~0~BaHN_1~CubeHash_1~8___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=CubeHash, pointHash (serialized)=`1~8`}, frequency=0.0625, mode=3, octaves=2, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~3~2~0~BaHN_1~CubeHash_1~8___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=CubeHash, pointHash (serialized)=`1~8`}, frequency=0.0625, mode=3, octaves=3, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~3~3~0~BaHN_1~CubeHash_1~8___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=CubeHash, pointHash (serialized)=`1~8`}, frequency=0.0625, mode=4, octaves=1, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~4~1~0~BaHN_1~CubeHash_1~8___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=CubeHash, pointHash (serialized)=`1~8`}, frequency=0.0625, mode=4, octaves=2, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~4~2~0~BaHN_1~CubeHash_1~8___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=CubeHash, pointHash (serialized)=`1~8`}, frequency=0.0625, mode=4, octaves=3, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~4~3~0~BaHN_1~CubeHash_1~8___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=SquishedCubeHash, pointHash (serialized)=`1~8`}, frequency=0.0625, mode=0, octaves=1, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~0~1~0~BaHN_1~SquishedCubeHash_1~8___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=SquishedCubeHash, pointHash (serialized)=`1~8`}, frequency=0.0625, mode=0, octaves=2, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~0~2~0~BaHN_1~SquishedCubeHash_1~8___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=SquishedCubeHash, pointHash (serialized)=`1~8`}, frequency=0.0625, mode=0, octaves=3, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~0~3~0~BaHN_1~SquishedCubeHash_1~8___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=SquishedCubeHash, pointHash (serialized)=`1~8`}, frequency=0.0625, mode=1, octaves=1, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~1~1~0~BaHN_1~SquishedCubeHash_1~8___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=SquishedCubeHash, pointHash (serialized)=`1~8`}, frequency=0.0625, mode=1, octaves=2, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~1~2~0~BaHN_1~SquishedCubeHash_1~8___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=SquishedCubeHash, pointHash (serialized)=`1~8`}, frequency=0.0625, mode=1, octaves=3, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~1~3~0~BaHN_1~SquishedCubeHash_1~8___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=SquishedCubeHash, pointHash (serialized)=`1~8`}, frequency=0.0625, mode=2, octaves=1, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~2~1~0~BaHN_1~SquishedCubeHash_1~8___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=SquishedCubeHash, pointHash (serialized)=`1~8`}, frequency=0.0625, mode=2, octaves=2, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~2~2~0~BaHN_1~SquishedCubeHash_1~8___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=SquishedCubeHash, pointHash (serialized)=`1~8`}, frequency=0.0625, mode=2, octaves=3, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~2~3~0~BaHN_1~SquishedCubeHash_1~8___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=SquishedCubeHash, pointHash (serialized)=`1~8`}, frequency=0.0625, mode=3, octaves=1, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~3~1~0~BaHN_1~SquishedCubeHash_1~8___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=SquishedCubeHash, pointHash (serialized)=`1~8`}, frequency=0.0625, mode=3, octaves=2, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~3~2~0~BaHN_1~SquishedCubeHash_1~8___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=SquishedCubeHash, pointHash (serialized)=`1~8`}, frequency=0.0625, mode=3, octaves=3, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~3~3~0~BaHN_1~SquishedCubeHash_1~8___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=SquishedCubeHash, pointHash (serialized)=`1~8`}, frequency=0.0625, mode=4, octaves=1, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~4~1~0~BaHN_1~SquishedCubeHash_1~8___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=SquishedCubeHash, pointHash (serialized)=`1~8`}, frequency=0.0625, mode=4, octaves=2, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~4~2~0~BaHN_1~SquishedCubeHash_1~8___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=SquishedCubeHash, pointHash (serialized)=`1~8`}, frequency=0.0625, mode=4, octaves=3, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~4~3~0~BaHN_1~SquishedCubeHash_1~8___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=QuiltHash, pointHash (serialized)=`1~8`}, frequency=0.0625, mode=0, octaves=1, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~0~1~0~BaHN_1~QuiltHash_1~8___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=QuiltHash, pointHash (serialized)=`1~8`}, frequency=0.0625, mode=0, octaves=2, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~0~2~0~BaHN_1~QuiltHash_1~8___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=QuiltHash, pointHash (serialized)=`1~8`}, frequency=0.0625, mode=0, octaves=3, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~0~3~0~BaHN_1~QuiltHash_1~8___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=QuiltHash, pointHash (serialized)=`1~8`}, frequency=0.0625, mode=1, octaves=1, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~1~1~0~BaHN_1~QuiltHash_1~8___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=QuiltHash, pointHash (serialized)=`1~8`}, frequency=0.0625, mode=1, octaves=2, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~1~2~0~BaHN_1~QuiltHash_1~8___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=QuiltHash, pointHash (serialized)=`1~8`}, frequency=0.0625, mode=1, octaves=3, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~1~3~0~BaHN_1~QuiltHash_1~8___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=QuiltHash, pointHash (serialized)=`1~8`}, frequency=0.0625, mode=2, octaves=1, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~2~1~0~BaHN_1~QuiltHash_1~8___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=QuiltHash, pointHash (serialized)=`1~8`}, frequency=0.0625, mode=2, octaves=2, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~2~2~0~BaHN_1~QuiltHash_1~8___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=QuiltHash, pointHash (serialized)=`1~8`}, frequency=0.0625, mode=2, octaves=3, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~2~3~0~BaHN_1~QuiltHash_1~8___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=QuiltHash, pointHash (serialized)=`1~8`}, frequency=0.0625, mode=3, octaves=1, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~3~1~0~BaHN_1~QuiltHash_1~8___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=QuiltHash, pointHash (serialized)=`1~8`}, frequency=0.0625, mode=3, octaves=2, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~3~2~0~BaHN_1~QuiltHash_1~8___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=QuiltHash, pointHash (serialized)=`1~8`}, frequency=0.0625, mode=3, octaves=3, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~3~3~0~BaHN_1~QuiltHash_1~8___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=QuiltHash, pointHash (serialized)=`1~8`}, frequency=0.0625, mode=4, octaves=1, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~4~1~0~BaHN_1~QuiltHash_1~8___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=QuiltHash, pointHash (serialized)=`1~8`}, frequency=0.0625, mode=4, octaves=2, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~4~2~0~BaHN_1~QuiltHash_1~8___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=QuiltHash, pointHash (serialized)=`1~8`}, frequency=0.0625, mode=4, octaves=3, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~4~3~0~BaHN_1~QuiltHash_1~8___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=FlowerHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=0, octaves=1, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~0~1~0~BaHN_1~FlowerHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=FlowerHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=0, octaves=2, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~0~2~0~BaHN_1~FlowerHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=FlowerHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=0, octaves=3, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~0~3~0~BaHN_1~FlowerHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=FlowerHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=1, octaves=1, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~1~1~0~BaHN_1~FlowerHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=FlowerHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=1, octaves=2, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~1~2~0~BaHN_1~FlowerHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=FlowerHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=1, octaves=3, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~1~3~0~BaHN_1~FlowerHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=FlowerHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=2, octaves=1, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~2~1~0~BaHN_1~FlowerHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=FlowerHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=2, octaves=2, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~2~2~0~BaHN_1~FlowerHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=FlowerHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=2, octaves=3, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~2~3~0~BaHN_1~FlowerHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=FlowerHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=3, octaves=1, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~3~1~0~BaHN_1~FlowerHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=FlowerHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=3, octaves=2, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~3~2~0~BaHN_1~FlowerHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=FlowerHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=3, octaves=3, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~3~3~0~BaHN_1~FlowerHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=FlowerHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=4, octaves=1, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~4~1~0~BaHN_1~FlowerHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=FlowerHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=4, octaves=2, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~4~2~0~BaHN_1~FlowerHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=FlowerHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=4, octaves=3, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~4~3~0~BaHN_1~FlowerHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=LowLeaningHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=0, octaves=1, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~0~1~0~BaHN_1~LowLeaningHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=LowLeaningHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=0, octaves=2, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~0~2~0~BaHN_1~LowLeaningHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=LowLeaningHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=0, octaves=3, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~0~3~0~BaHN_1~LowLeaningHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=LowLeaningHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=1, octaves=1, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~1~1~0~BaHN_1~LowLeaningHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=LowLeaningHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=1, octaves=2, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~1~2~0~BaHN_1~LowLeaningHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=LowLeaningHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=1, octaves=3, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~1~3~0~BaHN_1~LowLeaningHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=LowLeaningHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=2, octaves=1, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~2~1~0~BaHN_1~LowLeaningHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=LowLeaningHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=2, octaves=2, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~2~2~0~BaHN_1~LowLeaningHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=LowLeaningHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=2, octaves=3, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~2~3~0~BaHN_1~LowLeaningHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=LowLeaningHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=3, octaves=1, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~3~1~0~BaHN_1~LowLeaningHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=LowLeaningHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=3, octaves=2, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~3~2~0~BaHN_1~LowLeaningHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=LowLeaningHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=3, octaves=3, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~3~3~0~BaHN_1~LowLeaningHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=LowLeaningHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=4, octaves=1, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~4~1~0~BaHN_1~LowLeaningHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=LowLeaningHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=4, octaves=2, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~4~2~0~BaHN_1~LowLeaningHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=LowLeaningHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=4, octaves=3, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~4~3~0~BaHN_1~LowLeaningHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=FNVHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=0, octaves=1, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~0~1~0~BaHN_1~FNVHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=FNVHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=0, octaves=2, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~0~2~0~BaHN_1~FNVHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=FNVHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=0, octaves=3, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~0~3~0~BaHN_1~FNVHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=FNVHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=1, octaves=1, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~1~1~0~BaHN_1~FNVHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=FNVHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=1, octaves=2, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~1~2~0~BaHN_1~FNVHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=FNVHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=1, octaves=3, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~1~3~0~BaHN_1~FNVHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=FNVHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=2, octaves=1, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~2~1~0~BaHN_1~FNVHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=FNVHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=2, octaves=2, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~2~2~0~BaHN_1~FNVHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=FNVHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=2, octaves=3, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~2~3~0~BaHN_1~FNVHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=FNVHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=3, octaves=1, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~3~1~0~BaHN_1~FNVHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=FNVHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=3, octaves=2, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~3~2~0~BaHN_1~FNVHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=FNVHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=3, octaves=3, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~3~3~0~BaHN_1~FNVHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=FNVHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=4, octaves=1, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~4~1~0~BaHN_1~FNVHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=FNVHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=4, octaves=2, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~4~2~0~BaHN_1~FNVHash_1___.png)
+
+NoiseWrapper{wrapped=BasicHashNoise{seed=1, pointHash=FNVHash, pointHash (serialized)=`1`}, frequency=0.0625, mode=4, octaves=3, fractalSpiral=false}:
+
+![Noise Preview](noise/_0.0625~4~3~0~BaHN_1~FNVHash_1___.png)
+
 NoiseWrapper{wrapped=BitNoise{seed=1, bits=1, resolution=4}, frequency=0.0625, mode=0, octaves=1, fractalSpiral=false}:
 
 ![Noise Preview](noise/_0.0625~0~1~0~BitN_1~1~4__.png)
