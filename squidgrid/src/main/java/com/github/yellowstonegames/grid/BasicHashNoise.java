@@ -16,6 +16,7 @@
 
 package com.github.yellowstonegames.grid;
 
+import com.github.tommyettinger.digital.Base;
 import com.github.yellowstonegames.core.ISerializersNeeded;
 import com.github.yellowstonegames.core.annotations.GwtIncompatible;
 
@@ -25,13 +26,11 @@ import java.util.List;
 import static com.github.tommyettinger.digital.MathTools.fastFloor;
 
 /**
- * Makes 2D through 6D value noise that simply preserves the behavior of an {@link IPointHash}, including intentional
+ * Makes 2D through 7D value noise that simply preserves the behavior of an {@link IPointHash}, including intentional
  * (or unintentional) artifacts that the point hash produces. This is more useful with intentionally-flawed point hashes
- * from {@link FlawedPointHash}, such as {@link com.github.yellowstonegames.grid.FlawedPointHash.FlowerHash}. Note that
- * because this uses an arbitrary IPointHash (and that interface doesn't define any way to serialize itself), you can't
- * serialize or deserialize a BasicHashNoise to or from a String. Binary serialization (such as using Kryo) still works.
+ * from {@link FlawedPointHash}, such as {@link com.github.yellowstonegames.grid.FlawedPointHash.FlowerHash}.
  */
-public class BasicHashNoise implements INoise, ISerializersNeeded {
+public class BasicHashNoise implements INoise {
     public static final BasicHashNoise instance = new BasicHashNoise();
     public int seed;
     public IPointHash pointHash;
@@ -116,38 +115,37 @@ public class BasicHashNoise implements INoise, ISerializersNeeded {
     }
 
     /**
-     * Because this needs to write an {@link IPointHash}, but that interface can't be serialized, this throws an
-     * {@link UnsupportedOperationException} only.
+     * Writes the seed and serialization info for the point hash this uses to a String.
      *
-     * @return never returns normally
+     * @return a String that can be read by {@link #stringDeserialize(String)}
      */
     @Override
     public String stringSerialize() {
-        throw new UnsupportedOperationException("BasicHashNoise cannot be serialized to a String because there \n" +
-                "is no way to serialize or deserialize an arbitrary IPointHash, which BasicHashNoise uses.");
+        return "`" + seed + "~" + IPointHash.Serializer.serialize(pointHash) + "`";
     }
 
     /**
-     * Because this needs to read an {@link IPointHash}, but that interface can't be deserialized, this throws an
-     * {@link UnsupportedOperationException} only.
+     * Reads in a seed and serialization info for the point hash this uses, and sets this BasicHashNoise to use them.
      *
      * @param data a serialized String, typically produced by {@link #stringSerialize()}
-     * @return never returns normally
+     * @return this BasicHashNoise, after modifications
      */
     @Override
     public BasicHashNoise stringDeserialize(String data) {
-        throw new UnsupportedOperationException("BasicHashNoise cannot be deserialized from a String because there \n" +
-                "is no way to serialize or deserialize an arbitrary IPointHash, which BasicHashNoise uses.");
+        int tilde = data.indexOf('~');
+        setSeed(Base.BASE10.readLong(data, 1, tilde));
+        pointHash = IPointHash.Serializer.deserialize(data.substring(tilde + 1, data.length() - 1));
+        return this;
     }
 
     /**
-     * Creates a copy of this BasicHashNoise, which is a shallow copy here and assumes {@link #pointHash} has no mutable
-     * state that could need a deep copy.
+     * Creates a copy of this BasicHashNoise, which also deep-copies the {@link #pointHash}.
+     *
      * @return a copy of this BasicHashNoise
      */
     @Override
     public BasicHashNoise copy() {
-        return new BasicHashNoise(this.seed, pointHash);
+        return new BasicHashNoise(this.seed, pointHash.copy());
     }
 
     @Override
@@ -547,7 +545,8 @@ public class BasicHashNoise implements INoise, ISerializersNeeded {
     public String toString() {
         return "BasicHashNoise{" +
                 "seed=" + seed +
-                ", pointHash=" + pointHash +
+                ", pointHash=" + pointHash.getTag() +
+                ", pointHash (serialized)=" + pointHash.stringSerialize() +
                 '}';
     }
 
@@ -558,17 +557,11 @@ public class BasicHashNoise implements INoise, ISerializersNeeded {
 
         BasicHashNoise that = (BasicHashNoise) o;
 
-        return seed == that.seed;
+        return seed == that.seed && pointHash.getTag().equals(that.pointHash.getTag());
     }
 
     @Override
     public int hashCode() {
-        return seed;
-    }
-
-    @GwtIncompatible
-    @Override
-    public List<Class<?>> getSerializersNeeded() {
-        return Collections.singletonList(pointHash.getClass());
+        return seed + 31 * pointHash.getTag().hashCode();
     }
 }
