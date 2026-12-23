@@ -132,7 +132,7 @@ public class BadgerNoise implements INoise {
     @Override
     public String toString() {
         return "BadgerNoise{" +
-                "state=" + seed +
+                "seed=" + seed +
                 '}';
     }
 

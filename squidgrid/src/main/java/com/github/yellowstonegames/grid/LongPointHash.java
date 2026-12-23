@@ -58,7 +58,7 @@ public final class LongPointHash extends IPointHash.LongImpl
     public int hashWithState(int x, int y, int z, int w, int u, int state) {
         return (int)hashAll(x, y, z, w, u, state);
     }
-    
+
     @Override
     public int hashWithState(int x, int y, int z, int w, int u, int v, int state) {
         return (int)hashAll(x, y, z, w, u, v, state);
@@ -66,6 +66,36 @@ public final class LongPointHash extends IPointHash.LongImpl
 
     @Override
     public int hashWithState(int x, int y, int z, int w, int u, int v, int m, int state) {
+        return (int)hashAll(x, y, z, w, u, v, m, state);
+    }
+
+    @Override
+    public int hashWithState(int x, int y, long state) {
+        return (int)hashAll(x, y, state);
+    }
+
+    @Override
+    public int hashWithState(int x, int y, int z, long state) {
+        return (int)hashAll(x, y, z, state);
+    }
+
+    @Override
+    public int hashWithState(int x, int y, int z, int w, long state) {
+        return (int)hashAll(x, y, z, w, state);
+    }
+
+    @Override
+    public int hashWithState(int x, int y, int z, int w, int u, long state) {
+        return (int)hashAll(x, y, z, w, u, state);
+    }
+
+    @Override
+    public int hashWithState(int x, int y, int z, int w, int u, int v, long state) {
+        return (int)hashAll(x, y, z, w, u, v, state);
+    }
+
+    @Override
+    public int hashWithState(int x, int y, int z, int w, int u, int v, int m, long state) {
         return (int)hashAll(x, y, z, w, u, v, m, state);
     }
 

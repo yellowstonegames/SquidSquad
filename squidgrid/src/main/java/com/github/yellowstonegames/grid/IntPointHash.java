@@ -76,6 +76,36 @@ public final class IntPointHash extends IPointHash.IntImpl {
         return hashAll(x, y, z, w, u, v, m, state);
     }
 
+    @Override
+    public int hashWithState(int x, int y, long state) {
+        return hashWithState(x, y, (int)(state ^ state >>> 32));
+    }
+
+    @Override
+    public int hashWithState(int x, int y, int z, long state) {
+        return hashWithState(x, y, z, (int)(state ^ state >>> 32));
+    }
+
+    @Override
+    public int hashWithState(int x, int y, int z, int w, long state) {
+        return hashWithState(x, y, z, w, (int)(state ^ state >>> 32));
+    }
+
+    @Override
+    public int hashWithState(int x, int y, int z, int w, int u, long state) {
+        return hashWithState(x, y, z, w, u, (int)(state ^ state >>> 32));
+    }
+
+    @Override
+    public int hashWithState(int x, int y, int z, int w, int u, int v, long state) {
+        return hashWithState(x, y, z, w, u, v, (int)(state ^ state >>> 32));
+    }
+
+    @Override
+    public int hashWithState(int x, int y, int z, int w, int u, int v, int m, long state) {
+        return hashWithState(x, y, z, w, u, v, m, (int)(state ^ state >>> 32));
+    }
+
     /**
      * A 32-bit point hash that smashes x and y into s using XOR and multiplications by harmonious numbers,
      * then runs a simple unary hash on s and returns it. Has better performance than HastyPointHash, especially for
@@ -141,7 +171,7 @@ public final class IntPointHash extends IPointHash.IntImpl {
      * @param z z position, as an int
      * @param w w position, as an int
      * @param u u position, as an int
-     * @param s any int, a seed to be able to produce many hashes for a given point 
+     * @param s any int, a seed to be able to produce many hashes for a given point
      * @return 32-bit hash of the x,y,z,w,u point with the given state s
      */
     public static int hashAll(int x, int y, int z, int w, int u, int s) {
@@ -509,7 +539,7 @@ public final class IntPointHash extends IPointHash.IntImpl {
      * @param w w position, as an int
      * @param u u position, as an int
      * @param v v position, as an int
-     * @param s any int, a seed to be able to produce many hashes for a given point 
+     * @param s any int, a seed to be able to produce many hashes for a given point
      * @return 5-bit hash of the x,y,z,w,u,v point with the given state s
      */
     public static int hash32(int x, int y, int z, int w, int u, int v, int s) {

@@ -1,62 +1,62 @@
 # Noise Previews
 
-NoiseWrapper{wrapped=BadgerNoise{state=1}, frequency=0.0625, mode=0, octaves=1, fractalSpiral=false}:
+NoiseWrapper{wrapped=BadgerNoise{seed=1}, frequency=0.0625, mode=0, octaves=1, fractalSpiral=false}:
 
 ![Noise Preview](noise/_0.0625~0~1~0~BdgN_1__.png)
 
-NoiseWrapper{wrapped=BadgerNoise{state=1}, frequency=0.0625, mode=0, octaves=2, fractalSpiral=false}:
+NoiseWrapper{wrapped=BadgerNoise{seed=1}, frequency=0.0625, mode=0, octaves=2, fractalSpiral=false}:
 
 ![Noise Preview](noise/_0.0625~0~2~0~BdgN_1__.png)
 
-NoiseWrapper{wrapped=BadgerNoise{state=1}, frequency=0.0625, mode=0, octaves=3, fractalSpiral=false}:
+NoiseWrapper{wrapped=BadgerNoise{seed=1}, frequency=0.0625, mode=0, octaves=3, fractalSpiral=false}:
 
 ![Noise Preview](noise/_0.0625~0~3~0~BdgN_1__.png)
 
-NoiseWrapper{wrapped=BadgerNoise{state=1}, frequency=0.0625, mode=1, octaves=1, fractalSpiral=false}:
+NoiseWrapper{wrapped=BadgerNoise{seed=1}, frequency=0.0625, mode=1, octaves=1, fractalSpiral=false}:
 
 ![Noise Preview](noise/_0.0625~1~1~0~BdgN_1__.png)
 
-NoiseWrapper{wrapped=BadgerNoise{state=1}, frequency=0.0625, mode=1, octaves=2, fractalSpiral=false}:
+NoiseWrapper{wrapped=BadgerNoise{seed=1}, frequency=0.0625, mode=1, octaves=2, fractalSpiral=false}:
 
 ![Noise Preview](noise/_0.0625~1~2~0~BdgN_1__.png)
 
-NoiseWrapper{wrapped=BadgerNoise{state=1}, frequency=0.0625, mode=1, octaves=3, fractalSpiral=false}:
+NoiseWrapper{wrapped=BadgerNoise{seed=1}, frequency=0.0625, mode=1, octaves=3, fractalSpiral=false}:
 
 ![Noise Preview](noise/_0.0625~1~3~0~BdgN_1__.png)
 
-NoiseWrapper{wrapped=BadgerNoise{state=1}, frequency=0.0625, mode=2, octaves=1, fractalSpiral=false}:
+NoiseWrapper{wrapped=BadgerNoise{seed=1}, frequency=0.0625, mode=2, octaves=1, fractalSpiral=false}:
 
 ![Noise Preview](noise/_0.0625~2~1~0~BdgN_1__.png)
 
-NoiseWrapper{wrapped=BadgerNoise{state=1}, frequency=0.0625, mode=2, octaves=2, fractalSpiral=false}:
+NoiseWrapper{wrapped=BadgerNoise{seed=1}, frequency=0.0625, mode=2, octaves=2, fractalSpiral=false}:
 
 ![Noise Preview](noise/_0.0625~2~2~0~BdgN_1__.png)
 
-NoiseWrapper{wrapped=BadgerNoise{state=1}, frequency=0.0625, mode=2, octaves=3, fractalSpiral=false}:
+NoiseWrapper{wrapped=BadgerNoise{seed=1}, frequency=0.0625, mode=2, octaves=3, fractalSpiral=false}:
 
 ![Noise Preview](noise/_0.0625~2~3~0~BdgN_1__.png)
 
-NoiseWrapper{wrapped=BadgerNoise{state=1}, frequency=0.0625, mode=3, octaves=1, fractalSpiral=false}:
+NoiseWrapper{wrapped=BadgerNoise{seed=1}, frequency=0.0625, mode=3, octaves=1, fractalSpiral=false}:
 
 ![Noise Preview](noise/_0.0625~3~1~0~BdgN_1__.png)
 
-NoiseWrapper{wrapped=BadgerNoise{state=1}, frequency=0.0625, mode=3, octaves=2, fractalSpiral=false}:
+NoiseWrapper{wrapped=BadgerNoise{seed=1}, frequency=0.0625, mode=3, octaves=2, fractalSpiral=false}:
 
 ![Noise Preview](noise/_0.0625~3~2~0~BdgN_1__.png)
 
-NoiseWrapper{wrapped=BadgerNoise{state=1}, frequency=0.0625, mode=3, octaves=3, fractalSpiral=false}:
+NoiseWrapper{wrapped=BadgerNoise{seed=1}, frequency=0.0625, mode=3, octaves=3, fractalSpiral=false}:
 
 ![Noise Preview](noise/_0.0625~3~3~0~BdgN_1__.png)
 
-NoiseWrapper{wrapped=BadgerNoise{state=1}, frequency=0.0625, mode=4, octaves=1, fractalSpiral=false}:
+NoiseWrapper{wrapped=BadgerNoise{seed=1}, frequency=0.0625, mode=4, octaves=1, fractalSpiral=false}:
 
 ![Noise Preview](noise/_0.0625~4~1~0~BdgN_1__.png)
 
-NoiseWrapper{wrapped=BadgerNoise{state=1}, frequency=0.0625, mode=4, octaves=2, fractalSpiral=false}:
+NoiseWrapper{wrapped=BadgerNoise{seed=1}, frequency=0.0625, mode=4, octaves=2, fractalSpiral=false}:
 
 ![Noise Preview](noise/_0.0625~4~2~0~BdgN_1__.png)
 
-NoiseWrapper{wrapped=BadgerNoise{state=1}, frequency=0.0625, mode=4, octaves=3, fractalSpiral=false}:
+NoiseWrapper{wrapped=BadgerNoise{seed=1}, frequency=0.0625, mode=4, octaves=3, fractalSpiral=false}:
 
 ![Noise Preview](noise/_0.0625~4~3~0~BdgN_1__.png)
 
@@ -2220,63 +2220,63 @@ NoiseWrapper{wrapped=SimplexNoiseScaled{seed=21130147473954}, frequency=0.0625, 
 
 ![Noise Preview](noise/_0.0625~4~3~0~SiSN_21130147473954__.png)
 
-NoiseWrapper{wrapped=SnakeNoise{state=2135587861}, frequency=0.0625, mode=0, octaves=1, fractalSpiral=false}:
+NoiseWrapper{wrapped=SnakeNoise{seed=2135587861}, frequency=0.0625, mode=0, octaves=1, fractalSpiral=false}:
 
 ![Noise Preview](noise/_0.0625~0~1~0~SnkN_2135587861__.png)
 
-NoiseWrapper{wrapped=SnakeNoise{state=2135587861}, frequency=0.0625, mode=0, octaves=2, fractalSpiral=false}:
+NoiseWrapper{wrapped=SnakeNoise{seed=2135587861}, frequency=0.0625, mode=0, octaves=2, fractalSpiral=false}:
 
 ![Noise Preview](noise/_0.0625~0~2~0~SnkN_2135587861__.png)
 
-NoiseWrapper{wrapped=SnakeNoise{state=2135587861}, frequency=0.0625, mode=0, octaves=3, fractalSpiral=false}:
+NoiseWrapper{wrapped=SnakeNoise{seed=2135587861}, frequency=0.0625, mode=0, octaves=3, fractalSpiral=false}:
 
 ![Noise Preview](noise/_0.0625~0~3~0~SnkN_2135587861__.png)
 
-NoiseWrapper{wrapped=SnakeNoise{state=2135587861}, frequency=0.0625, mode=1, octaves=1, fractalSpiral=false}:
+NoiseWrapper{wrapped=SnakeNoise{seed=2135587861}, frequency=0.0625, mode=1, octaves=1, fractalSpiral=false}:
 
 ![Noise Preview](noise/_0.0625~1~1~0~SnkN_2135587861__.png)
 
-NoiseWrapper{wrapped=SnakeNoise{state=2135587861}, frequency=0.0625, mode=1, octaves=2, fractalSpiral=false}:
+NoiseWrapper{wrapped=SnakeNoise{seed=2135587861}, frequency=0.0625, mode=1, octaves=2, fractalSpiral=false}:
 
 ![Noise Preview](noise/_0.0625~1~2~0~SnkN_2135587861__.png)
 
-NoiseWrapper{wrapped=SnakeNoise{state=2135587861}, frequency=0.0625, mode=1, octaves=3, fractalSpiral=false}:
+NoiseWrapper{wrapped=SnakeNoise{seed=2135587861}, frequency=0.0625, mode=1, octaves=3, fractalSpiral=false}:
 
 ![Noise Preview](noise/_0.0625~1~3~0~SnkN_2135587861__.png)
 
-NoiseWrapper{wrapped=SnakeNoise{state=2135587861}, frequency=0.0625, mode=2, octaves=1, fractalSpiral=false}:
+NoiseWrapper{wrapped=SnakeNoise{seed=2135587861}, frequency=0.0625, mode=2, octaves=1, fractalSpiral=false}:
 
 ![Noise Preview](noise/_0.0625~2~1~0~SnkN_2135587861__.png)
 
-NoiseWrapper{wrapped=SnakeNoise{state=2135587861}, frequency=0.0625, mode=2, octaves=2, fractalSpiral=false}:
+NoiseWrapper{wrapped=SnakeNoise{seed=2135587861}, frequency=0.0625, mode=2, octaves=2, fractalSpiral=false}:
 
 ![Noise Preview](noise/_0.0625~2~2~0~SnkN_2135587861__.png)
 
-NoiseWrapper{wrapped=SnakeNoise{state=2135587861}, frequency=0.0625, mode=2, octaves=3, fractalSpiral=false}:
+NoiseWrapper{wrapped=SnakeNoise{seed=2135587861}, frequency=0.0625, mode=2, octaves=3, fractalSpiral=false}:
 
 ![Noise Preview](noise/_0.0625~2~3~0~SnkN_2135587861__.png)
 
-NoiseWrapper{wrapped=SnakeNoise{state=2135587861}, frequency=0.0625, mode=3, octaves=1, fractalSpiral=false}:
+NoiseWrapper{wrapped=SnakeNoise{seed=2135587861}, frequency=0.0625, mode=3, octaves=1, fractalSpiral=false}:
 
 ![Noise Preview](noise/_0.0625~3~1~0~SnkN_2135587861__.png)
 
-NoiseWrapper{wrapped=SnakeNoise{state=2135587861}, frequency=0.0625, mode=3, octaves=2, fractalSpiral=false}:
+NoiseWrapper{wrapped=SnakeNoise{seed=2135587861}, frequency=0.0625, mode=3, octaves=2, fractalSpiral=false}:
 
 ![Noise Preview](noise/_0.0625~3~2~0~SnkN_2135587861__.png)
 
-NoiseWrapper{wrapped=SnakeNoise{state=2135587861}, frequency=0.0625, mode=3, octaves=3, fractalSpiral=false}:
+NoiseWrapper{wrapped=SnakeNoise{seed=2135587861}, frequency=0.0625, mode=3, octaves=3, fractalSpiral=false}:
 
 ![Noise Preview](noise/_0.0625~3~3~0~SnkN_2135587861__.png)
 
-NoiseWrapper{wrapped=SnakeNoise{state=2135587861}, frequency=0.0625, mode=4, octaves=1, fractalSpiral=false}:
+NoiseWrapper{wrapped=SnakeNoise{seed=2135587861}, frequency=0.0625, mode=4, octaves=1, fractalSpiral=false}:
 
 ![Noise Preview](noise/_0.0625~4~1~0~SnkN_2135587861__.png)
 
-NoiseWrapper{wrapped=SnakeNoise{state=2135587861}, frequency=0.0625, mode=4, octaves=2, fractalSpiral=false}:
+NoiseWrapper{wrapped=SnakeNoise{seed=2135587861}, frequency=0.0625, mode=4, octaves=2, fractalSpiral=false}:
 
 ![Noise Preview](noise/_0.0625~4~2~0~SnkN_2135587861__.png)
 
-NoiseWrapper{wrapped=SnakeNoise{state=2135587861}, frequency=0.0625, mode=4, octaves=3, fractalSpiral=false}:
+NoiseWrapper{wrapped=SnakeNoise{seed=2135587861}, frequency=0.0625, mode=4, octaves=3, fractalSpiral=false}:
 
 ![Noise Preview](noise/_0.0625~4~3~0~SnkN_2135587861__.png)
 

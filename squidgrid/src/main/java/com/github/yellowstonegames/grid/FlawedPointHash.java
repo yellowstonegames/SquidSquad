@@ -135,6 +135,36 @@ public interface FlawedPointHash extends IPointHash, IFlawed {
         public int hashWithState(int x, int y, int z, int w, int u, int v, int m, int state) {
             return hashLongs(x, y, z, w, u, v, m, state);
         }
+
+        @Override
+        public int hashWithState(int x, int y, long state) {
+            return hashLongs(x, y, state);
+        }
+
+        @Override
+        public int hashWithState(int x, int y, int z, long state) {
+            return hashLongs(x, y, z, state);
+        }
+
+        @Override
+        public int hashWithState(int x, int y, int z, int w, long state) {
+            return hashLongs(x, y, z, w, state);
+        }
+
+        @Override
+        public int hashWithState(int x, int y, int z, int w, int u, long state) {
+            return hashLongs(x, y, z, w, u, state);
+        }
+
+        @Override
+        public int hashWithState(int x, int y, int z, int w, int u, int v, long state) {
+            return hashLongs(x, y, z, w, u, v, state);
+        }
+
+        @Override
+        public int hashWithState(int x, int y, int z, int w, int u, int v, int m, long state) {
+            return hashLongs(x, y, z, w, u, v, m, state);
+        }
     }
 
     /**
@@ -235,7 +265,7 @@ public interface FlawedPointHash extends IPointHash, IFlawed {
         public long hashLongs(long x, long y, long z, long w, long u, long s) {
             return hashLongs(x, hashLongs(y, hashLongs(z, hashLongs(w, u, s), s), s), s);
         }
-        
+
         public long hashLongs(long x, long y, long z, long w, long u, long v, long s) {
             return hashLongs(x, hashLongs(y, hashLongs(z, hashLongs(w, hashLongs(u, v, s), s), s), s), s);
         }
@@ -263,7 +293,7 @@ public interface FlawedPointHash extends IPointHash, IFlawed {
         public int hashWithState(int x, int y, int z, int w, int u, int state) {
             return (int)(hashLongs(x, y, z, w, u, state) >>> 32);
         }
-        
+
         @Override
         public int hashWithState(int x, int y, int z, int w, int u, int v, int state) {
             return (int)(hashLongs(x, y, z, w, u, v, state) >>> 32);
@@ -271,6 +301,36 @@ public interface FlawedPointHash extends IPointHash, IFlawed {
 
         @Override
         public int hashWithState(int x, int y, int z, int w, int u, int v, int m, int state) {
+            return (int)(hashLongs(x, y, z, w, u, v, m, state) >>> 32);
+        }
+
+        @Override
+        public int hashWithState(int x, int y, long state) {
+            return (int)(hashLongs(x, y, state) >>> 32);
+        }
+
+        @Override
+        public int hashWithState(int x, int y, int z, long state) {
+            return (int)(hashLongs(x, y, z, state) >>> 32);
+        }
+
+        @Override
+        public int hashWithState(int x, int y, int z, int w, long state) {
+            return (int)(hashLongs(x, y, z, w, state) >>> 32);
+        }
+
+        @Override
+        public int hashWithState(int x, int y, int z, int w, int u, long state) {
+            return (int)(hashLongs(x, y, z, w, u, state) >>> 32);
+        }
+
+        @Override
+        public int hashWithState(int x, int y, int z, int w, int u, int v, long state) {
+            return (int)(hashLongs(x, y, z, w, u, v, state) >>> 32);
+        }
+
+        @Override
+        public int hashWithState(int x, int y, int z, int w, int u, int v, int m, long state) {
             return (int)(hashLongs(x, y, z, w, u, v, m, state) >>> 32);
         }
     }
@@ -440,6 +500,36 @@ public interface FlawedPointHash extends IPointHash, IFlawed {
         public int hashWithState(int x, int y, int z, int w, int u, int v, int m, int state) {
             return (int)(hashLongs(x, y, z, w, u, v, m, state) >>> 32);
         }
+
+        @Override
+        public int hashWithState(int x, int y, long state) {
+            return (int)(hashLongs(x, y, state) >>> 32);
+        }
+
+        @Override
+        public int hashWithState(int x, int y, int z, long state) {
+            return (int)(hashLongs(x, y, z, state) >>> 32);
+        }
+
+        @Override
+        public int hashWithState(int x, int y, int z, int w, long state) {
+            return (int)(hashLongs(x, y, z, w, state) >>> 32);
+        }
+
+        @Override
+        public int hashWithState(int x, int y, int z, int w, int u, long state) {
+            return (int)(hashLongs(x, y, z, w, u, state) >>> 32);
+        }
+
+        @Override
+        public int hashWithState(int x, int y, int z, int w, int u, int v, long state) {
+            return (int)(hashLongs(x, y, z, w, u, v, state) >>> 32);
+        }
+
+        @Override
+        public int hashWithState(int x, int y, int z, int w, int u, int v, int m, long state) {
+            return (int)(hashLongs(x, y, z, w, u, v, m, state) >>> 32);
+        }
     }
 
     /**
@@ -604,6 +694,36 @@ public interface FlawedPointHash extends IPointHash, IFlawed {
         public int hashWithState(int x, int y, int z, int w, int u, int v, int m, int state) {
             return (int)(hashLongs(x, y, z, w, u, v, m, state) >>> 32);
         }
+
+        @Override
+        public int hashWithState(int x, int y, long state) {
+            return (int)(hashLongs(x, y, state) >>> 32);
+        }
+
+        @Override
+        public int hashWithState(int x, int y, int z, long state) {
+            return (int)(hashLongs(x, y, z, state) >>> 32);
+        }
+
+        @Override
+        public int hashWithState(int x, int y, int z, int w, long state) {
+            return (int)(hashLongs(x, y, z, w, state) >>> 32);
+        }
+
+        @Override
+        public int hashWithState(int x, int y, int z, int w, int u, long state) {
+            return (int)(hashLongs(x, y, z, w, u, state) >>> 32);
+        }
+
+        @Override
+        public int hashWithState(int x, int y, int z, int w, int u, int v, long state) {
+            return (int)(hashLongs(x, y, z, w, u, v, state) >>> 32);
+        }
+
+        @Override
+        public int hashWithState(int x, int y, int z, int w, int u, int v, int m, long state) {
+            return (int)(hashLongs(x, y, z, w, u, v, m, state) >>> 32);
+        }
     }
 
     /**
@@ -655,6 +775,36 @@ public interface FlawedPointHash extends IPointHash, IFlawed {
         public int hashWithState(int x, int y, int z, int w, int u, int v, int m, int state) {
             return (((((((state ^ 0x811c9dc5 ^ x) * 0x1000193 ^ y) * 0x1000193 ^ z) * 0x1000193
                     ^ w) * 0x1000193 ^ u) * 0x1000193 ^ v) * 0x1000193 ^ m) * 0x1000193;
+        }
+
+        @Override
+        public int hashWithState(int x, int y, long state) {
+            return hashWithState(x, y, (int)(state ^ state >>> 32));
+        }
+
+        @Override
+        public int hashWithState(int x, int y, int z, long state) {
+            return hashWithState(x, y, z, (int)(state ^ state >>> 32));
+        }
+
+        @Override
+        public int hashWithState(int x, int y, int z, int w, long state) {
+            return hashWithState(x, y, z, w, (int)(state ^ state >>> 32));
+        }
+
+        @Override
+        public int hashWithState(int x, int y, int z, int w, int u, long state) {
+            return hashWithState(x, y, z, w, u, (int)(state ^ state >>> 32));
+        }
+
+        @Override
+        public int hashWithState(int x, int y, int z, int w, int u, int v, long state) {
+            return hashWithState(x, y, z, w, u, v, (int)(state ^ state >>> 32));
+        }
+
+        @Override
+        public int hashWithState(int x, int y, int z, int w, int u, int v, int m, long state) {
+            return hashWithState(x, y, z, w, u, v, m, (int)(state ^ state >>> 32));
         }
     }
 
@@ -748,6 +898,36 @@ public interface FlawedPointHash extends IPointHash, IFlawed {
         public int hashWithState(int x, int y, int z, int w, int u, int v, int m, int state) {
             return (int)(hashLongs(x, y, z, w, u, v, m, state) >>> 32);
         }
+
+        @Override
+        public int hashWithState(int x, int y, long state) {
+            return (int)(hashLongs(x, y, state) >>> 32);
+        }
+
+        @Override
+        public int hashWithState(int x, int y, int z, long state) {
+            return (int)(hashLongs(x, y, z, state) >>> 32);
+        }
+
+        @Override
+        public int hashWithState(int x, int y, int z, int w, long state) {
+            return (int)(hashLongs(x, y, z, w, state) >>> 32);
+        }
+
+        @Override
+        public int hashWithState(int x, int y, int z, int w, int u, long state) {
+            return (int)(hashLongs(x, y, z, w, u, state) >>> 32);
+        }
+
+        @Override
+        public int hashWithState(int x, int y, int z, int w, int u, int v, long state) {
+            return (int)(hashLongs(x, y, z, w, u, v, state) >>> 32);
+        }
+
+        @Override
+        public int hashWithState(int x, int y, int z, int w, int u, int v, int m, long state) {
+            return (int)(hashLongs(x, y, z, w, u, v, m, state) >>> 32);
+        }
     }
 
     /**
@@ -807,6 +987,36 @@ public interface FlawedPointHash extends IPointHash, IFlawed {
             s ^= x * 0x1D2BC3 ^ y * 0x1A978F ^ z * 0x183DB7 ^ w * 0x161915 ^ u * 0x1424F5 ^ v * 0x125D0B ^ m * 0x10BD6F;
             s ^= (s << 19 | s >>> 13) ^ (s << 5 | s >>> 27);
             return s & ((s ^ 0xD1B54A35) * 0x125493 ^ s >>> 11);
+        }
+
+        @Override
+        public int hashWithState(int x, int y, long state) {
+            return hashWithState(x, y, (int)(state ^ state >>> 32));
+        }
+
+        @Override
+        public int hashWithState(int x, int y, int z, long state) {
+            return hashWithState(x, y, z, (int)(state ^ state >>> 32));
+        }
+
+        @Override
+        public int hashWithState(int x, int y, int z, int w, long state) {
+            return hashWithState(x, y, z, w, (int)(state ^ state >>> 32));
+        }
+
+        @Override
+        public int hashWithState(int x, int y, int z, int w, int u, long state) {
+            return hashWithState(x, y, z, w, u, (int)(state ^ state >>> 32));
+        }
+
+        @Override
+        public int hashWithState(int x, int y, int z, int w, int u, int v, long state) {
+            return hashWithState(x, y, z, w, u, v, (int)(state ^ state >>> 32));
+        }
+
+        @Override
+        public int hashWithState(int x, int y, int z, int w, int u, int v, int m, long state) {
+            return hashWithState(x, y, z, w, u, v, m, (int)(state ^ state >>> 32));
         }
     }
 }

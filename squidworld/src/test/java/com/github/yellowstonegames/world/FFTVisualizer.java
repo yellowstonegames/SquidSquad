@@ -54,14 +54,13 @@ public class FFTVisualizer extends ApplicationAdapter {
 
     private final Noise noise = new Noise(322420472, 0.25f);
     private final IntPointHash iph = new IntPointHash();
-    private final FlawedPointHash.RugHash rug = new FlawedPointHash.RugHash(1)
-    {
-        @Override
-        public int hashWithState(int x, int y, int s) {
-            return (int) ((s + 0x9E3779B97F4A7C15L ^ s) * ((x + 0x9E3779B97F4A7C15L ^ x) * (s + y) + (y + 0x9E3779B97F4A7C15L ^ y) * (x + s)) >>> 32);
-        }
-    }
-    ;
+    private final FlawedPointHash.RugHash rug = new FlawedPointHash.RugHash(1);
+//    {
+//        @Override
+//        public int hashWithState(int x, int y, int s) {
+//            return (int) ((s + 0x9E3779B97F4A7C15L ^ s) * ((x + 0x9E3779B97F4A7C15L ^ x) * (s + y) + (y + 0x9E3779B97F4A7C15L ^ y) * (x + s)) >>> 32);
+//        }
+//    };
     private final FlawedPointHash.QuiltHash quilt = new FlawedPointHash.QuiltHash(1, 32);
     private final FlawedPointHash.CubeHash cube = new FlawedPointHash.CubeHash(1, 64);
     private final FlawedPointHash.FNVHash fnv = new FlawedPointHash.FNVHash(1);

@@ -59,6 +59,11 @@ public class KnownSizePointHash extends IPointHash.IntImpl {
     }
 
     @Override
+    public int hashWithState(int x, int y, long state) {
+        return x + width * y ^ (int)(state ^ state >>> 32);
+    }
+
+    @Override
     public int hashWithState(int x, int y, int z, int state) {
         return IntPointHash.hashAll(x, y, z, state);
     }
@@ -81,5 +86,30 @@ public class KnownSizePointHash extends IPointHash.IntImpl {
     @Override
     public int hashWithState(int x, int y, int z, int w, int u, int v, int m, int state) {
         return IntPointHash.hashAll(x, y, z, w, u, v, m, state);
+    }
+
+    @Override
+    public int hashWithState(int x, int y, int z, long state) {
+        return IntPointHash.hashAll(x, y, z, (int)(state ^ state >>> 32));
+    }
+
+    @Override
+    public int hashWithState(int x, int y, int z, int w, long state) {
+        return IntPointHash.hashAll(x, y, z, w, (int)(state ^ state >>> 32));
+    }
+
+    @Override
+    public int hashWithState(int x, int y, int z, int w, int u, long state) {
+        return IntPointHash.hashAll(x, y, z, w, u, (int)(state ^ state >>> 32));
+    }
+
+    @Override
+    public int hashWithState(int x, int y, int z, int w, int u, int v, long state) {
+        return IntPointHash.hashAll(x, y, z, w, u, v, (int)(state ^ state >>> 32));
+    }
+
+    @Override
+    public int hashWithState(int x, int y, int z, int w, int u, int v, int m, long state) {
+        return IntPointHash.hashAll(x, y, z, w, u, v, m, (int)(state ^ state >>> 32));
     }
 }

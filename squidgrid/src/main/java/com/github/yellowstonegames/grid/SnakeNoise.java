@@ -163,7 +163,7 @@ public class SnakeNoise implements INoise {
     @Override
     public String toString() {
         return "SnakeNoise{" +
-                "state=" + seed +
+                "seed=" + seed +
                 '}';
     }
 
