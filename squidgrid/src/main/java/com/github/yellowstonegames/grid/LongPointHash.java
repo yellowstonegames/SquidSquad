@@ -40,6 +40,11 @@ public final class LongPointHash extends IPointHash.LongImpl
     }
 
     @Override
+    public String getTag() {
+        return "LongPointHash";
+    }
+
+    @Override
     public int hashWithState(int x, int y, int state) {
         return (int)hashAll(x, y, state);
     }

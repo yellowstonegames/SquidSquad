@@ -54,6 +54,11 @@ public class KnownSizePointHash extends IPointHash.IntImpl {
     }
 
     @Override
+    public String getTag() {
+        return "KnownSizePointHash";
+    }
+
+    @Override
     public int hashWithState(int x, int y, int state) {
         return x + width * y ^ state;
     }

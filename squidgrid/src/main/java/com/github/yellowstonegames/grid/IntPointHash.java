@@ -42,6 +42,11 @@ public final class IntPointHash extends IPointHash.IntImpl {
         super(state);
     }
 
+    @Override
+    public String getTag() {
+        return "IntPointHash";
+    }
+
     public int getState() {
         return state;
     }

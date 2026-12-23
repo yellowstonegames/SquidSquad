@@ -45,6 +45,11 @@ public interface FlawedPointHash extends IPointHash, IFlawed {
             super(state);
         }
 
+        @Override
+        public String getTag() {
+            return "RugHash";
+        }
+
         public long getState() {
             return state;
         }
@@ -184,6 +189,11 @@ public interface FlawedPointHash extends IPointHash, IFlawed {
         public QuiltHash(long state, int size) {
             super(state);
             setSize(size);
+        }
+
+        @Override
+        public String getTag() {
+            return "QuiltHash";
         }
 
         public long getState() {
@@ -352,6 +362,11 @@ public interface FlawedPointHash extends IPointHash, IFlawed {
         public CubeHash(long state, int size) {
             super(state);
             setSize(size);
+        }
+
+        @Override
+        public String getTag() {
+            return "CubeHash";
         }
 
         public long getState() {
@@ -550,6 +565,11 @@ public interface FlawedPointHash extends IPointHash, IFlawed {
             setSize(size);
         }
 
+        @Override
+        public String getTag() {
+            return "SquishedCubeHash";
+        }
+
         public long getState() {
             return state;
         }
@@ -741,6 +761,11 @@ public interface FlawedPointHash extends IPointHash, IFlawed {
             super(state);
         }
 
+        @Override
+        public String getTag() {
+            return "FNVHash";
+        }
+
         public int getState() {
             return state;
         }
@@ -815,6 +840,11 @@ public interface FlawedPointHash extends IPointHash, IFlawed {
 
         public FlowerHash(long state) {
             super(state);
+        }
+
+        @Override
+        public String getTag() {
+            return "FlowerHash";
         }
 
         public long getState() {
@@ -941,6 +971,11 @@ public interface FlawedPointHash extends IPointHash, IFlawed {
 
         public LowLeaningHash(int state) {
             super(state);
+        }
+
+        @Override
+        public String getTag() {
+            return "LowLeaningHash";
         }
 
         public int getState() {

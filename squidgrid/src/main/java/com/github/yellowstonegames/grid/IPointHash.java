@@ -26,6 +26,8 @@ package com.github.yellowstonegames.grid;
  * parameter of 42 (regardless of what the state actually is in the implementor).
  */
 public interface IPointHash {
+    String getTag();
+    void setState(int state);
     void setState(long state);
     int hash(int x, int y);
     int hash(int x, int y, int z);
