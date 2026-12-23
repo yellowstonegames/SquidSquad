@@ -215,7 +215,7 @@ public interface FlawedPointHash extends IPointHash, IFlawed {
 
         @Override
         public String stringSerialize() {
-            return "`" + state + "~" + size + "`";
+            return "`" + state + "~" + getSize() + "`";
         }
 
         @Override
@@ -240,7 +240,7 @@ public interface FlawedPointHash extends IPointHash, IFlawed {
         }
 
         public void setSize(int size) {
-            this.size = 32 - BitConversion.countLeadingZeros(max(1, size));
+            this.size = 31 - BitConversion.countLeadingZeros(max(1, size));
             mask = (1L << this.size) - 1L;
         }
 
@@ -406,7 +406,7 @@ public interface FlawedPointHash extends IPointHash, IFlawed {
 
         @Override
         public String stringSerialize() {
-            return "`" + state + "~" + size + "`";
+            return "`" + state + "~" + getSize() + "`";
         }
 
         @Override
@@ -431,7 +431,7 @@ public interface FlawedPointHash extends IPointHash, IFlawed {
         }
 
         public void setSize(int size) {
-            this.size = 32 - BitConversion.countLeadingZeros(max(1, size));
+            this.size = 31 - BitConversion.countLeadingZeros(max(1, size));
             mask = (1L << this.size) - 1L;
         }
 
@@ -625,7 +625,7 @@ public interface FlawedPointHash extends IPointHash, IFlawed {
 
         @Override
         public String stringSerialize() {
-            return "`" + state + "~" + size + "`";
+            return "`" + state + "~" + getSize() + "`";
         }
 
         @Override
@@ -650,7 +650,7 @@ public interface FlawedPointHash extends IPointHash, IFlawed {
         }
 
         public void setSize(int size) {
-            this.size = 32 - BitConversion.countLeadingZeros(max(1, size));
+            this.size = 31 - BitConversion.countLeadingZeros(max(1, size));
             mask = (1L << this.size) - 1L;
         }
 
