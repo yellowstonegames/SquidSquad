@@ -442,6 +442,12 @@ public interface INoise extends Externalizable {
         return r;
     }
 
+    /**
+     * Allows serializing arbitrary INoise objects to Strings and deserializing them back if the type is known.
+     * You typically use this via {@link #serialize(INoise)} and {@link #deserialize(String)}.
+     * There are other methods, like {@link #copyTags()}, to get the String tags used to register INoise types by name,
+     * or {@link #copyNoises()} to get all the INoise types this has registered.
+     */
     class Serializer {
         /**
          * Not instantiable.
@@ -564,32 +570,30 @@ public interface INoise extends Externalizable {
                 throw new RuntimeException("Tag: '" + tagData + "' in given data: '" + data + "' is invalid or unknown.");
             return root.copy().stringDeserialize(data.substring(idx));
         }
-
-    /**
-     * Creates an unordered Set of all String tags for INoise types Serializer knows, and returns it.
-     * A tag can be used with {@link #get(String)} to retrieve the corresponding INoise.
-     * @return an ObjectSet of all String tags for INoise types this knows
-     */
-    public static ObjectSet<String> copyTags() {
-        return new ObjectSet<>(NOISE_BY_TAG.keySet());
-    }
-
-    /**
-     * Returns a List (in no particular order) of copies of the INoise "prototype" objects this uses during
-     * deserialization. Each INoise copy is seeded with {@code -1L} before it is put in the List.
-     * This includes wrapper types such as {@link NoiseWrapper}, using their default INoise and other settings
-     * when retrieved.
-     * @return an ObjectList of copies of the INoise instances this knows
-     */
-    public static ObjectList<INoise> copyNoises() {
-        ObjectList<INoise> list = new ObjectList<>(NOISE_BY_TAG.size());
-        for(INoise e : NOISE_BY_TAG.values()){
-            INoise r = e.copy();
-            r.setSeed(-1L);
-            list.add(r);
+        /**
+         * Creates an unordered Set of all String tags for INoise types Serializer knows, and returns it.
+         * A tag can be used with {@link #get(String)} to retrieve the corresponding INoise.
+         * @return an ObjectSet of all String tags for INoise types this knows
+         */
+        public static ObjectSet<String> copyTags() {
+            return new ObjectSet<>(NOISE_BY_TAG.keySet());
         }
-        return list;
-    }
 
+        /**
+         * Returns a List (in no particular order) of copies of the INoise "prototype" objects this uses during
+         * deserialization. Each INoise copy is seeded with {@code -1L} before it is put in the List.
+         * This includes wrapper types such as {@link NoiseWrapper}, using their default INoise and other settings
+         * when retrieved.
+         * @return an ObjectList of copies of the INoise instances this knows
+         */
+        public static ObjectList<INoise> copyNoises() {
+            ObjectList<INoise> list = new ObjectList<>(NOISE_BY_TAG.size());
+            for(INoise e : NOISE_BY_TAG.values()){
+                INoise r = e.copy();
+                r.setSeed(-1L);
+                list.add(r);
+            }
+            return list;
+        }
     }
 }
