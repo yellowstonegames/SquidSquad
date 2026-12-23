@@ -16,7 +16,9 @@
 
 package com.github.yellowstonegames.grid;
 
+import com.github.tommyettinger.ds.ObjectList;
 import com.github.tommyettinger.ds.ObjectObjectMap;
+import com.github.tommyettinger.ds.ObjectSet;
 import com.github.yellowstonegames.core.annotations.GwtIncompatible;
 
 import java.io.IOException;
@@ -227,5 +229,128 @@ public interface IPointHash {
         public int hash(int x, int y, int z, int w, int u, int v) {
             return hashWithState(x, y, z, w, u, v, state);
         }
+    }
+
+    /**
+     * Allows serializing arbitrary IPointHash objects to Strings and deserializing them back if the type is known.
+     * You typically use this via {@link #serialize(IPointHash)} and {@link #deserialize(String)}.
+     * There are other methods, like {@link #copyTags()}, to get the String tags used to register IPointHash types by
+     * name, or {@link #copyPointHashes()} to get all the IPointHash types this has registered.
+     */
+    final class Serializer {
+        /**
+         * Not instantiable.
+         */
+        private Serializer() {
+        }
+
+        private static final ObjectObjectMap<String, IPointHash> HASH_BY_TAG = new ObjectObjectMap<>(16);
+
+        /**
+         * Given a (typically freshly-constructed and never-reused) IPointHash, this registers that instance by its
+         * {@link IPointHash#getTag()} in a Map, so that this type of IPointHash can be deserialized correctly by
+         * {@link #deserialize(String)}.
+         *
+         * @param hash a (typically freshly-constructed) IPointHash that should never be reused elsewhere
+         */
+        public static void register(IPointHash hash) {
+            String tag = hash.getTag();
+            if (!HASH_BY_TAG.containsKey(tag))
+                HASH_BY_TAG.put(tag, hash);
+            else
+                System.err.println("When registering an IPointHash, a duplicate tag failed to register: " + tag);
+        }
+
+        static {
+            register(new IntPointHash(1));
+            register(new LongPointHash(1));
+            register(new KnownSizePointHash(1, 8));
+            register(new FlawedPointHash.RugHash(1));
+            register(new FlawedPointHash.CubeHash(1, 8));
+            register(new FlawedPointHash.SquishedCubeHash(1, 8));
+            register(new FlawedPointHash.QuiltHash(1, 8));
+            register(new FlawedPointHash.FlowerHash(1));
+            register(new FlawedPointHash.FNVHash(1));
+            register(new FlawedPointHash.LowLeaningHash(1));
+        }
+
+        /**
+         * Gets a copy of the IPointHash registered with the given tag, or null if this has nothing registered for the
+         * given tag.
+         *
+         * @param tag a non-null String that could be used as a tag for an IPointHash registered with this class
+         * @return a new copy of the corresponding IPointHash, or null if none was found
+         */
+        public static IPointHash get(String tag) {
+            IPointHash r = HASH_BY_TAG.get(tag);
+            if (r == null) return null;
+            return r.copy();
+        }
+
+        /**
+         * Given an IPointHash instance, this produces a serialized String that stores the exact state of the
+         * IPointHash. This serialized String can be read back in by {@link #deserialize(String)}.
+         * <br>
+         * This is preferred over calling {@link #stringSerialize()} on its own, because it prepends the
+         * {@link #getTag()} to allow {@link #deserialize(String)} to load it back regardless of implementation.
+         * If you know only one IPointHash class will be used, you can use its {@link #stringSerialize()} and its
+         * {@link #stringDeserialize(String)} methods to save and restore that single class.
+         *
+         * @param hash an IPointHash instance
+         * @return a String that can be read back in by {@link #deserialize(String)}
+         */
+        public static String serialize(IPointHash hash) {
+            return hash.getTag() + hash.stringSerialize();
+        }
+
+        /**
+         * Given a String produced by calling {@link #serialize(IPointHash)} on any registered implementation
+         * (as with {@link #register(IPointHash)}), this reads in the deserialized data and returns a new IPointHash
+         * of the appropriate type. This relies on the {@link IPointHash#getTag() tag} of the type being registered at
+         * deserialization time, though it doesn't actually need to be registered at serialization time. This cannot
+         * read back the direct output of {@link IPointHash#stringSerialize()}; it needs the tag prepended by
+         * {@link #serialize(IPointHash)} to work.
+         * <br>
+         * This is preferred over calling {@link #stringDeserialize(String)} if the implementation of the serialized
+         * IPointHash is not known. This will return an IPointHash with the correct implementation, though the compile-time
+         * type will still be IPointHash and not anything more specific.
+         *
+         * @param data serialized String data probably produced by {@link #serialize(IPointHash)}
+         * @return a new IPointHash with the appropriate type internally, using the state from data
+         */
+        public static IPointHash deserialize(String data) {
+            int idx = data.indexOf('`');
+            if (idx == -1) idx = data.length();
+            String tagData = data.substring(0, idx);
+            IPointHash root = HASH_BY_TAG.get(tagData);
+            if (root == null)
+                throw new RuntimeException("Tag: '" + tagData + "' in given data: '" + data + "' is invalid or unknown.");
+            return root.copy().stringDeserialize(data.substring(idx));
+        }
+        /**
+         * Creates an unordered Set of all String tags for IPointHash types Serializer knows, and returns it.
+         * A tag can be used with {@link #get(String)} to retrieve the corresponding IPointHash.
+         * @return an ObjectSet of all String tags for IPointHash types this knows
+         */
+        public static ObjectSet<String> copyTags() {
+            return new ObjectSet<>(HASH_BY_TAG.keySet());
+        }
+
+        /**
+         * Returns a List (in no particular order) of copies of the IPointHash "prototype" objects this uses during
+         * deserialization. Each IPointHash copy has {@code setState(0)} called before it is put in the List.
+         *
+         * @return an ObjectList of copies of the IPointHash instances this knows
+         */
+        public static ObjectList<IPointHash> copyPointHashes() {
+            ObjectList<IPointHash> list = new ObjectList<>(HASH_BY_TAG.size());
+            for(IPointHash e : HASH_BY_TAG.values()){
+                IPointHash r = e.copy();
+                r.setState(0);
+                list.add(r);
+            }
+            return list;
+        }
+
     }
 }
