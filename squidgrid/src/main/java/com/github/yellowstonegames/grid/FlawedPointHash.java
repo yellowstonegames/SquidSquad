@@ -53,7 +53,7 @@ public interface FlawedPointHash extends IPointHash, IFlawed {
 
         @Override
         public String stringSerialize() {
-            return "`" + state + "`";
+            return "+" + state + "+";
         }
 
         @Override
@@ -215,7 +215,7 @@ public interface FlawedPointHash extends IPointHash, IFlawed {
 
         @Override
         public String stringSerialize() {
-            return "`" + state + "~" + getSize() + "`";
+            return "+" + state + "~" + getSize() + "+";
         }
 
         @Override
@@ -406,7 +406,7 @@ public interface FlawedPointHash extends IPointHash, IFlawed {
 
         @Override
         public String stringSerialize() {
-            return "`" + state + "~" + getSize() + "`";
+            return "+" + state + "~" + getSize() + "+";
         }
 
         @Override
@@ -625,7 +625,7 @@ public interface FlawedPointHash extends IPointHash, IFlawed {
 
         @Override
         public String stringSerialize() {
-            return "`" + state + "~" + getSize() + "`";
+            return "+" + state + "~" + getSize() + "+";
         }
 
         @Override
@@ -839,7 +839,7 @@ public interface FlawedPointHash extends IPointHash, IFlawed {
 
         @Override
         public String stringSerialize() {
-            return "`" + state + "`";
+            return "+" + state + "+";
         }
 
         @Override
@@ -937,7 +937,7 @@ public interface FlawedPointHash extends IPointHash, IFlawed {
 
         @Override
         public String stringSerialize() {
-            return "`" + state + "`";
+            return "+" + state + "+";
         }
 
         @Override
@@ -1084,7 +1084,7 @@ public interface FlawedPointHash extends IPointHash, IFlawed {
 
         @Override
         public String stringSerialize() {
-            return "`" + state + "`";
+            return "+" + state + "+";
         }
 
         @Override

@@ -51,7 +51,7 @@ public final class IntPointHash extends IPointHash.IntImpl {
 
     @Override
     public String stringSerialize() {
-        return "`" + state + "`";
+        return "+" + state + "+";
     }
 
     @Override

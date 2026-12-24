@@ -48,7 +48,7 @@ public final class LongPointHash extends IPointHash.LongImpl
 
     @Override
     public String stringSerialize() {
-        return "`" + state + "`";
+        return "+" + state + "+";
     }
 
     @Override

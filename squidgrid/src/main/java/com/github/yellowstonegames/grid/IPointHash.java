@@ -59,9 +59,9 @@ public interface IPointHash {
     /**
      * Produces a String that describes everything needed to recreate this IPointHash in full. This String can be read back
      * in by {@link #stringDeserialize(String)} to reassign the described state to another IPointHash. The syntax here
-     * should always start and end with the {@code `} character, which is used by
+     * should always start and end with the {@code +} character, which is used by
      * {@link #stringDeserialize(String)} to identify the portion of a String that can be read back. The
-     * {@code `} character should not be otherwise used unless to serialize another IPointHash that this uses.
+     * {@code +} character should not be otherwise used unless to serialize another IPointHash that this uses.
      * <br>
      * If you use {@link com.github.tommyettinger.digital.Base} to produce String representations for numeric fields
      * in an IPointHash, {@link com.github.tommyettinger.digital.Base#BASE10} is strongly recommended; in most cases, you
@@ -319,7 +319,7 @@ public interface IPointHash {
          * @return a new IPointHash with the appropriate type internally, using the state from data
          */
         public static IPointHash deserialize(String data) {
-            int idx = data.indexOf('`');
+            int idx = data.indexOf('+');
             if (idx == -1) idx = data.length();
             String tagData = data.substring(0, idx);
             IPointHash root = HASH_BY_TAG.get(tagData);

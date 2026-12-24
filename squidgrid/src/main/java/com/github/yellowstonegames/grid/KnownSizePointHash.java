@@ -66,7 +66,7 @@ public class KnownSizePointHash extends IPointHash.IntImpl {
 
     @Override
     public String stringSerialize() {
-        return "`" + state + "~" + width + "`";
+        return "+" + state + "~" + width + "+";
     }
 
     @Override

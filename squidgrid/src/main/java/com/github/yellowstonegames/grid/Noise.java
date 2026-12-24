@@ -735,7 +735,7 @@ public class Noise implements INoise {
         float gradientPerturbAmp = BitConversion.reversedIntBitsToFloat(DigitTools.intFromDec(data, pos+1, pos = data.indexOf('~', pos+1)));
         float sharpness =          BitConversion.reversedIntBitsToFloat(DigitTools.intFromDec(data, pos+1, pos = data.indexOf('~', pos+1)));
         float mutation =           BitConversion.reversedIntBitsToFloat(DigitTools.intFromDec(data, pos+1, pos = data.indexOf('~', pos+1)));
-        IPointHash ph =            IPointHash.Serializer.deserialize(data.substring(pos+1, pos = data.indexOf('`', pos+1)));
+        IPointHash ph =            IPointHash.Serializer.deserialize(data.substring(pos+1));
 
         setSeed(seed);
         setFrequency(frequency);
