@@ -52,15 +52,15 @@ public class INoisePreviewGenerator extends ApplicationAdapter {
 
     INoise[] noises =
             new INoise[]{
-                new BicubicNoise(1, new IntPointHash(1)),
-                new BicubicNoise(1, new LongPointHash(1)),
-                new BicubicNoise(1, new FlawedPointHash.RugHash(1)),
-                new BicubicNoise(1, new FlawedPointHash.CubeHash(1, 8)),
-                new BicubicNoise(1, new FlawedPointHash.SquishedCubeHash(1, 8)),
-                new BicubicNoise(1, new FlawedPointHash.QuiltHash(1, 8)),
-                new BicubicNoise(1, new FlawedPointHash.FlowerHash(1)),
-                new BicubicNoise(1, new FlawedPointHash.LowLeaningHash(1)),
-                new BicubicNoise(1, new FlawedPointHash.FNVHash(1)),
+                new CubicNoise(1, new IntPointHash(1)),
+                new CubicNoise(1, new LongPointHash(1)),
+                new CubicNoise(1, new FlawedPointHash.RugHash(1)),
+                new CubicNoise(1, new FlawedPointHash.CubeHash(1, 8)),
+                new CubicNoise(1, new FlawedPointHash.SquishedCubeHash(1, 8)),
+                new CubicNoise(1, new FlawedPointHash.QuiltHash(1, 8)),
+                new CubicNoise(1, new FlawedPointHash.FlowerHash(1)),
+                new CubicNoise(1, new FlawedPointHash.LowLeaningHash(1)),
+                new CubicNoise(1, new FlawedPointHash.FNVHash(1)),
             };
 //            new INoise[]{
 //                new BasicHashNoise(1, new IntPointHash(1)),

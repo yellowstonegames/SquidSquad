@@ -20,34 +20,42 @@ import com.github.tommyettinger.digital.Base;
 import com.github.tommyettinger.digital.BitConversion;
 
 import static com.github.tommyettinger.digital.MathTools.fastFloor;
-import static com.github.tommyettinger.digital.MathTools.interleaveBits;
 
 /**
  * Makes 2D through 5D value noise that interpolates very smoothly compared to other kinds of value noise.
  * It also preserves the behavior of an {@link IPointHash}, including intentional (or unintentional) artifacts that the
  * point hash produces. This is very useful with intentionally-flawed point hashes from {@link FlawedPointHash}, such as
  * {@link FlawedPointHash.FlowerHash}, but it also looks pretty good with any point hash.
+ * <br>
+ * This allows configuring its "sharpness" with {@link #setSharpness(float)}; this defaults to 1.0f and can go lower to
+ * get more smooth/blurry noise or higher to get crisp lines between details.
+ * <br>
+ * This is called {@link Noise#CUBIC} in the older Noise class; in both, it uses
+ * <a href="https://en.wikipedia.org/wiki/Cubic_Hermite_spline">Cubic Hermite Splines</a> to interpolate between point
+ * hashes on a lattice. Importantly, where many other noise algorithms here sample {@code pow(2, dimension)} points to
+ * get each position's value, this samples {@code pow(4, dimension)}. This makes it smoother, but also much slower in
+ * higher dimensions than something like {@link BasicHashNoise} or {@link ValueNoise}.
  */
-public class BicubicNoise implements INoise {
-    public static final BicubicNoise instance = new BicubicNoise();
+public class CubicNoise implements INoise {
+    public static final CubicNoise instance = new CubicNoise();
     public int seed;
     public float sharpness = 1f;
     public IPointHash pointHash;
-    public BicubicNoise() {
+    public CubicNoise() {
         this(0xBEEFCAFE);
     }
 
-    public BicubicNoise(final int seed) {
+    public CubicNoise(final int seed) {
         this(seed, new IntPointHash(seed));
     }
-    public BicubicNoise(final int seed, IPointHash hash) {
+    public CubicNoise(final int seed, IPointHash hash) {
         this.seed = seed;
         pointHash = hash == null ? new IntPointHash(seed) : hash;
     }
-    public BicubicNoise(final int seed, IPointHash hash, float sharpness) {
+    public CubicNoise(final int seed, IPointHash hash, float sharpness) {
         this.seed = seed;
         pointHash = hash == null ? new IntPointHash(seed) : hash;
-        this.sharpness = sharpness;
+        setSharpness(sharpness);
     }
 
     /**
@@ -108,14 +116,42 @@ public class BicubicNoise implements INoise {
         return seed;
     }
 
+    public float getSharpness() {
+        return sharpness;
+    }
+
     /**
-     * Returns the constant String {@code "BaHN"} that identifies this in serialized Strings.
+     * Sets the sharpness, which can only go as low as 0.0001f but can be arbitrarily high. It should be finite.
+     * The default is 1.0f if this hasn't been set.
      *
-     * @return a short String constant that identifies this INoise type, {@code "BaHN"}
+     * @param sharpness a float (at least 0.0001f) that affects how sharp details will be
+     */
+    public void setSharpness(float sharpness) {
+        this.sharpness = Math.max(0.0001f, sharpness);
+    }
+
+    public IPointHash getPointHash() {
+        return pointHash;
+    }
+
+    /**
+     * Sets the IPointHash this uses for its many points. This defaults to an {@link IntPointHash} if not set.
+     *
+     * @param pointHash if null, will be ignored; otherwise, used directly (without copying)
+     */
+    public void setPointHash(IPointHash pointHash) {
+        if(pointHash != null)
+            this.pointHash = pointHash;
+    }
+
+    /**
+     * Returns the constant String {@code "CbcN"} that identifies this in serialized Strings.
+     *
+     * @return a short String constant that identifies this INoise type, {@code "CbcN"}
      */
     @Override
     public String getTag() {
-        return "BicN";
+        return "CbcN";
     }
 
     /**
@@ -129,13 +165,13 @@ public class BicubicNoise implements INoise {
     }
 
     /**
-     * Reads in a seed and serialization info for the point hash this uses, and sets this BicubicNoise to use them.
+     * Reads in a seed and serialization info for the point hash this uses, and sets this CubicNoise to use them.
      *
      * @param data a serialized String, typically produced by {@link #stringSerialize()}
-     * @return this BicubicNoise, after modifications
+     * @return this CubicNoise, after modifications
      */
     @Override
-    public BicubicNoise stringDeserialize(String data) {
+    public CubicNoise stringDeserialize(String data) {
         int tilde = data.indexOf('~');
         setSeed(Base.BASE10.readInt(data, 1, tilde));
         tilde = data.indexOf('~', tilde + 1);
@@ -143,18 +179,18 @@ public class BicubicNoise implements INoise {
         pointHash = IPointHash.Serializer.deserialize(data.substring(tilde + 1, data.length() - 1));
         return this;
     }
-    public static BicubicNoise recreateFromString(String data) {
-        return new BicubicNoise().stringDeserialize(data);
+    public static CubicNoise recreateFromString(String data) {
+        return new CubicNoise().stringDeserialize(data);
     }
 
     /**
-     * Creates a copy of this BicubicNoise, which also deep-copies the {@link #pointHash}.
+     * Creates a copy of this CubicNoise, which also deep-copies the {@link #pointHash}.
      *
-     * @return a copy of this BicubicNoise
+     * @return a copy of this CubicNoise
      */
     @Override
-    public BicubicNoise copy() {
-        return new BicubicNoise(this.seed, pointHash.copy(), sharpness);
+    public CubicNoise copy() {
+        return new CubicNoise(this.seed, pointHash.copy(), sharpness);
     }
 
     @Override
@@ -875,7 +911,7 @@ public class BicubicNoise implements INoise {
 
     @Override
     public float getNoiseWithSeed(float x, float y, float z, float w, float u, float v, long seed) {
-        throw new UnsupportedOperationException("6D noise is not supported by BicubicNoise.");
+        throw new UnsupportedOperationException("6D noise is not supported by CubicNoise.");
     }
 
     @Override
@@ -885,12 +921,12 @@ public class BicubicNoise implements INoise {
 
     @Override
     public float getNoiseWithSeed(float x, float y, float z, float w, float u, float v, float m, long seed) {
-        throw new UnsupportedOperationException("7D noise is not supported by BicubicNoise.");
+        throw new UnsupportedOperationException("7D noise is not supported by CubicNoise.");
     }
 
     @Override
     public String toString() {
-        return "BicubicNoise{" +
+        return "CubicNoise{" +
                 "seed=" + seed +
                 ", sharpness=" + sharpness +
                 ", pointHash=" + pointHash.getTag() +
@@ -903,7 +939,7 @@ public class BicubicNoise implements INoise {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
 
-        BicubicNoise that = (BicubicNoise) o;
+        CubicNoise that = (CubicNoise) o;
 
         return seed == that.seed && Float.compare(sharpness, that.sharpness) == 0 && pointHash.getTag().equals(that.pointHash.getTag());
     }
