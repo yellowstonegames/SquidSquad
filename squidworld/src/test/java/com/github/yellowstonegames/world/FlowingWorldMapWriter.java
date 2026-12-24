@@ -79,17 +79,16 @@ public class FlowingWorldMapWriter extends ApplicationAdapter {
 
 //    private static final int width = 256, height = 256;
 //    private static final int width = 300, height = 300;
-    private static final int width = GLOBE_SPIN ? 256 : 360, height = GLOBE_SPIN ? 256 : 180;
+    private static final int width = GLOBE_SPIN ? 350 : 360, height = GLOBE_SPIN ? 350 : 180;
 
 //    private static final int FRAMES = 100;
-    private static final int FRAMES = 240;
+    private static final int FRAMES = 300;
 //    private static final int FRAMES = 8;
     // How many frames should be rendered between still PNGs being saved; if 0 or negative, no PNGs will be saved;
     // if >= FRAMES, will save only one frame; or if 1, will save every frame.
     private static final int STILLS_EVERY = -1;
     private static final int LIMIT = 3;
     private static final float SPEED = 0.25f;
-    private static final int baseSeed = 1234567890;
 
     private Thesaurus thesaurus;
     private String makeName(final Thesaurus thesaurus)
@@ -144,7 +143,7 @@ public class FlowingWorldMapWriter extends ApplicationAdapter {
         }
 
         writer = new AnimatedGif();
-        writer.setDitherAlgorithm(Dithered.DitherAlgorithm.BLUNT);
+        writer.setDitherAlgorithm(Dithered.DitherAlgorithm.BAYDIENT);
         writer.setDitherStrength(0.3f);
         writer.palette = new QualityPalette();
         writer.setFlipY(false);
@@ -349,7 +348,7 @@ public class FlowingWorldMapWriter extends ApplicationAdapter {
         Array<Pixmap> pms = new Array<>(pm);
         writer.palette.analyze(pms, 40.0);
 //        writer.write(Gdx.files.local(path + name + ".gif"), pms, 1);
-        writer.write(Gdx.files.local(path + name + ".gif"), pms, 24);
+        writer.write(Gdx.files.local(path + name + ".gif"), pms, 30);
 //        apng.write(Gdx.files.local(path + name + ".png"), pms, 24);
 //        } catch (IOException e) {
 //            e.printStackTrace();

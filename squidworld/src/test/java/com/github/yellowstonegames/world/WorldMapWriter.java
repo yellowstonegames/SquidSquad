@@ -73,11 +73,9 @@ public class WorldMapWriter extends ApplicationAdapter {
 //    private static final boolean FLOWING_LAND = true;
 //    private static final boolean ALIEN_COLORS = false;
 
-    private int baseSeed = 1234567890;
-
     private Thesaurus thesaurus;
 
-    private boolean classNameMode = false;
+    private final boolean classNameMode = false;
     private String makeName(final Thesaurus thesaurus)
     {
         return StringTools.capitalize(thesaurus.makePlantName(Language.MALAY).replaceAll("'s", "")).replaceAll("\\W", "");
@@ -132,8 +130,9 @@ public class WorldMapWriter extends ApplicationAdapter {
 
 //        noise = new CyclicNoise(seed, 4, 1.9f);
 //        noise = new NoiseWrapper(new FoamNoise(seed), seed, 1.6f, NoiseWrapper.FBM, 1);
-        noise = new NoiseWrapper(new HoneyNoise(seed), seed, 0.9f, NoiseWrapper.FBM, 1);
-//        noise = new NoiseWrapper(new PerlueNoise(seed), seed, 1.6f, NoiseWrapper.FBM, 1);
+        noise = new NoiseWrapper(new VroomNoise(seed), seed, 1.6f, NoiseWrapper.FBM, 1);
+//        noise = new NoiseWrapper(new HoneyNoise(seed), seed, 0.9f, NoiseWrapper.FBM, 1);
+//        noise = new NoiseWrapper(new PerlueNoise(seed), seed, 1.2f, NoiseWrapper.FBM, 1);
 //        noise = new NoiseWrapper(new PerlinNoise(seed), seed, 1.5f, NoiseWrapper.FBM, 1);
 //        noise = new NoiseWrapper(new ValueNoise(seed), seed, 2f, NoiseWrapper.FBM, 1);
 //        noise = new SimplexNoise(seed);
@@ -145,7 +144,8 @@ public class WorldMapWriter extends ApplicationAdapter {
 
         WorldMapGenerator[] generators =
             {
-                new HyperellipticalWorldMap(seed, width / cellWidth << AA, height / cellHeight << AA, noise, 2f, 0.0625f, 2.5f),
+                new StretchWorldMap(seed, width / cellWidth << AA, height / cellHeight << AA, noise, 2f),
+//                new HyperellipticalWorldMap(seed, width / cellWidth << AA, height / cellHeight << AA, noise, 2f, 0.0625f, 2.5f),
             };
 //            {
 //                new MimicLocalMap(seed, noise, 2f),
