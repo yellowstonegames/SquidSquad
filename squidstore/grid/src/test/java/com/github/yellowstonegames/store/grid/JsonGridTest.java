@@ -533,9 +533,10 @@ public class JsonGridTest {
         Json json = new Json(JsonWriter.OutputType.minimal);
         JsonGrid.registerNoise(json);
         Noise noise, noise2;
-        noise = new Noise(123321, 0.4f, Noise.FOAM_FRACTAL, 2, 0.625f, 1.6f);
+        noise = new Noise(123321, 0.4f, Noise.CUBIC_FRACTAL, 2, 0.625f, 1.6f);
         noise.setFoamSharpness(0.8f);
         noise.setFractalType(Noise.RIDGED_MULTI);
+        noise.setPointHash(new FlawedPointHash.CubeHash(123, 16));
         String data = json.toJson(noise);
         System.out.println(data);
         noise2 = json.fromJson(Noise.class, data);
@@ -550,7 +551,9 @@ public class JsonGridTest {
         // It prints a very long JSON String that doesn't use INoise.Serializer at all.
 //        JsonGrid.registerINoise(json);
         INoise noise, noise2;
-        noise = new NoiseWrapper(new Noise(-2345, 0.1f, Noise.VALUE_FRACTAL, 3, 2.5f, 0.4f), 123451234512345L, 0.2f, Noise.BILLOW, 3, true);
+        Noise n = new Noise(-2345, 0.1f, Noise.VALUE_FRACTAL, 3, 2.5f, 0.4f);
+        n.setPointHash(new FlawedPointHash.CubeHash(123, 16));
+        noise = new NoiseWrapper(n, 123451234512345L, 0.2f, Noise.BILLOW, 3, true);
         String data = json.toJson(noise, INoise.class);
         System.out.println(data);
         noise2 = json.fromJson(INoise.class, data);

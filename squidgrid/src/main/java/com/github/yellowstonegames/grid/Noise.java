@@ -676,6 +676,7 @@ public class Noise implements INoise {
                 .append("\n  Fractal Spiral: ").append(fractalSpiral)
                 .append("\n  Cellular Distance Metric: ").append(CELLULAR_DISTANCE_METRICS.getOrDefault(cellularDistanceFunction, "???"))
                 .append("\n  Cellular Return Type: ").append(CELLULAR_RETURN_TYPES.getOrDefault(cellularReturnType, "???"))
+                .append("\n  Point Hash (Tag): ").append(pointHash.getTag())
                 .append("\n  Gradient Perturb Amplitude: ").append(gradientPerturbAmp)
         ;
         return sb.append("\n}");
@@ -703,7 +704,8 @@ public class Noise implements INoise {
                 BitConversion.floatToReversedIntBits(gain) + '~' +
                 BitConversion.floatToReversedIntBits(gradientPerturbAmp) + '~' +
                 BitConversion.floatToReversedIntBits(sharpness) + '~' +
-                BitConversion.floatToReversedIntBits(mutation) + "`";
+                BitConversion.floatToReversedIntBits(mutation) + '~' +
+                IPointHash.Serializer.serialize(pointHash) + "`";
     }
 
     /**
@@ -714,7 +716,7 @@ public class Noise implements INoise {
      * @return a new Noise object matching the data stored in the given String
      */
     public Noise stringDeserialize(String data){
-        if(data == null || data.length() < 27)
+        if(data == null || data.length() < 28)
             return this;
         int pos;
         int seed =                     DigitTools.intFromDec(data,     1, pos = data.indexOf('~'));
@@ -730,8 +732,9 @@ public class Noise implements INoise {
         float lacunarity =         BitConversion.reversedIntBitsToFloat(DigitTools.intFromDec(data, pos+1, pos = data.indexOf('~', pos+1)));
         float gain =               BitConversion.reversedIntBitsToFloat(DigitTools.intFromDec(data, pos+1, pos = data.indexOf('~', pos+1)));
         float gradientPerturbAmp = BitConversion.reversedIntBitsToFloat(DigitTools.intFromDec(data, pos+1, pos = data.indexOf('~', pos+1)));
-        float sharpness =      BitConversion.reversedIntBitsToFloat(DigitTools.intFromDec(data, pos+1, pos = data.indexOf('~', pos+1)));
-        float mutation =           BitConversion.reversedIntBitsToFloat(DigitTools.intFromDec(data, pos+1, pos = data.indexOf('`', pos+1)));
+        float sharpness =          BitConversion.reversedIntBitsToFloat(DigitTools.intFromDec(data, pos+1, pos = data.indexOf('~', pos+1)));
+        float mutation =           BitConversion.reversedIntBitsToFloat(DigitTools.intFromDec(data, pos+1, pos = data.indexOf('~', pos+1)));
+        IPointHash ph =            IPointHash.Serializer.deserialize(data.substring(pos+1, pos = data.indexOf('`', pos+1)));
 
         setSeed(seed);
         setFrequency(frequency);
@@ -749,6 +752,7 @@ public class Noise implements INoise {
         this.sharpnessInverse = 1f / sharpness;
         this.mutation = mutation;
         this.fractalSpiral = fractalSpiral;
+        this.pointHash = ph;
         return this;
     }
 
@@ -6868,6 +6872,7 @@ public class Noise implements INoise {
         if (cellularReturnType != noise.cellularReturnType) return false;
         if (Float.compare(noise.gradientPerturbAmp, gradientPerturbAmp) != 0) return false;
         if (Float.compare(noise.sharpness, sharpness) != 0) return false;
+        if (!noise.pointHash.getTag().equals(pointHash.getTag())) return false;
         return Float.compare(noise.mutation, mutation) == 0;
     }
 
@@ -6888,6 +6893,7 @@ public class Noise implements INoise {
                 ", sharpness=" + sharpness +
                 ", mutation=" + mutation +
                 ", fractalSpiral=" + fractalSpiral +
+                ", pointHash=" + pointHash.getTag() +
                 '}';
     }
 
