@@ -44,7 +44,7 @@ public class WorldMapWriter extends ApplicationAdapter {
     private static final int AA = 1;
 
 //    private static final int width = 1920, height = 1080;
-    private static final int width = 256, height = 256; // localMimic
+    private static int width = 256, height = 256; // localMimic
 //    private static final int width = 400, height = 400;
 //    private static final int width = 512, height = 256; // mimic, elliptical
 //    private static final int width = 256, height = 128; // mimic, elliptical
@@ -104,10 +104,6 @@ public class WorldMapWriter extends ApplicationAdapter {
         png.setCompression(2);
         png.setFlipY(true);
 
-        pm = new Pixmap(width, height, Pixmap.Format.RGBA8888);
-        pm.setBlending(Pixmap.Blending.None);
-
-
         if(classNameMode)
             rng = new DistinctRandom(0L);
         else
@@ -147,29 +143,33 @@ public class WorldMapWriter extends ApplicationAdapter {
 //            noise = new Noise.Adapted3DFrom5D(fn);
 //        else
 
-//        world = new MimicWorldMap(seed, noise, 2f);
-//        world = new MimicLocalMap(seed, noise, 2f);
-//        world = new LocalMap(seed, width / cellWidth << AA, height / cellHeight << AA, noise, 2f);
-        world = new TilingWorldMap(seed, width / cellWidth << AA, height / cellHeight << AA, noise, 2f);
-//        world = new RoundSideWorldMap(seed, width / cellWidth << AA, height / cellHeight << AA, noise, 2f);
-//        world = new HexagonalWorldMap(seed, width / cellWidth << AA, height / cellHeight << AA, noise, 2f);
-//        world = new HyperellipticalWorldMap(seed, width / cellWidth << AA, height / cellHeight << AA, noise, 2f, 0.0625f, 2.5f);
-//        world = new HyperellipticalWorldMap(seed, width / cellWidth << AA, height / cellHeight << AA, noise, 2f, Float.MIN_NORMAL, 1f);
-//        world = new DiagonalWorldMap(seed, width / cellWidth << AA, noise, 2f);
-//        world = new EllipticalWorldMap(seed, width / cellWidth << AA, height / cellHeight << AA, noise, 2f);
-//        world = new LatLonWorldMap(seed, width / cellWidth << AA, height / cellHeight << AA, noise, 2f);
-//        world = new StretchWorldMap(seed, width / cellWidth << AA, height / cellHeight << AA, noise, 2f);
-//        world = new GlobeMap(seed, width / cellWidth << AA, height / cellHeight << AA, noise, 2f);
-//        world = new RotatingGlobeMap(seed, width / cellWidth << AA, height / cellHeight << AA, noise, 1.25f);
+        WorldMapGenerator[] generators = {
+            new MimicLocalMap(seed, noise, 2f),
+            new LocalMap(seed, width / cellWidth << AA, height / cellHeight << AA, noise, 2f),
+            new DiagonalWorldMap(seed, width / cellWidth << AA, noise, 2f),
+            new GlobeMap(seed, width / cellWidth << AA, height / cellHeight << AA, noise, 2f),
+            new RotatingGlobeMap(seed, width / cellWidth << AA, height / cellHeight << AA, noise, 1.25f),
+
+            new MimicWorldMap(seed, noise, 2f),
+            new TilingWorldMap(seed, width * 2 / cellWidth << AA, height / cellHeight << AA, noise, 2f),
+            new RoundSideWorldMap(seed, width * 2 / cellWidth << AA, height / cellHeight << AA, noise, 2f),
+            new HexagonalWorldMap(seed, width * 2/ cellWidth << AA, height / cellHeight << AA, noise, 2f),
+            new HyperellipticalWorldMap(seed, width * 2 / cellWidth << AA, height / cellHeight << AA, noise, 2f, 0.0625f, 2.5f),
+            new EllipticalWorldMap(seed, width * 2 / cellWidth << AA, height / cellHeight << AA, noise, 2f),
+            new LatLonWorldMap(seed, width * 2 / cellWidth << AA, height / cellHeight << AA, noise, 2f),
+            new StretchWorldMap(seed, width * 2 / cellWidth << AA, height / cellHeight << AA, noise, 2f),
+        };
+        for (int g = 0; g < generators.length; g++) {
+            world = generators[g];
 //        wmv = new DetailedWorldMapView(world);
-        wmv = new BlendedWorldMapView(world);
+            wmv = new BlendedWorldMapView(world);
 //        wmv = new SimpleWorldMapView(world);
 
 //        Gdx.files.local("EarthFlipped.txt").writeString(Region.decompress(MimicWorldMap.EARTH_ENCODED).flip(false, true).toCompressedString(), false, "UTF8");
 //        Gdx.files.local("AustraliaFlipped.txt").writeString(Region.decompress(MimicLocalMap.AUSTRALIA_ENCODED).flip(false, true).toCompressedString(), false, "UTF8");
 
-        //generate(seed);
-        rng.setSeed(seed);
+            //generate(seed);
+            rng.setSeed(seed);
 //        path = "out/worlds/" + date + "/EllipseFoam/";
 //        path = "out/worlds/" + date + "/EllipseTaffy/";
 //        path = "out/worlds/" + date + "/HyperellipseTaffy/";
@@ -191,9 +191,12 @@ public class WorldMapWriter extends ApplicationAdapter {
 //        path = "out/worlds/" + date + "/LatLonFoam/";
 //        path = "out/worlds/" + date + "/GlobePerlinNormal/";
 
-        path = "out/worlds/" + date + "/" + world.getClass().getSimpleName() + "_"
-                    + (noise == fn ? (Noise.NOISE_TYPES.getOrDefault(fn.getNoiseType(), "Unknown")) : noise.getTag()) + "_"
-                    + wmv.getClass().getSimpleName() + "/";
+            pm = new Pixmap(wmv.getWidth(), wmv.getHeight(), Pixmap.Format.RGBA8888);
+            pm.setBlending(Pixmap.Blending.None);
+
+            path = "out/worlds/" + date + "/" + world.getClass().getSimpleName() + "_"
+                + (noise == fn ? (Noise.NOISE_TYPES.getOrDefault(fn.getNoiseType(), "Unknown")) : noise.getTag()) + "_"
+                + wmv.getClass().getSimpleName() + "/";
 
 //        path = "out/worlds/" + date + "/" + world.getClass().getSimpleName() + "_"
 //                    + Noise.NOISE_TYPES.getOrDefault(fn.getNoiseType(), "Unknown") + "_"
@@ -203,13 +206,15 @@ public class WorldMapWriter extends ApplicationAdapter {
 //                    + Noise.NOISE_TYPES.getOrDefault(fn.getNoiseType(), "Unknown") + "_"
 //                    + wmv.getClass().getSimpleName() + "AlternateFlatter" + "/";
 
-        if(!Gdx.files.local(path).exists())
-            Gdx.files.local(path).mkdirs();
+            if (!Gdx.files.local(path).exists())
+                Gdx.files.local(path).mkdirs();
 
-        Gdx.graphics.setContinuousRendering(false);
-        for (int i = 0; i < LIMIT; i++) {
-            putMap();
-            if(classNameMode) break;
+            Gdx.graphics.setContinuousRendering(false);
+            for (int i = 0; i < LIMIT; i++) {
+                putMap();
+                if (classNameMode) break;
+            }
+            if(!pm.isDisposed()) pm.dispose();
         }
         Gdx.app.exit();
     }
@@ -241,6 +246,7 @@ public class WorldMapWriter extends ApplicationAdapter {
         String name, genName;
         if(classNameMode) {
             name = world.getClass().getSimpleName();
+            thesaurus.refresh(seed);
             genName = makeName(thesaurus);
         }
         else {
