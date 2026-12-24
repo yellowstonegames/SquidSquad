@@ -376,7 +376,8 @@ public class GapShuffler<T> implements Iterator<T>, Iterable<T>, ISerializersNee
     /**
      * If {@code T} is a Comparable type such as String or Integer, this can be used to reset the GapShuffler to its
      * naturally sorted order and set the index to {@link Integer#MAX_VALUE}, which will make this shuffle the next time
-     * an item is requested with {@link #next()}.
+     * an item is requested with {@link #next()}. This does not change {@link #random}, so you may want to set its state
+     * or deserialize a value for it before calling next().
      *
      * @return this, for chaining
      */
