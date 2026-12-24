@@ -77,7 +77,7 @@ public class WorldMapWriter extends ApplicationAdapter {
 
     private Thesaurus thesaurus;
 
-    private boolean classNameMode = false;
+    private boolean classNameMode = true;
     private String makeName(final Thesaurus thesaurus)
     {
         return StringTools.capitalize(thesaurus.makePlantName(Language.MALAY).replaceAll("'s", "")).replaceAll("\\W", "");
@@ -114,7 +114,7 @@ public class WorldMapWriter extends ApplicationAdapter {
             rng = new DistinctRandom(Hasher.balam.hash64(date));
         //rng.setState(rng.nextLong() + 2000L); // change addend when you need different results on the same date
         seed = rng.getSelectedState(0);
-        
+
         thesaurus = new Thesaurus(rng);
 
 //        final Noise fn = new Noise((int) seed, 1.5f, Noise.TAFFY_FRACTAL, 1);
@@ -148,9 +148,9 @@ public class WorldMapWriter extends ApplicationAdapter {
 //        else
 
 //        world = new MimicWorldMap(seed, noise, 2f);
-        world = new MimicLocalMap(seed, noise, 2f);
+//        world = new MimicLocalMap(seed, noise, 2f);
 //        world = new LocalMap(seed, width / cellWidth << AA, height / cellHeight << AA, noise, 2f);
-//        world = new TilingWorldMap(seed, width / cellWidth << AA, height / cellHeight << AA, noise, 2f);
+        world = new TilingWorldMap(seed, width / cellWidth << AA, height / cellHeight << AA, noise, 2f);
 //        world = new RoundSideWorldMap(seed, width / cellWidth << AA, height / cellHeight << AA, noise, 2f);
 //        world = new HexagonalWorldMap(seed, width / cellWidth << AA, height / cellHeight << AA, noise, 2f);
 //        world = new HyperellipticalWorldMap(seed, width / cellWidth << AA, height / cellHeight << AA, noise, 2f, 0.0625f, 2.5f);
@@ -209,6 +209,7 @@ public class WorldMapWriter extends ApplicationAdapter {
         Gdx.graphics.setContinuousRendering(false);
         for (int i = 0; i < LIMIT; i++) {
             putMap();
+            if(classNameMode) break;
         }
         Gdx.app.exit();
     }

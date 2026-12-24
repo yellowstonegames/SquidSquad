@@ -464,21 +464,12 @@ public class GlobeMap extends WorldMapGenerator {
                 xPositions[x][y] = pc;
                 yPositions[x][y] = ps;
                 zPositions[x][y] = qs;
-                heightData[x][y] = (h = terrainBasic.getNoiseWithSeed(pc +
-                                terrainRidged.getNoiseWithSeed(pc, ps, qs, seedB - seedA) * 0.5f,
-                        ps, qs, seedA) + landModifier - 1f);
-//                if(Math.abs(h) < 0.01f) {
-//                    System.out.println("zoomStartX = " + zoomStartX + "; zoomStartY = " + zoomStartY + "; zoom = " + zoom + "; width = " + width + "; height = " + height + ";");
-//                    System.out.println("regenerate("+startX+", "+startY+", "+usedWidth+", "+usedHeight+", "+landMod+", "+heatMod+", "+stateA+", "+stateB+");");
-//
-////                    System.out.println("height value: " + h + " produced at x: " + pc + ", y: " + ps + ", z: " + qs);
-//                }
-                heatData[x][y] = (p = heat.getNoiseWithSeed(pc, ps
-                                + 0.375f * otherRidged.getNoiseWithSeed(pc, ps, qs, seedB + seedC)
-                        , qs, seedB));
-                moistureData[x][y] = (temp = moisture.getNoiseWithSeed(pc, ps, qs
-                                + 0.375f * otherRidged.getNoiseWithSeed(pc, ps, qs, seedC + seedA)
-                        , seedC));
+                h = terrainRidged.getNoiseWithSeed(pc, ps, qs, seedB - seedA) * 0.25f;
+                heightData[x][y] = (h = terrainBasic.getNoiseWithSeed(pc - h, ps + h, qs + h, seedA) + landModifier - 1f);
+                p = 0.175f * otherRidged.getNoiseWithSeed(pc, ps, qs, seedB + seedC);
+                heatData[x][y] = (p = heat.getNoiseWithSeed(pc + p, ps - p, qs + p, seedB));
+                temp = 0.175f * otherRidged.getNoiseWithSeed(pc, ps, qs, seedC + seedA);
+                moistureData[x][y] = (temp = moisture.getNoiseWithSeed(pc + temp, ps + temp, qs - temp, seedC));
                 if (fresh) {
                     minHeight = Math.min(minHeight, h);
                     maxHeight = Math.max(maxHeight, h);

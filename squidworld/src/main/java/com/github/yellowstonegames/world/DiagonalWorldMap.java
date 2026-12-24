@@ -409,25 +409,20 @@ public class DiagonalWorldMap extends WorldMapGenerator {
                     xPositions[ax][ay] = pc;
                     yPositions[ax][ay] = ps;
                     zPositions[ax][ay] = qs;
-                    heightData[ax][ay] = terrainBasic.getNoiseWithSeed(pc +
-                                    terrainRidged.getNoiseWithSeed(pc, ps, qs, seedB - seedA) * 0.5f,
-                            ps, qs, seedA) + landModifier - 1f;
-                    heatData[ax][ay] = heat.getNoiseWithSeed(pc, ps
-                                    + 0.375f * otherRidged.getNoiseWithSeed(pc, ps, qs, seedB + seedC)
-                            , qs, seedB);
-                    moistureData[ax][ay] = moisture.getNoiseWithSeed(pc, ps, qs
-                                    + 0.375f * otherRidged.getNoiseWithSeed(pc, ps, qs, seedC + seedA)
-                            , seedC);
+                    h = terrainRidged.getNoiseWithSeed(pc, ps, qs, seedB - seedA) * 0.25f;
+                    heightData[ax][ay] = (terrainBasic.getNoiseWithSeed(pc - h, ps + h, qs + h, seedA) + landModifier - 1f);
+                    p = 0.175f * otherRidged.getNoiseWithSeed(pc, ps, qs, seedB + seedC);
+                    heatData[ax][ay] = (heat.getNoiseWithSeed(pc + p, ps - p, qs + p, seedB));
+                    temp = 0.175f * otherRidged.getNoiseWithSeed(pc, ps, qs, seedC + seedA);
+                    moistureData[ax][ay] = (moisture.getNoiseWithSeed(pc + temp, ps + temp, qs - temp, seedC));
                 } else {
-                    heightData[ax][ay] = (h = (heightData[ax][ay] + terrainBasic.getNoiseWithSeed(pc +
-                                    terrainRidged.getNoiseWithSeed(pc, ps, qs, seedB - seedA) * 0.5f,
-                            ps, qs, seedA) + landModifier - 1f) * 0.5f);
-                    heatData[ax][ay] = (p = (heatData[ax][ay] + heat.getNoiseWithSeed(pc, ps
-                                    + 0.375f * otherRidged.getNoiseWithSeed(pc, ps, qs, seedB + seedC)
-                            , qs, seedB)) * 0.5f);
-                    moistureData[ax][ay] = (temp = (moistureData[ax][ay] + moisture.getNoiseWithSeed(pc, ps, qs
-                                    + 0.375f * otherRidged.getNoiseWithSeed(pc, ps, qs, seedC + seedA)
-                            , seedC)) * 0.5f);
+                    h = terrainRidged.getNoiseWithSeed(pc, ps, qs, seedB - seedA) * 0.25f;
+                    heightData[ax][ay] = (h = (heightData[ax][ay] + terrainBasic.getNoiseWithSeed(
+                        pc - h, ps + h, qs + h, seedA) + landModifier - 1f) * 0.5f);
+                    p = 0.175f * otherRidged.getNoiseWithSeed(pc, ps, qs, seedB + seedC);
+                    heatData[ax][ay] = (p = (heatData[ax][ay] + heat.getNoiseWithSeed(pc + p, ps - p, qs + p, seedB)) * 0.5f);
+                    temp = 0.375f * otherRidged.getNoiseWithSeed(pc, ps, qs, seedC + seedA);
+                    moistureData[ax][ay] = (temp = (moistureData[ax][ay] + moisture.getNoiseWithSeed(pc + temp, ps + temp, qs - temp, seedC)) * 0.5f);
                     ax++;
                     ay--;
                     if (fresh) {

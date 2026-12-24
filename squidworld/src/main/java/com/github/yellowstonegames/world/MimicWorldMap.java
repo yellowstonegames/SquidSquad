@@ -422,27 +422,25 @@ public class MimicWorldMap extends EllipticalWorldMap {
                 yPositions[x][y] = ps;
                 zPositions[x][y] = qs;
                 if (earth.contains(x, y)) {
-                    h = MathTools.swayTight(terrainBasic.getNoiseWithSeed(pc + terrainRidged.getNoiseWithSeed(pc, ps, qs, seedB - seedA) * 0.5f,
-                            ps, qs, seedA)) * 0.85f;
+                    h = terrainRidged.getNoiseWithSeed(pc, ps, qs, seedB - seedA) * 0.5f;
+                    h = MathTools.swayTight(terrainBasic.getNoiseWithSeed(pc - h, ps + h, qs + h, seedA)) * 0.85f;
                     if (coast.contains(x, y))
                         h += 0.05f;
                     else
                         h += 0.15f;
                 } else {
-                    h = MathTools.swayTight(terrainBasic.getNoiseWithSeed(pc + terrainRidged.getNoiseWithSeed(pc, ps, qs, seedB - seedA) * 0.5f,
-                            ps, qs, seedA)) * -0.9f;
+                    h = terrainRidged.getNoiseWithSeed(pc, ps, qs, seedB - seedA) * 0.5f;
+                    h = MathTools.swayTight(terrainBasic.getNoiseWithSeed(pc - h, ps + h, qs + h, seedA)) * -0.9f;
                     if (shallow.contains(x, y))
                         h = (h - 0.08f) * 0.375f;
                     else
                         h = (h - 0.125f) * 0.75f;
                 }
                 heightData[x][y] = h;
-                heatData[x][y] = (p = heat.getNoiseWithSeed(pc, ps
-                                + 0.375f * otherRidged.getNoiseWithSeed(pc, ps, qs, seedB + seedC)
-                        , qs, seedB));
-                moistureData[x][y] = (temp = moisture.getNoiseWithSeed(pc, ps, qs
-                                + 0.375f * otherRidged.getNoiseWithSeed(pc, ps, qs, seedC + seedA)
-                        , seedC));
+                p = 0.175f * otherRidged.getNoiseWithSeed(pc, ps, qs, seedB + seedC);
+                heatData[x][y] = (p = heat.getNoiseWithSeed(pc + p, ps - p, qs + p, seedB));
+                temp = 0.175f * otherRidged.getNoiseWithSeed(pc, ps, qs, seedC + seedA);
+                moistureData[x][y] = (temp = moisture.getNoiseWithSeed(pc + temp, ps + temp, qs - temp, seedC));
                 if (fresh) {
                     minHeight = Math.min(minHeight, h);
                     maxHeight = Math.max(maxHeight, h);

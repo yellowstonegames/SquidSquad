@@ -349,17 +349,15 @@ public class MimicLocalMap extends LocalMap {
                 zPositions[x][y] = 0f;
 
                 if (earth.contains(x, y)) {
-                    h = MathTools.swayTight(terrainBasic.getNoiseWithSeed(xPos +
-                                    terrainRidged.getNoiseWithSeed(xPos, yPos, seedB - seedA) * 0.5f,
-                            yPos, seedA)) * 0.85f;
+                    h = terrainRidged.getNoiseWithSeed(xPos, yPos, seedB - seedA) * 0.25f;
+                    h = MathTools.swayTight(terrainBasic.getNoiseWithSeed(xPos - h, yPos - h, seedA)) * 0.85f;
                     if (coast.contains(x, y))
                         h += 0.05f;
                     else
                         h += 0.15f;
                 } else {
-                    h = MathTools.swayTight(terrainBasic.getNoiseWithSeed(xPos +
-                                    terrainRidged.getNoiseWithSeed(xPos, yPos, seedB - seedA) * 0.5f,
-                            yPos, seedA)) * -0.9f;
+                    h = terrainRidged.getNoiseWithSeed(xPos, yPos, seedB - seedA) * 0.25f;
+                    h = MathTools.swayTight(terrainBasic.getNoiseWithSeed(xPos - h, yPos - h, seedA)) * -0.9f;
                     if (shallow.contains(x, y))
                         h = (h - 0.08f) * 0.375f;
                     else
@@ -367,10 +365,10 @@ public class MimicLocalMap extends LocalMap {
                 }
                 //h += landModifier - 1f;
                 heightData[x][y] = h;
-                heatData[x][y] = (p = heat.getNoiseWithSeed(xPos, yPos
-                                + 0.375f * otherRidged.getNoiseWithSeed(xPos, yPos, seedB + seedC),
-                        seedB));
-                temp = 0.375f * otherRidged.getNoiseWithSeed(xPos, yPos, seedC + seedA);
+                p = 0.175f * otherRidged.getNoiseWithSeed(xPos, yPos, seedB + seedC);
+                heatData[x][y] = (p = heat.getNoiseWithSeed(xPos + p, yPos - p,
+                    seedB));
+                temp = 0.175f * otherRidged.getNoiseWithSeed(xPos, yPos, seedC + seedA);
                 moistureData[x][y] = (temp = moisture.getNoiseWithSeed(xPos - temp, yPos + temp, seedC));
 
                 if (fresh) {

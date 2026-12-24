@@ -338,15 +338,14 @@ public class TilingWorldMap extends WorldMapGenerator {
             for (int x = 0, xt = 0; x < width; x++) {
                 ps = trigTable[xt++];//TrigTools.sinSmoother(p);
                 pc = trigTable[xt++];//TrigTools.cosSmoother(p);
-                heightData[x][y] = (h = terrainBasic.getNoiseWithSeed(pc +
-                                terrainRidged.getNoiseWithSeed(pc, ps, qc, qs, seedB - seedA) * 0.25f,
-                        ps, qc, qs, seedA) + landModifier - 1.0f);
-                heatData[x][y] = (p = heat.getNoiseWithSeed(pc, ps, qc
-                                + 0.375f * otherRidged.getNoiseWithSeed(pc, ps, qc, qs, seedB + seedC)
-                        , qs, seedB));
-                moistureData[x][y] = (temp = moisture.getNoiseWithSeed(pc, ps, qc, qs
-                                + 0.375f * otherRidged.getNoiseWithSeed(pc, ps, qc, qs, seedC + seedA)
-                        , seedC));
+                h = terrainRidged.getNoiseWithSeed(pc, ps, qc, qs, seedB - seedA) * 0.125f;
+                heightData[x][y] = (h = terrainBasic.getNoiseWithSeed(
+                    pc - h, ps + h, qc + h, qs + h, seedA) + landModifier - 1.0f);
+                p = 0.1f * otherRidged.getNoiseWithSeed(pc, ps, qc, qs, seedB + seedC);
+                heatData[x][y] = (p = heat.getNoiseWithSeed(
+                    pc + p, ps - p, qc + p, qs + p, seedB));
+                temp = 0.1f * otherRidged.getNoiseWithSeed(pc, ps, qc, qs, seedC + seedA);
+                moistureData[x][y] = (temp = moisture.getNoiseWithSeed(pc + temp, ps + temp, qc - temp, qs + temp, seedC));
                 if (fresh) {
                     minHeight = Math.min(minHeight, h);
                     maxHeight = Math.max(maxHeight, h);

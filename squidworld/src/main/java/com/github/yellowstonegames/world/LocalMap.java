@@ -376,13 +376,12 @@ public class LocalMap extends WorldMapGenerator {
                 xPositions[x][y] = xPos;
                 yPositions[x][y] = yPos;
                 zPositions[x][y] = 0f;
-                heightData[x][y] = (h = terrainBasic.getNoiseWithSeed(xPos +
-                                terrainRidged.getNoiseWithSeed(xPos, yPos, seedB - seedA) * 0.5f,
-                        yPos, seedA) + landModifier - 1f);
-                heatData[x][y] = (p = heat.getNoiseWithSeed(xPos, yPos
-                                + 0.375f * otherRidged.getNoiseWithSeed(xPos, yPos, seedB + seedC),
+                h = terrainRidged.getNoiseWithSeed(xPos, yPos, seedB - seedA) * 0.25f;
+                heightData[x][y] = (h = terrainBasic.getNoiseWithSeed(xPos - h, yPos - h, seedA) + landModifier - 1f);
+                p = 0.175f * otherRidged.getNoiseWithSeed(xPos, yPos, seedB + seedC);
+                heatData[x][y] = (p = heat.getNoiseWithSeed(xPos + p, yPos - p,
                         seedB));
-                temp = 0.375f * otherRidged.getNoiseWithSeed(xPos, yPos, seedC + seedA);
+                temp = 0.175f * otherRidged.getNoiseWithSeed(xPos, yPos, seedC + seedA);
                 moistureData[x][y] = (temp = moisture.getNoiseWithSeed(xPos - temp, yPos + temp, seedC));
 
                 if (fresh) {
