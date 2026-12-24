@@ -1813,6 +1813,31 @@ public final class JsonGrid {
     }
 
     /**
+     * Registers CubicNoise with the given Json object, so CubicNoise can be written to and read from JSON.
+     * This is a simple wrapper around CubicNoise's built-in {@link CubicNoise#stringSerialize()} and
+     * {@link CubicNoise#recreateFromString(String)} methods.
+     *
+     * @param json a libGDX Json object that will have a serializer registered
+     */
+    public static void registerCubicNoise(Json json) {
+        json.addClassTag("BaHN", CubicNoise.class);
+        json.setSerializer(CubicNoise.class, new Json.Serializer<CubicNoise>() {
+            @Override
+            public void write(Json json, CubicNoise object, Class knownType) {
+                json.writeObjectStart(CubicNoise.class, knownType);
+                json.writeValue("v", object.stringSerialize());
+                json.writeObjectEnd();
+            }
+
+            @Override
+            public CubicNoise read(Json json, JsonValue jsonData, Class type) {
+                if (jsonData == null || jsonData.isNull() || !jsonData.has("v")) return null;
+                return CubicNoise.recreateFromString(jsonData.get("v").asString());
+            }
+        });
+    }
+
+    /**
      * Registers BitNoise with the given Json object, so BitNoise can be written to and read from JSON.
      * This is a simple wrapper around BitNoise's built-in {@link BitNoise#stringSerialize()} and
      * {@link BitNoise#recreateFromString(String)} methods.

@@ -960,6 +960,35 @@ public class JsonGridTest {
         }
     }
 
+    @Test
+    public void testCubicNoise() {
+        Json json = new Json(JsonWriter.OutputType.minimal);
+        JsonGrid.registerCubicNoise(json);
+        CubicNoise noise, noise2;
+        for(IPointHash ph : new IPointHash[]{
+            new KnownSizePointHash(456, 16),
+            new FlawedPointHash.CubeHash(456, 16),
+            new FlawedPointHash.SquishedCubeHash(456, 16),
+            new FlawedPointHash.QuiltHash(456, 16),
+            new FlawedPointHash.FlowerHash(456),
+            new FlawedPointHash.RugHash(456),
+            new FlawedPointHash.FNVHash(456),
+            new FlawedPointHash.LowLeaningHash(456),
+            new IntPointHash(456),
+            new LongPointHash(123456789123456789L)
+        }) {
+            noise = new CubicNoise(123, ph);
+            String data = json.toJson(noise);
+            System.out.println(data);
+            noise2 = json.fromJson(CubicNoise.class, data);
+            System.out.println(noise.pointHash.stringSerialize());
+            System.out.println(noise2.pointHash.stringSerialize());
+            Assert.assertEquals(noise, noise2);
+            Assert.assertEquals(noise.getNoise(-123f, 0.4f, 0.625f), noise2.getNoise(-123f, 0.4f, 0.625f), Double.MIN_NORMAL);
+            System.out.println();
+        }
+    }
+
 
     @Test
     public void testPerlueNoise() {

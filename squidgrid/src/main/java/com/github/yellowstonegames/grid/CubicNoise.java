@@ -174,11 +174,17 @@ public class CubicNoise implements INoise {
     public CubicNoise stringDeserialize(String data) {
         int tilde = data.indexOf('~');
         setSeed(Base.BASE10.readInt(data, 1, tilde));
-        tilde = data.indexOf('~', tilde + 1);
-        sharpness = Base.BASE10.readFloat(data, 1, tilde);
+        sharpness = Base.BASE10.readFloat(data, tilde + 1, tilde = data.indexOf('~', tilde + 1));
         pointHash = IPointHash.Serializer.deserialize(data.substring(tilde + 1, data.length() - 1));
         return this;
     }
+
+    /**
+     * Reads in the serialized {@code data}, which is usually produced by {@link #stringSerialize()}, and creates a new
+     * CubicNoise using the described settings.
+     * @param data typically created by {@link #stringSerialize()}
+     * @return a new CubicNoise loaded from {@code data}
+     */
     public static CubicNoise recreateFromString(String data) {
         return new CubicNoise().stringDeserialize(data);
     }

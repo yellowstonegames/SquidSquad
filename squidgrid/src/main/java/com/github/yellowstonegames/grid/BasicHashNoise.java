@@ -137,6 +137,13 @@ public class BasicHashNoise implements INoise {
         pointHash = IPointHash.Serializer.deserialize(data.substring(tilde + 1, data.length() - 1));
         return this;
     }
+
+    /**
+     * Reads in the serialized {@code data}, which is usually produced by {@link #stringSerialize()}, and creates a new
+     * BasicHashNoise using the described settings.
+     * @param data typically created by {@link #stringSerialize()}
+     * @return a new BasicHashNoise loaded from {@code data}
+     */
     public static BasicHashNoise recreateFromString(String data) {
         return new BasicHashNoise().stringDeserialize(data);
     }

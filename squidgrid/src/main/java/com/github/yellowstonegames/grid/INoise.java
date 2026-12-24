@@ -476,10 +476,10 @@ public interface INoise extends Externalizable {
         static {
             register(new BadgerNoise());
             register(new BasicHashNoise());
-            register(new CubicNoise());
             register(new BitNoise());
             register(new CellularNoise());
             register(new ConstantNoise());
+            register(new CubicNoise());
             register(new CyclicNoise(1));
             register(new FlanNoise());
             register(new FoamNoise());
