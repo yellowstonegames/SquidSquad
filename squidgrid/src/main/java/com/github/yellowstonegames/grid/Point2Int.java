@@ -654,6 +654,23 @@ public class Point2Int implements Point2<Point2Int>, PointNInt<Point2Int, Point2
         throw new IllegalArgumentException("Not a valid format for a Point2Int: " + s);
     }
 
+    /** Sets this {@code Point2Int} to the value represented by the specified string according to the format of
+     * {@link #toString()}. Only reads the portion of s between start, inclusive, and end, exclusive.
+     * @param s the string.
+     * @param start the first index to read from s, inclusive
+     * @param end the last index to read from s, exclusive
+     * @return this point for chaining */
+    public Point2Int fromString (String s, int start, int end) {
+        int s0 = s.indexOf(',', start + 1);
+        if (s0 != -1 && s.charAt(start) == '(' && s.charAt(end - 1) == ')') {
+            int x = Base.BASE10.readInt(s, start, s0);
+            int y = Base.BASE10.readInt(s, s0 + 1, end - 1);
+            return this.set(x, y);
+        }
+
+        throw new IllegalArgumentException("Not a valid format for a Point2Int: " + s);
+    }
+
     /**
      * Not supported; this collection is fixed-size.
      * @param c ignored

@@ -719,6 +719,23 @@ public class Point2Float implements Point2<Point2Float>, PointNFloat<Point2Float
         throw new IllegalArgumentException("Not a valid format for a Point2Float: " + s);
     }
 
+    /** Sets this {@code Point2Float} to the value represented by the specified string according to the format of
+     * {@link #toString()}. Only reads the portion of s between start, inclusive, and end, exclusive.
+     * @param s the string.
+     * @param start the first index to read from s, inclusive
+     * @param end the last index to read from s, exclusive
+     * @return this point for chaining */
+    public Point2Float fromString (String s, int start, int end) {
+        int s0 = s.indexOf(',', start + 1);
+        if (s0 != -1 && s.charAt(start) == '(' && s.charAt(end - 1) == ')') {
+            float x = Base.BASE10.readFloat(s, start, s0);
+            float y = Base.BASE10.readFloat(s, s0 + 1, end - 1);
+            return this.set(x, y);
+        }
+
+        throw new IllegalArgumentException("Not a valid format for a Point2Float: " + s);
+    }
+
     /**
      * Not supported; this collection is fixed-size.
      * @param c ignored
