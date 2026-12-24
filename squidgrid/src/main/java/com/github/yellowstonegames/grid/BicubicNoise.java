@@ -23,7 +23,7 @@ import static com.github.tommyettinger.digital.MathTools.fastFloor;
 import static com.github.tommyettinger.digital.MathTools.interleaveBits;
 
 /**
- * Makes 2D through 4D value noise that interpolates very smoothly compared to other kinds of value noise.
+ * Makes 2D through 5D value noise that interpolates very smoothly compared to other kinds of value noise.
  * It also preserves the behavior of an {@link IPointHash}, including intentional (or unintentional) artifacts that the
  * point hash produces. This is very useful with intentionally-flawed point hashes from {@link FlawedPointHash}, such as
  * {@link FlawedPointHash.FlowerHash}, but it also looks pretty good with any point hash.
@@ -61,13 +61,13 @@ public class BicubicNoise implements INoise {
     }
 
     /**
-     * Gets the maximum dimension supported by this generator, which is 4.
+     * Gets the maximum dimension supported by this generator, which is 5.
      *
-     * @return the maximum supported dimension, 4
+     * @return the maximum supported dimension, 5
      */
     @Override
     public int getMaxDimension() {
-        return 4;
+        return 5;
     }
 
     /**
@@ -405,8 +405,467 @@ public class BicubicNoise implements INoise {
     }
 
     @Override
-    public float getNoiseWithSeed(float x, float y, float z, float w, float u, long seed) {
-        throw new UnsupportedOperationException("5D noise is not supported by BicubicNoise.");
+    public float getNoiseWithSeed(float x, float y, float z, float w, float u, long s) {
+        int seed = (int)s;
+
+        int x1 = fastFloor(x);
+        int y1 = fastFloor(y);
+        int z1 = fastFloor(z);
+        int w1 = fastFloor(w);
+        int u1 = fastFloor(u);
+
+        int x0 = x1 - 1;
+        int y0 = y1 - 1;
+        int z0 = z1 - 1;
+        int w0 = w1 - 1;
+        int u0 = u1 - 1;
+        int x2 = x1 + 1;
+        int y2 = y1 + 1;
+        int z2 = z1 + 1;
+        int w2 = w1 + 1;
+        int u2 = u1 + 1;
+        int x3 = x1 + 2;
+        int y3 = y1 + 2;
+        int z3 = z1 + 2;
+        int w3 = w1 + 2;
+        int u3 = u1 + 2;
+
+        float xs = x - (float) x1;
+        float ys = y - (float) y1;
+        float zs = z - (float) z1;
+        float ws = w - (float) w1;
+        float us = u - (float) u1;
+
+        float e =
+            (sharpness *
+                cubicLerp(
+                    cubicLerp(
+                        cubicLerp(
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z0, w0, u0), phCoord5D(seed, x1, y0, z0, w0, u0), phCoord5D(seed, x2, y0, z0, w0, u0), phCoord5D(seed, x3, y0, z0, w0, u0), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z0, w0, u0), phCoord5D(seed, x1, y1, z0, w0, u0), phCoord5D(seed, x2, y1, z0, w0, u0), phCoord5D(seed, x3, y1, z0, w0, u0), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z0, w0, u0), phCoord5D(seed, x1, y2, z0, w0, u0), phCoord5D(seed, x2, y2, z0, w0, u0), phCoord5D(seed, x3, y2, z0, w0, u0), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z0, w0, u0), phCoord5D(seed, x1, y3, z0, w0, u0), phCoord5D(seed, x2, y3, z0, w0, u0), phCoord5D(seed, x3, y3, z0, w0, u0), xs),
+                                ys),
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z1, w0, u0), phCoord5D(seed, x1, y0, z1, w0, u0), phCoord5D(seed, x2, y0, z1, w0, u0), phCoord5D(seed, x3, y0, z1, w0, u0), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z1, w0, u0), phCoord5D(seed, x1, y1, z1, w0, u0), phCoord5D(seed, x2, y1, z1, w0, u0), phCoord5D(seed, x3, y1, z1, w0, u0), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z1, w0, u0), phCoord5D(seed, x1, y2, z1, w0, u0), phCoord5D(seed, x2, y2, z1, w0, u0), phCoord5D(seed, x3, y2, z1, w0, u0), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z1, w0, u0), phCoord5D(seed, x1, y3, z1, w0, u0), phCoord5D(seed, x2, y3, z1, w0, u0), phCoord5D(seed, x3, y3, z1, w0, u0), xs),
+                                ys),
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z2, w0, u0), phCoord5D(seed, x1, y0, z2, w0, u0), phCoord5D(seed, x2, y0, z2, w0, u0), phCoord5D(seed, x3, y0, z2, w0, u0), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z2, w0, u0), phCoord5D(seed, x1, y1, z2, w0, u0), phCoord5D(seed, x2, y1, z2, w0, u0), phCoord5D(seed, x3, y1, z2, w0, u0), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z2, w0, u0), phCoord5D(seed, x1, y2, z2, w0, u0), phCoord5D(seed, x2, y2, z2, w0, u0), phCoord5D(seed, x3, y2, z2, w0, u0), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z2, w0, u0), phCoord5D(seed, x1, y3, z2, w0, u0), phCoord5D(seed, x2, y3, z2, w0, u0), phCoord5D(seed, x3, y3, z2, w0, u0), xs),
+                                ys),
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z3, w0, u0), phCoord5D(seed, x1, y0, z3, w0, u0), phCoord5D(seed, x2, y0, z3, w0, u0), phCoord5D(seed, x3, y0, z3, w0, u0), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z3, w0, u0), phCoord5D(seed, x1, y1, z3, w0, u0), phCoord5D(seed, x2, y1, z3, w0, u0), phCoord5D(seed, x3, y1, z3, w0, u0), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z3, w0, u0), phCoord5D(seed, x1, y2, z3, w0, u0), phCoord5D(seed, x2, y2, z3, w0, u0), phCoord5D(seed, x3, y2, z3, w0, u0), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z3, w0, u0), phCoord5D(seed, x1, y3, z3, w0, u0), phCoord5D(seed, x2, y3, z3, w0, u0), phCoord5D(seed, x3, y3, z3, w0, u0), xs),
+                                ys),
+                            zs),
+                        cubicLerp(
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z0, w1, u0), phCoord5D(seed, x1, y0, z0, w1, u0), phCoord5D(seed, x2, y0, z0, w1, u0), phCoord5D(seed, x3, y0, z0, w1, u0), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z0, w1, u0), phCoord5D(seed, x1, y1, z0, w1, u0), phCoord5D(seed, x2, y1, z0, w1, u0), phCoord5D(seed, x3, y1, z0, w1, u0), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z0, w1, u0), phCoord5D(seed, x1, y2, z0, w1, u0), phCoord5D(seed, x2, y2, z0, w1, u0), phCoord5D(seed, x3, y2, z0, w1, u0), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z0, w1, u0), phCoord5D(seed, x1, y3, z0, w1, u0), phCoord5D(seed, x2, y3, z0, w1, u0), phCoord5D(seed, x3, y3, z0, w1, u0), xs),
+                                ys),
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z1, w1, u0), phCoord5D(seed, x1, y0, z1, w1, u0), phCoord5D(seed, x2, y0, z1, w1, u0), phCoord5D(seed, x3, y0, z1, w1, u0), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z1, w1, u0), phCoord5D(seed, x1, y1, z1, w1, u0), phCoord5D(seed, x2, y1, z1, w1, u0), phCoord5D(seed, x3, y1, z1, w1, u0), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z1, w1, u0), phCoord5D(seed, x1, y2, z1, w1, u0), phCoord5D(seed, x2, y2, z1, w1, u0), phCoord5D(seed, x3, y2, z1, w1, u0), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z1, w1, u0), phCoord5D(seed, x1, y3, z1, w1, u0), phCoord5D(seed, x2, y3, z1, w1, u0), phCoord5D(seed, x3, y3, z1, w1, u0), xs),
+                                ys),
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z2, w1, u0), phCoord5D(seed, x1, y0, z2, w1, u0), phCoord5D(seed, x2, y0, z2, w1, u0), phCoord5D(seed, x3, y0, z2, w1, u0), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z2, w1, u0), phCoord5D(seed, x1, y1, z2, w1, u0), phCoord5D(seed, x2, y1, z2, w1, u0), phCoord5D(seed, x3, y1, z2, w1, u0), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z2, w1, u0), phCoord5D(seed, x1, y2, z2, w1, u0), phCoord5D(seed, x2, y2, z2, w1, u0), phCoord5D(seed, x3, y2, z2, w1, u0), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z2, w1, u0), phCoord5D(seed, x1, y3, z2, w1, u0), phCoord5D(seed, x2, y3, z2, w1, u0), phCoord5D(seed, x3, y3, z2, w1, u0), xs),
+                                ys),
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z3, w1, u0), phCoord5D(seed, x1, y0, z3, w1, u0), phCoord5D(seed, x2, y0, z3, w1, u0), phCoord5D(seed, x3, y0, z3, w1, u0), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z3, w1, u0), phCoord5D(seed, x1, y1, z3, w1, u0), phCoord5D(seed, x2, y1, z3, w1, u0), phCoord5D(seed, x3, y1, z3, w1, u0), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z3, w1, u0), phCoord5D(seed, x1, y2, z3, w1, u0), phCoord5D(seed, x2, y2, z3, w1, u0), phCoord5D(seed, x3, y2, z3, w1, u0), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z3, w1, u0), phCoord5D(seed, x1, y3, z3, w1, u0), phCoord5D(seed, x2, y3, z3, w1, u0), phCoord5D(seed, x3, y3, z3, w1, u0), xs),
+                                ys),
+                            zs),
+                        cubicLerp(
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z0, w2, u0), phCoord5D(seed, x1, y0, z0, w2, u0), phCoord5D(seed, x2, y0, z0, w2, u0), phCoord5D(seed, x3, y0, z0, w2, u0), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z0, w2, u0), phCoord5D(seed, x1, y1, z0, w2, u0), phCoord5D(seed, x2, y1, z0, w2, u0), phCoord5D(seed, x3, y1, z0, w2, u0), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z0, w2, u0), phCoord5D(seed, x1, y2, z0, w2, u0), phCoord5D(seed, x2, y2, z0, w2, u0), phCoord5D(seed, x3, y2, z0, w2, u0), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z0, w2, u0), phCoord5D(seed, x1, y3, z0, w2, u0), phCoord5D(seed, x2, y3, z0, w2, u0), phCoord5D(seed, x3, y3, z0, w2, u0), xs),
+                                ys),
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z1, w2, u0), phCoord5D(seed, x1, y0, z1, w2, u0), phCoord5D(seed, x2, y0, z1, w2, u0), phCoord5D(seed, x3, y0, z1, w2, u0), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z1, w2, u0), phCoord5D(seed, x1, y1, z1, w2, u0), phCoord5D(seed, x2, y1, z1, w2, u0), phCoord5D(seed, x3, y1, z1, w2, u0), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z1, w2, u0), phCoord5D(seed, x1, y2, z1, w2, u0), phCoord5D(seed, x2, y2, z1, w2, u0), phCoord5D(seed, x3, y2, z1, w2, u0), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z1, w2, u0), phCoord5D(seed, x1, y3, z1, w2, u0), phCoord5D(seed, x2, y3, z1, w2, u0), phCoord5D(seed, x3, y3, z1, w2, u0), xs),
+                                ys),
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z2, w2, u0), phCoord5D(seed, x1, y0, z2, w2, u0), phCoord5D(seed, x2, y0, z2, w2, u0), phCoord5D(seed, x3, y0, z2, w2, u0), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z2, w2, u0), phCoord5D(seed, x1, y1, z2, w2, u0), phCoord5D(seed, x2, y1, z2, w2, u0), phCoord5D(seed, x3, y1, z2, w2, u0), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z2, w2, u0), phCoord5D(seed, x1, y2, z2, w2, u0), phCoord5D(seed, x2, y2, z2, w2, u0), phCoord5D(seed, x3, y2, z2, w2, u0), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z2, w2, u0), phCoord5D(seed, x1, y3, z2, w2, u0), phCoord5D(seed, x2, y3, z2, w2, u0), phCoord5D(seed, x3, y3, z2, w2, u0), xs),
+                                ys),
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z3, w2, u0), phCoord5D(seed, x1, y0, z3, w2, u0), phCoord5D(seed, x2, y0, z3, w2, u0), phCoord5D(seed, x3, y0, z3, w2, u0), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z3, w2, u0), phCoord5D(seed, x1, y1, z3, w2, u0), phCoord5D(seed, x2, y1, z3, w2, u0), phCoord5D(seed, x3, y1, z3, w2, u0), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z3, w2, u0), phCoord5D(seed, x1, y2, z3, w2, u0), phCoord5D(seed, x2, y2, z3, w2, u0), phCoord5D(seed, x3, y2, z3, w2, u0), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z3, w2, u0), phCoord5D(seed, x1, y3, z3, w2, u0), phCoord5D(seed, x2, y3, z3, w2, u0), phCoord5D(seed, x3, y3, z3, w2, u0), xs),
+                                ys),
+                            zs),
+                        cubicLerp(
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z0, w3, u0), phCoord5D(seed, x1, y0, z0, w3, u0), phCoord5D(seed, x2, y0, z0, w3, u0), phCoord5D(seed, x3, y0, z0, w3, u0), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z0, w3, u0), phCoord5D(seed, x1, y1, z0, w3, u0), phCoord5D(seed, x2, y1, z0, w3, u0), phCoord5D(seed, x3, y1, z0, w3, u0), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z0, w3, u0), phCoord5D(seed, x1, y2, z0, w3, u0), phCoord5D(seed, x2, y2, z0, w3, u0), phCoord5D(seed, x3, y2, z0, w3, u0), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z0, w3, u0), phCoord5D(seed, x1, y3, z0, w3, u0), phCoord5D(seed, x2, y3, z0, w3, u0), phCoord5D(seed, x3, y3, z0, w3, u0), xs),
+                                ys),
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z1, w3, u0), phCoord5D(seed, x1, y0, z1, w3, u0), phCoord5D(seed, x2, y0, z1, w3, u0), phCoord5D(seed, x3, y0, z1, w3, u0), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z1, w3, u0), phCoord5D(seed, x1, y1, z1, w3, u0), phCoord5D(seed, x2, y1, z1, w3, u0), phCoord5D(seed, x3, y1, z1, w3, u0), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z1, w3, u0), phCoord5D(seed, x1, y2, z1, w3, u0), phCoord5D(seed, x2, y2, z1, w3, u0), phCoord5D(seed, x3, y2, z1, w3, u0), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z1, w3, u0), phCoord5D(seed, x1, y3, z1, w3, u0), phCoord5D(seed, x2, y3, z1, w3, u0), phCoord5D(seed, x3, y3, z1, w3, u0), xs),
+                                ys),
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z2, w3, u0), phCoord5D(seed, x1, y0, z2, w3, u0), phCoord5D(seed, x2, y0, z2, w3, u0), phCoord5D(seed, x3, y0, z2, w3, u0), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z2, w3, u0), phCoord5D(seed, x1, y1, z2, w3, u0), phCoord5D(seed, x2, y1, z2, w3, u0), phCoord5D(seed, x3, y1, z2, w3, u0), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z2, w3, u0), phCoord5D(seed, x1, y2, z2, w3, u0), phCoord5D(seed, x2, y2, z2, w3, u0), phCoord5D(seed, x3, y2, z2, w3, u0), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z2, w3, u0), phCoord5D(seed, x1, y3, z2, w3, u0), phCoord5D(seed, x2, y3, z2, w3, u0), phCoord5D(seed, x3, y3, z2, w3, u0), xs),
+                                ys),
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z3, w3, u0), phCoord5D(seed, x1, y0, z3, w3, u0), phCoord5D(seed, x2, y0, z3, w3, u0), phCoord5D(seed, x3, y0, z3, w3, u0), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z3, w3, u0), phCoord5D(seed, x1, y1, z3, w3, u0), phCoord5D(seed, x2, y1, z3, w3, u0), phCoord5D(seed, x3, y1, z3, w3, u0), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z3, w3, u0), phCoord5D(seed, x1, y2, z3, w3, u0), phCoord5D(seed, x2, y2, z3, w3, u0), phCoord5D(seed, x3, y2, z3, w3, u0), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z3, w3, u0), phCoord5D(seed, x1, y3, z3, w3, u0), phCoord5D(seed, x2, y3, z3, w3, u0), phCoord5D(seed, x3, y3, z3, w3, u0), xs),
+                                ys),
+                            zs),
+                        ws),
+                    cubicLerp(
+                        cubicLerp(
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z0, w0, u1), phCoord5D(seed, x1, y0, z0, w0, u1), phCoord5D(seed, x2, y0, z0, w0, u1), phCoord5D(seed, x3, y0, z0, w0, u1), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z0, w0, u1), phCoord5D(seed, x1, y1, z0, w0, u1), phCoord5D(seed, x2, y1, z0, w0, u1), phCoord5D(seed, x3, y1, z0, w0, u1), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z0, w0, u1), phCoord5D(seed, x1, y2, z0, w0, u1), phCoord5D(seed, x2, y2, z0, w0, u1), phCoord5D(seed, x3, y2, z0, w0, u1), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z0, w0, u1), phCoord5D(seed, x1, y3, z0, w0, u1), phCoord5D(seed, x2, y3, z0, w0, u1), phCoord5D(seed, x3, y3, z0, w0, u1), xs),
+                                ys),
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z1, w0, u1), phCoord5D(seed, x1, y0, z1, w0, u1), phCoord5D(seed, x2, y0, z1, w0, u1), phCoord5D(seed, x3, y0, z1, w0, u1), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z1, w0, u1), phCoord5D(seed, x1, y1, z1, w0, u1), phCoord5D(seed, x2, y1, z1, w0, u1), phCoord5D(seed, x3, y1, z1, w0, u1), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z1, w0, u1), phCoord5D(seed, x1, y2, z1, w0, u1), phCoord5D(seed, x2, y2, z1, w0, u1), phCoord5D(seed, x3, y2, z1, w0, u1), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z1, w0, u1), phCoord5D(seed, x1, y3, z1, w0, u1), phCoord5D(seed, x2, y3, z1, w0, u1), phCoord5D(seed, x3, y3, z1, w0, u1), xs),
+                                ys),
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z2, w0, u1), phCoord5D(seed, x1, y0, z2, w0, u1), phCoord5D(seed, x2, y0, z2, w0, u1), phCoord5D(seed, x3, y0, z2, w0, u1), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z2, w0, u1), phCoord5D(seed, x1, y1, z2, w0, u1), phCoord5D(seed, x2, y1, z2, w0, u1), phCoord5D(seed, x3, y1, z2, w0, u1), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z2, w0, u1), phCoord5D(seed, x1, y2, z2, w0, u1), phCoord5D(seed, x2, y2, z2, w0, u1), phCoord5D(seed, x3, y2, z2, w0, u1), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z2, w0, u1), phCoord5D(seed, x1, y3, z2, w0, u1), phCoord5D(seed, x2, y3, z2, w0, u1), phCoord5D(seed, x3, y3, z2, w0, u1), xs),
+                                ys),
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z3, w0, u1), phCoord5D(seed, x1, y0, z3, w0, u1), phCoord5D(seed, x2, y0, z3, w0, u1), phCoord5D(seed, x3, y0, z3, w0, u1), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z3, w0, u1), phCoord5D(seed, x1, y1, z3, w0, u1), phCoord5D(seed, x2, y1, z3, w0, u1), phCoord5D(seed, x3, y1, z3, w0, u1), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z3, w0, u1), phCoord5D(seed, x1, y2, z3, w0, u1), phCoord5D(seed, x2, y2, z3, w0, u1), phCoord5D(seed, x3, y2, z3, w0, u1), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z3, w0, u1), phCoord5D(seed, x1, y3, z3, w0, u1), phCoord5D(seed, x2, y3, z3, w0, u1), phCoord5D(seed, x3, y3, z3, w0, u1), xs),
+                                ys),
+                            zs),
+                        cubicLerp(
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z0, w1, u1), phCoord5D(seed, x1, y0, z0, w1, u1), phCoord5D(seed, x2, y0, z0, w1, u1), phCoord5D(seed, x3, y0, z0, w1, u1), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z0, w1, u1), phCoord5D(seed, x1, y1, z0, w1, u1), phCoord5D(seed, x2, y1, z0, w1, u1), phCoord5D(seed, x3, y1, z0, w1, u1), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z0, w1, u1), phCoord5D(seed, x1, y2, z0, w1, u1), phCoord5D(seed, x2, y2, z0, w1, u1), phCoord5D(seed, x3, y2, z0, w1, u1), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z0, w1, u1), phCoord5D(seed, x1, y3, z0, w1, u1), phCoord5D(seed, x2, y3, z0, w1, u1), phCoord5D(seed, x3, y3, z0, w1, u1), xs),
+                                ys),
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z1, w1, u1), phCoord5D(seed, x1, y0, z1, w1, u1), phCoord5D(seed, x2, y0, z1, w1, u1), phCoord5D(seed, x3, y0, z1, w1, u1), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z1, w1, u1), phCoord5D(seed, x1, y1, z1, w1, u1), phCoord5D(seed, x2, y1, z1, w1, u1), phCoord5D(seed, x3, y1, z1, w1, u1), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z1, w1, u1), phCoord5D(seed, x1, y2, z1, w1, u1), phCoord5D(seed, x2, y2, z1, w1, u1), phCoord5D(seed, x3, y2, z1, w1, u1), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z1, w1, u1), phCoord5D(seed, x1, y3, z1, w1, u1), phCoord5D(seed, x2, y3, z1, w1, u1), phCoord5D(seed, x3, y3, z1, w1, u1), xs),
+                                ys),
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z2, w1, u1), phCoord5D(seed, x1, y0, z2, w1, u1), phCoord5D(seed, x2, y0, z2, w1, u1), phCoord5D(seed, x3, y0, z2, w1, u1), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z2, w1, u1), phCoord5D(seed, x1, y1, z2, w1, u1), phCoord5D(seed, x2, y1, z2, w1, u1), phCoord5D(seed, x3, y1, z2, w1, u1), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z2, w1, u1), phCoord5D(seed, x1, y2, z2, w1, u1), phCoord5D(seed, x2, y2, z2, w1, u1), phCoord5D(seed, x3, y2, z2, w1, u1), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z2, w1, u1), phCoord5D(seed, x1, y3, z2, w1, u1), phCoord5D(seed, x2, y3, z2, w1, u1), phCoord5D(seed, x3, y3, z2, w1, u1), xs),
+                                ys),
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z3, w1, u1), phCoord5D(seed, x1, y0, z3, w1, u1), phCoord5D(seed, x2, y0, z3, w1, u1), phCoord5D(seed, x3, y0, z3, w1, u1), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z3, w1, u1), phCoord5D(seed, x1, y1, z3, w1, u1), phCoord5D(seed, x2, y1, z3, w1, u1), phCoord5D(seed, x3, y1, z3, w1, u1), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z3, w1, u1), phCoord5D(seed, x1, y2, z3, w1, u1), phCoord5D(seed, x2, y2, z3, w1, u1), phCoord5D(seed, x3, y2, z3, w1, u1), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z3, w1, u1), phCoord5D(seed, x1, y3, z3, w1, u1), phCoord5D(seed, x2, y3, z3, w1, u1), phCoord5D(seed, x3, y3, z3, w1, u1), xs),
+                                ys),
+                            zs),
+                        cubicLerp(
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z0, w2, u1), phCoord5D(seed, x1, y0, z0, w2, u1), phCoord5D(seed, x2, y0, z0, w2, u1), phCoord5D(seed, x3, y0, z0, w2, u1), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z0, w2, u1), phCoord5D(seed, x1, y1, z0, w2, u1), phCoord5D(seed, x2, y1, z0, w2, u1), phCoord5D(seed, x3, y1, z0, w2, u1), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z0, w2, u1), phCoord5D(seed, x1, y2, z0, w2, u1), phCoord5D(seed, x2, y2, z0, w2, u1), phCoord5D(seed, x3, y2, z0, w2, u1), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z0, w2, u1), phCoord5D(seed, x1, y3, z0, w2, u1), phCoord5D(seed, x2, y3, z0, w2, u1), phCoord5D(seed, x3, y3, z0, w2, u1), xs),
+                                ys),
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z1, w2, u1), phCoord5D(seed, x1, y0, z1, w2, u1), phCoord5D(seed, x2, y0, z1, w2, u1), phCoord5D(seed, x3, y0, z1, w2, u1), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z1, w2, u1), phCoord5D(seed, x1, y1, z1, w2, u1), phCoord5D(seed, x2, y1, z1, w2, u1), phCoord5D(seed, x3, y1, z1, w2, u1), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z1, w2, u1), phCoord5D(seed, x1, y2, z1, w2, u1), phCoord5D(seed, x2, y2, z1, w2, u1), phCoord5D(seed, x3, y2, z1, w2, u1), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z1, w2, u1), phCoord5D(seed, x1, y3, z1, w2, u1), phCoord5D(seed, x2, y3, z1, w2, u1), phCoord5D(seed, x3, y3, z1, w2, u1), xs),
+                                ys),
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z2, w2, u1), phCoord5D(seed, x1, y0, z2, w2, u1), phCoord5D(seed, x2, y0, z2, w2, u1), phCoord5D(seed, x3, y0, z2, w2, u1), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z2, w2, u1), phCoord5D(seed, x1, y1, z2, w2, u1), phCoord5D(seed, x2, y1, z2, w2, u1), phCoord5D(seed, x3, y1, z2, w2, u1), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z2, w2, u1), phCoord5D(seed, x1, y2, z2, w2, u1), phCoord5D(seed, x2, y2, z2, w2, u1), phCoord5D(seed, x3, y2, z2, w2, u1), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z2, w2, u1), phCoord5D(seed, x1, y3, z2, w2, u1), phCoord5D(seed, x2, y3, z2, w2, u1), phCoord5D(seed, x3, y3, z2, w2, u1), xs),
+                                ys),
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z3, w2, u1), phCoord5D(seed, x1, y0, z3, w2, u1), phCoord5D(seed, x2, y0, z3, w2, u1), phCoord5D(seed, x3, y0, z3, w2, u1), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z3, w2, u1), phCoord5D(seed, x1, y1, z3, w2, u1), phCoord5D(seed, x2, y1, z3, w2, u1), phCoord5D(seed, x3, y1, z3, w2, u1), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z3, w2, u1), phCoord5D(seed, x1, y2, z3, w2, u1), phCoord5D(seed, x2, y2, z3, w2, u1), phCoord5D(seed, x3, y2, z3, w2, u1), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z3, w2, u1), phCoord5D(seed, x1, y3, z3, w2, u1), phCoord5D(seed, x2, y3, z3, w2, u1), phCoord5D(seed, x3, y3, z3, w2, u1), xs),
+                                ys),
+                            zs),
+                        cubicLerp(
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z0, w3, u1), phCoord5D(seed, x1, y0, z0, w3, u1), phCoord5D(seed, x2, y0, z0, w3, u1), phCoord5D(seed, x3, y0, z0, w3, u1), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z0, w3, u1), phCoord5D(seed, x1, y1, z0, w3, u1), phCoord5D(seed, x2, y1, z0, w3, u1), phCoord5D(seed, x3, y1, z0, w3, u1), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z0, w3, u1), phCoord5D(seed, x1, y2, z0, w3, u1), phCoord5D(seed, x2, y2, z0, w3, u1), phCoord5D(seed, x3, y2, z0, w3, u1), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z0, w3, u1), phCoord5D(seed, x1, y3, z0, w3, u1), phCoord5D(seed, x2, y3, z0, w3, u1), phCoord5D(seed, x3, y3, z0, w3, u1), xs),
+                                ys),
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z1, w3, u1), phCoord5D(seed, x1, y0, z1, w3, u1), phCoord5D(seed, x2, y0, z1, w3, u1), phCoord5D(seed, x3, y0, z1, w3, u1), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z1, w3, u1), phCoord5D(seed, x1, y1, z1, w3, u1), phCoord5D(seed, x2, y1, z1, w3, u1), phCoord5D(seed, x3, y1, z1, w3, u1), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z1, w3, u1), phCoord5D(seed, x1, y2, z1, w3, u1), phCoord5D(seed, x2, y2, z1, w3, u1), phCoord5D(seed, x3, y2, z1, w3, u1), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z1, w3, u1), phCoord5D(seed, x1, y3, z1, w3, u1), phCoord5D(seed, x2, y3, z1, w3, u1), phCoord5D(seed, x3, y3, z1, w3, u1), xs),
+                                ys),
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z2, w3, u1), phCoord5D(seed, x1, y0, z2, w3, u1), phCoord5D(seed, x2, y0, z2, w3, u1), phCoord5D(seed, x3, y0, z2, w3, u1), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z2, w3, u1), phCoord5D(seed, x1, y1, z2, w3, u1), phCoord5D(seed, x2, y1, z2, w3, u1), phCoord5D(seed, x3, y1, z2, w3, u1), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z2, w3, u1), phCoord5D(seed, x1, y2, z2, w3, u1), phCoord5D(seed, x2, y2, z2, w3, u1), phCoord5D(seed, x3, y2, z2, w3, u1), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z2, w3, u1), phCoord5D(seed, x1, y3, z2, w3, u1), phCoord5D(seed, x2, y3, z2, w3, u1), phCoord5D(seed, x3, y3, z2, w3, u1), xs),
+                                ys),
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z3, w3, u1), phCoord5D(seed, x1, y0, z3, w3, u1), phCoord5D(seed, x2, y0, z3, w3, u1), phCoord5D(seed, x3, y0, z3, w3, u1), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z3, w3, u1), phCoord5D(seed, x1, y1, z3, w3, u1), phCoord5D(seed, x2, y1, z3, w3, u1), phCoord5D(seed, x3, y1, z3, w3, u1), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z3, w3, u1), phCoord5D(seed, x1, y2, z3, w3, u1), phCoord5D(seed, x2, y2, z3, w3, u1), phCoord5D(seed, x3, y2, z3, w3, u1), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z3, w3, u1), phCoord5D(seed, x1, y3, z3, w3, u1), phCoord5D(seed, x2, y3, z3, w3, u1), phCoord5D(seed, x3, y3, z3, w3, u1), xs),
+                                ys),
+                            zs),
+                        ws),
+                    cubicLerp(
+                        cubicLerp(
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z0, w0, u2), phCoord5D(seed, x1, y0, z0, w0, u2), phCoord5D(seed, x2, y0, z0, w0, u2), phCoord5D(seed, x3, y0, z0, w0, u2), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z0, w0, u2), phCoord5D(seed, x1, y1, z0, w0, u2), phCoord5D(seed, x2, y1, z0, w0, u2), phCoord5D(seed, x3, y1, z0, w0, u2), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z0, w0, u2), phCoord5D(seed, x1, y2, z0, w0, u2), phCoord5D(seed, x2, y2, z0, w0, u2), phCoord5D(seed, x3, y2, z0, w0, u2), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z0, w0, u2), phCoord5D(seed, x1, y3, z0, w0, u2), phCoord5D(seed, x2, y3, z0, w0, u2), phCoord5D(seed, x3, y3, z0, w0, u2), xs),
+                                ys),
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z1, w0, u2), phCoord5D(seed, x1, y0, z1, w0, u2), phCoord5D(seed, x2, y0, z1, w0, u2), phCoord5D(seed, x3, y0, z1, w0, u2), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z1, w0, u2), phCoord5D(seed, x1, y1, z1, w0, u2), phCoord5D(seed, x2, y1, z1, w0, u2), phCoord5D(seed, x3, y1, z1, w0, u2), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z1, w0, u2), phCoord5D(seed, x1, y2, z1, w0, u2), phCoord5D(seed, x2, y2, z1, w0, u2), phCoord5D(seed, x3, y2, z1, w0, u2), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z1, w0, u2), phCoord5D(seed, x1, y3, z1, w0, u2), phCoord5D(seed, x2, y3, z1, w0, u2), phCoord5D(seed, x3, y3, z1, w0, u2), xs),
+                                ys),
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z2, w0, u2), phCoord5D(seed, x1, y0, z2, w0, u2), phCoord5D(seed, x2, y0, z2, w0, u2), phCoord5D(seed, x3, y0, z2, w0, u2), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z2, w0, u2), phCoord5D(seed, x1, y1, z2, w0, u2), phCoord5D(seed, x2, y1, z2, w0, u2), phCoord5D(seed, x3, y1, z2, w0, u2), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z2, w0, u2), phCoord5D(seed, x1, y2, z2, w0, u2), phCoord5D(seed, x2, y2, z2, w0, u2), phCoord5D(seed, x3, y2, z2, w0, u2), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z2, w0, u2), phCoord5D(seed, x1, y3, z2, w0, u2), phCoord5D(seed, x2, y3, z2, w0, u2), phCoord5D(seed, x3, y3, z2, w0, u2), xs),
+                                ys),
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z3, w0, u2), phCoord5D(seed, x1, y0, z3, w0, u2), phCoord5D(seed, x2, y0, z3, w0, u2), phCoord5D(seed, x3, y0, z3, w0, u2), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z3, w0, u2), phCoord5D(seed, x1, y1, z3, w0, u2), phCoord5D(seed, x2, y1, z3, w0, u2), phCoord5D(seed, x3, y1, z3, w0, u2), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z3, w0, u2), phCoord5D(seed, x1, y2, z3, w0, u2), phCoord5D(seed, x2, y2, z3, w0, u2), phCoord5D(seed, x3, y2, z3, w0, u2), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z3, w0, u2), phCoord5D(seed, x1, y3, z3, w0, u2), phCoord5D(seed, x2, y3, z3, w0, u2), phCoord5D(seed, x3, y3, z3, w0, u2), xs),
+                                ys),
+                            zs),
+                        cubicLerp(
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z0, w1, u2), phCoord5D(seed, x1, y0, z0, w1, u2), phCoord5D(seed, x2, y0, z0, w1, u2), phCoord5D(seed, x3, y0, z0, w1, u2), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z0, w1, u2), phCoord5D(seed, x1, y1, z0, w1, u2), phCoord5D(seed, x2, y1, z0, w1, u2), phCoord5D(seed, x3, y1, z0, w1, u2), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z0, w1, u2), phCoord5D(seed, x1, y2, z0, w1, u2), phCoord5D(seed, x2, y2, z0, w1, u2), phCoord5D(seed, x3, y2, z0, w1, u2), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z0, w1, u2), phCoord5D(seed, x1, y3, z0, w1, u2), phCoord5D(seed, x2, y3, z0, w1, u2), phCoord5D(seed, x3, y3, z0, w1, u2), xs),
+                                ys),
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z1, w1, u2), phCoord5D(seed, x1, y0, z1, w1, u2), phCoord5D(seed, x2, y0, z1, w1, u2), phCoord5D(seed, x3, y0, z1, w1, u2), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z1, w1, u2), phCoord5D(seed, x1, y1, z1, w1, u2), phCoord5D(seed, x2, y1, z1, w1, u2), phCoord5D(seed, x3, y1, z1, w1, u2), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z1, w1, u2), phCoord5D(seed, x1, y2, z1, w1, u2), phCoord5D(seed, x2, y2, z1, w1, u2), phCoord5D(seed, x3, y2, z1, w1, u2), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z1, w1, u2), phCoord5D(seed, x1, y3, z1, w1, u2), phCoord5D(seed, x2, y3, z1, w1, u2), phCoord5D(seed, x3, y3, z1, w1, u2), xs),
+                                ys),
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z2, w1, u2), phCoord5D(seed, x1, y0, z2, w1, u2), phCoord5D(seed, x2, y0, z2, w1, u2), phCoord5D(seed, x3, y0, z2, w1, u2), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z2, w1, u2), phCoord5D(seed, x1, y1, z2, w1, u2), phCoord5D(seed, x2, y1, z2, w1, u2), phCoord5D(seed, x3, y1, z2, w1, u2), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z2, w1, u2), phCoord5D(seed, x1, y2, z2, w1, u2), phCoord5D(seed, x2, y2, z2, w1, u2), phCoord5D(seed, x3, y2, z2, w1, u2), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z2, w1, u2), phCoord5D(seed, x1, y3, z2, w1, u2), phCoord5D(seed, x2, y3, z2, w1, u2), phCoord5D(seed, x3, y3, z2, w1, u2), xs),
+                                ys),
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z3, w1, u2), phCoord5D(seed, x1, y0, z3, w1, u2), phCoord5D(seed, x2, y0, z3, w1, u2), phCoord5D(seed, x3, y0, z3, w1, u2), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z3, w1, u2), phCoord5D(seed, x1, y1, z3, w1, u2), phCoord5D(seed, x2, y1, z3, w1, u2), phCoord5D(seed, x3, y1, z3, w1, u2), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z3, w1, u2), phCoord5D(seed, x1, y2, z3, w1, u2), phCoord5D(seed, x2, y2, z3, w1, u2), phCoord5D(seed, x3, y2, z3, w1, u2), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z3, w1, u2), phCoord5D(seed, x1, y3, z3, w1, u2), phCoord5D(seed, x2, y3, z3, w1, u2), phCoord5D(seed, x3, y3, z3, w1, u2), xs),
+                                ys),
+                            zs),
+                        cubicLerp(
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z0, w2, u2), phCoord5D(seed, x1, y0, z0, w2, u2), phCoord5D(seed, x2, y0, z0, w2, u2), phCoord5D(seed, x3, y0, z0, w2, u2), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z0, w2, u2), phCoord5D(seed, x1, y1, z0, w2, u2), phCoord5D(seed, x2, y1, z0, w2, u2), phCoord5D(seed, x3, y1, z0, w2, u2), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z0, w2, u2), phCoord5D(seed, x1, y2, z0, w2, u2), phCoord5D(seed, x2, y2, z0, w2, u2), phCoord5D(seed, x3, y2, z0, w2, u2), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z0, w2, u2), phCoord5D(seed, x1, y3, z0, w2, u2), phCoord5D(seed, x2, y3, z0, w2, u2), phCoord5D(seed, x3, y3, z0, w2, u2), xs),
+                                ys),
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z1, w2, u2), phCoord5D(seed, x1, y0, z1, w2, u2), phCoord5D(seed, x2, y0, z1, w2, u2), phCoord5D(seed, x3, y0, z1, w2, u2), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z1, w2, u2), phCoord5D(seed, x1, y1, z1, w2, u2), phCoord5D(seed, x2, y1, z1, w2, u2), phCoord5D(seed, x3, y1, z1, w2, u2), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z1, w2, u2), phCoord5D(seed, x1, y2, z1, w2, u2), phCoord5D(seed, x2, y2, z1, w2, u2), phCoord5D(seed, x3, y2, z1, w2, u2), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z1, w2, u2), phCoord5D(seed, x1, y3, z1, w2, u2), phCoord5D(seed, x2, y3, z1, w2, u2), phCoord5D(seed, x3, y3, z1, w2, u2), xs),
+                                ys),
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z2, w2, u2), phCoord5D(seed, x1, y0, z2, w2, u2), phCoord5D(seed, x2, y0, z2, w2, u2), phCoord5D(seed, x3, y0, z2, w2, u2), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z2, w2, u2), phCoord5D(seed, x1, y1, z2, w2, u2), phCoord5D(seed, x2, y1, z2, w2, u2), phCoord5D(seed, x3, y1, z2, w2, u2), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z2, w2, u2), phCoord5D(seed, x1, y2, z2, w2, u2), phCoord5D(seed, x2, y2, z2, w2, u2), phCoord5D(seed, x3, y2, z2, w2, u2), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z2, w2, u2), phCoord5D(seed, x1, y3, z2, w2, u2), phCoord5D(seed, x2, y3, z2, w2, u2), phCoord5D(seed, x3, y3, z2, w2, u2), xs),
+                                ys),
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z3, w2, u2), phCoord5D(seed, x1, y0, z3, w2, u2), phCoord5D(seed, x2, y0, z3, w2, u2), phCoord5D(seed, x3, y0, z3, w2, u2), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z3, w2, u2), phCoord5D(seed, x1, y1, z3, w2, u2), phCoord5D(seed, x2, y1, z3, w2, u2), phCoord5D(seed, x3, y1, z3, w2, u2), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z3, w2, u2), phCoord5D(seed, x1, y2, z3, w2, u2), phCoord5D(seed, x2, y2, z3, w2, u2), phCoord5D(seed, x3, y2, z3, w2, u2), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z3, w2, u2), phCoord5D(seed, x1, y3, z3, w2, u2), phCoord5D(seed, x2, y3, z3, w2, u2), phCoord5D(seed, x3, y3, z3, w2, u2), xs),
+                                ys),
+                            zs),
+                        cubicLerp(
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z0, w3, u2), phCoord5D(seed, x1, y0, z0, w3, u2), phCoord5D(seed, x2, y0, z0, w3, u2), phCoord5D(seed, x3, y0, z0, w3, u2), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z0, w3, u2), phCoord5D(seed, x1, y1, z0, w3, u2), phCoord5D(seed, x2, y1, z0, w3, u2), phCoord5D(seed, x3, y1, z0, w3, u2), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z0, w3, u2), phCoord5D(seed, x1, y2, z0, w3, u2), phCoord5D(seed, x2, y2, z0, w3, u2), phCoord5D(seed, x3, y2, z0, w3, u2), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z0, w3, u2), phCoord5D(seed, x1, y3, z0, w3, u2), phCoord5D(seed, x2, y3, z0, w3, u2), phCoord5D(seed, x3, y3, z0, w3, u2), xs),
+                                ys),
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z1, w3, u2), phCoord5D(seed, x1, y0, z1, w3, u2), phCoord5D(seed, x2, y0, z1, w3, u2), phCoord5D(seed, x3, y0, z1, w3, u2), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z1, w3, u2), phCoord5D(seed, x1, y1, z1, w3, u2), phCoord5D(seed, x2, y1, z1, w3, u2), phCoord5D(seed, x3, y1, z1, w3, u2), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z1, w3, u2), phCoord5D(seed, x1, y2, z1, w3, u2), phCoord5D(seed, x2, y2, z1, w3, u2), phCoord5D(seed, x3, y2, z1, w3, u2), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z1, w3, u2), phCoord5D(seed, x1, y3, z1, w3, u2), phCoord5D(seed, x2, y3, z1, w3, u2), phCoord5D(seed, x3, y3, z1, w3, u2), xs),
+                                ys),
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z2, w3, u2), phCoord5D(seed, x1, y0, z2, w3, u2), phCoord5D(seed, x2, y0, z2, w3, u2), phCoord5D(seed, x3, y0, z2, w3, u2), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z2, w3, u2), phCoord5D(seed, x1, y1, z2, w3, u2), phCoord5D(seed, x2, y1, z2, w3, u2), phCoord5D(seed, x3, y1, z2, w3, u2), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z2, w3, u2), phCoord5D(seed, x1, y2, z2, w3, u2), phCoord5D(seed, x2, y2, z2, w3, u2), phCoord5D(seed, x3, y2, z2, w3, u2), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z2, w3, u2), phCoord5D(seed, x1, y3, z2, w3, u2), phCoord5D(seed, x2, y3, z2, w3, u2), phCoord5D(seed, x3, y3, z2, w3, u2), xs),
+                                ys),
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z3, w3, u2), phCoord5D(seed, x1, y0, z3, w3, u2), phCoord5D(seed, x2, y0, z3, w3, u2), phCoord5D(seed, x3, y0, z3, w3, u2), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z3, w3, u2), phCoord5D(seed, x1, y1, z3, w3, u2), phCoord5D(seed, x2, y1, z3, w3, u2), phCoord5D(seed, x3, y1, z3, w3, u2), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z3, w3, u2), phCoord5D(seed, x1, y2, z3, w3, u2), phCoord5D(seed, x2, y2, z3, w3, u2), phCoord5D(seed, x3, y2, z3, w3, u2), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z3, w3, u2), phCoord5D(seed, x1, y3, z3, w3, u2), phCoord5D(seed, x2, y3, z3, w3, u2), phCoord5D(seed, x3, y3, z3, w3, u2), xs),
+                                ys),
+                            zs),
+                        ws),
+                    cubicLerp(
+                        cubicLerp(
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z0, w0, u3), phCoord5D(seed, x1, y0, z0, w0, u3), phCoord5D(seed, x2, y0, z0, w0, u3), phCoord5D(seed, x3, y0, z0, w0, u3), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z0, w0, u3), phCoord5D(seed, x1, y1, z0, w0, u3), phCoord5D(seed, x2, y1, z0, w0, u3), phCoord5D(seed, x3, y1, z0, w0, u3), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z0, w0, u3), phCoord5D(seed, x1, y2, z0, w0, u3), phCoord5D(seed, x2, y2, z0, w0, u3), phCoord5D(seed, x3, y2, z0, w0, u3), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z0, w0, u3), phCoord5D(seed, x1, y3, z0, w0, u3), phCoord5D(seed, x2, y3, z0, w0, u3), phCoord5D(seed, x3, y3, z0, w0, u3), xs),
+                                ys),
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z1, w0, u3), phCoord5D(seed, x1, y0, z1, w0, u3), phCoord5D(seed, x2, y0, z1, w0, u3), phCoord5D(seed, x3, y0, z1, w0, u3), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z1, w0, u3), phCoord5D(seed, x1, y1, z1, w0, u3), phCoord5D(seed, x2, y1, z1, w0, u3), phCoord5D(seed, x3, y1, z1, w0, u3), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z1, w0, u3), phCoord5D(seed, x1, y2, z1, w0, u3), phCoord5D(seed, x2, y2, z1, w0, u3), phCoord5D(seed, x3, y2, z1, w0, u3), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z1, w0, u3), phCoord5D(seed, x1, y3, z1, w0, u3), phCoord5D(seed, x2, y3, z1, w0, u3), phCoord5D(seed, x3, y3, z1, w0, u3), xs),
+                                ys),
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z2, w0, u3), phCoord5D(seed, x1, y0, z2, w0, u3), phCoord5D(seed, x2, y0, z2, w0, u3), phCoord5D(seed, x3, y0, z2, w0, u3), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z2, w0, u3), phCoord5D(seed, x1, y1, z2, w0, u3), phCoord5D(seed, x2, y1, z2, w0, u3), phCoord5D(seed, x3, y1, z2, w0, u3), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z2, w0, u3), phCoord5D(seed, x1, y2, z2, w0, u3), phCoord5D(seed, x2, y2, z2, w0, u3), phCoord5D(seed, x3, y2, z2, w0, u3), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z2, w0, u3), phCoord5D(seed, x1, y3, z2, w0, u3), phCoord5D(seed, x2, y3, z2, w0, u3), phCoord5D(seed, x3, y3, z2, w0, u3), xs),
+                                ys),
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z3, w0, u3), phCoord5D(seed, x1, y0, z3, w0, u3), phCoord5D(seed, x2, y0, z3, w0, u3), phCoord5D(seed, x3, y0, z3, w0, u3), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z3, w0, u3), phCoord5D(seed, x1, y1, z3, w0, u3), phCoord5D(seed, x2, y1, z3, w0, u3), phCoord5D(seed, x3, y1, z3, w0, u3), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z3, w0, u3), phCoord5D(seed, x1, y2, z3, w0, u3), phCoord5D(seed, x2, y2, z3, w0, u3), phCoord5D(seed, x3, y2, z3, w0, u3), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z3, w0, u3), phCoord5D(seed, x1, y3, z3, w0, u3), phCoord5D(seed, x2, y3, z3, w0, u3), phCoord5D(seed, x3, y3, z3, w0, u3), xs),
+                                ys),
+                            zs),
+                        cubicLerp(
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z0, w1, u3), phCoord5D(seed, x1, y0, z0, w1, u3), phCoord5D(seed, x2, y0, z0, w1, u3), phCoord5D(seed, x3, y0, z0, w1, u3), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z0, w1, u3), phCoord5D(seed, x1, y1, z0, w1, u3), phCoord5D(seed, x2, y1, z0, w1, u3), phCoord5D(seed, x3, y1, z0, w1, u3), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z0, w1, u3), phCoord5D(seed, x1, y2, z0, w1, u3), phCoord5D(seed, x2, y2, z0, w1, u3), phCoord5D(seed, x3, y2, z0, w1, u3), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z0, w1, u3), phCoord5D(seed, x1, y3, z0, w1, u3), phCoord5D(seed, x2, y3, z0, w1, u3), phCoord5D(seed, x3, y3, z0, w1, u3), xs),
+                                ys),
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z1, w1, u3), phCoord5D(seed, x1, y0, z1, w1, u3), phCoord5D(seed, x2, y0, z1, w1, u3), phCoord5D(seed, x3, y0, z1, w1, u3), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z1, w1, u3), phCoord5D(seed, x1, y1, z1, w1, u3), phCoord5D(seed, x2, y1, z1, w1, u3), phCoord5D(seed, x3, y1, z1, w1, u3), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z1, w1, u3), phCoord5D(seed, x1, y2, z1, w1, u3), phCoord5D(seed, x2, y2, z1, w1, u3), phCoord5D(seed, x3, y2, z1, w1, u3), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z1, w1, u3), phCoord5D(seed, x1, y3, z1, w1, u3), phCoord5D(seed, x2, y3, z1, w1, u3), phCoord5D(seed, x3, y3, z1, w1, u3), xs),
+                                ys),
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z2, w1, u3), phCoord5D(seed, x1, y0, z2, w1, u3), phCoord5D(seed, x2, y0, z2, w1, u3), phCoord5D(seed, x3, y0, z2, w1, u3), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z2, w1, u3), phCoord5D(seed, x1, y1, z2, w1, u3), phCoord5D(seed, x2, y1, z2, w1, u3), phCoord5D(seed, x3, y1, z2, w1, u3), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z2, w1, u3), phCoord5D(seed, x1, y2, z2, w1, u3), phCoord5D(seed, x2, y2, z2, w1, u3), phCoord5D(seed, x3, y2, z2, w1, u3), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z2, w1, u3), phCoord5D(seed, x1, y3, z2, w1, u3), phCoord5D(seed, x2, y3, z2, w1, u3), phCoord5D(seed, x3, y3, z2, w1, u3), xs),
+                                ys),
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z3, w1, u3), phCoord5D(seed, x1, y0, z3, w1, u3), phCoord5D(seed, x2, y0, z3, w1, u3), phCoord5D(seed, x3, y0, z3, w1, u3), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z3, w1, u3), phCoord5D(seed, x1, y1, z3, w1, u3), phCoord5D(seed, x2, y1, z3, w1, u3), phCoord5D(seed, x3, y1, z3, w1, u3), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z3, w1, u3), phCoord5D(seed, x1, y2, z3, w1, u3), phCoord5D(seed, x2, y2, z3, w1, u3), phCoord5D(seed, x3, y2, z3, w1, u3), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z3, w1, u3), phCoord5D(seed, x1, y3, z3, w1, u3), phCoord5D(seed, x2, y3, z3, w1, u3), phCoord5D(seed, x3, y3, z3, w1, u3), xs),
+                                ys),
+                            zs),
+                        cubicLerp(
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z0, w2, u3), phCoord5D(seed, x1, y0, z0, w2, u3), phCoord5D(seed, x2, y0, z0, w2, u3), phCoord5D(seed, x3, y0, z0, w2, u3), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z0, w2, u3), phCoord5D(seed, x1, y1, z0, w2, u3), phCoord5D(seed, x2, y1, z0, w2, u3), phCoord5D(seed, x3, y1, z0, w2, u3), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z0, w2, u3), phCoord5D(seed, x1, y2, z0, w2, u3), phCoord5D(seed, x2, y2, z0, w2, u3), phCoord5D(seed, x3, y2, z0, w2, u3), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z0, w2, u3), phCoord5D(seed, x1, y3, z0, w2, u3), phCoord5D(seed, x2, y3, z0, w2, u3), phCoord5D(seed, x3, y3, z0, w2, u3), xs),
+                                ys),
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z1, w2, u3), phCoord5D(seed, x1, y0, z1, w2, u3), phCoord5D(seed, x2, y0, z1, w2, u3), phCoord5D(seed, x3, y0, z1, w2, u3), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z1, w2, u3), phCoord5D(seed, x1, y1, z1, w2, u3), phCoord5D(seed, x2, y1, z1, w2, u3), phCoord5D(seed, x3, y1, z1, w2, u3), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z1, w2, u3), phCoord5D(seed, x1, y2, z1, w2, u3), phCoord5D(seed, x2, y2, z1, w2, u3), phCoord5D(seed, x3, y2, z1, w2, u3), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z1, w2, u3), phCoord5D(seed, x1, y3, z1, w2, u3), phCoord5D(seed, x2, y3, z1, w2, u3), phCoord5D(seed, x3, y3, z1, w2, u3), xs),
+                                ys),
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z2, w2, u3), phCoord5D(seed, x1, y0, z2, w2, u3), phCoord5D(seed, x2, y0, z2, w2, u3), phCoord5D(seed, x3, y0, z2, w2, u3), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z2, w2, u3), phCoord5D(seed, x1, y1, z2, w2, u3), phCoord5D(seed, x2, y1, z2, w2, u3), phCoord5D(seed, x3, y1, z2, w2, u3), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z2, w2, u3), phCoord5D(seed, x1, y2, z2, w2, u3), phCoord5D(seed, x2, y2, z2, w2, u3), phCoord5D(seed, x3, y2, z2, w2, u3), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z2, w2, u3), phCoord5D(seed, x1, y3, z2, w2, u3), phCoord5D(seed, x2, y3, z2, w2, u3), phCoord5D(seed, x3, y3, z2, w2, u3), xs),
+                                ys),
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z3, w2, u3), phCoord5D(seed, x1, y0, z3, w2, u3), phCoord5D(seed, x2, y0, z3, w2, u3), phCoord5D(seed, x3, y0, z3, w2, u3), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z3, w2, u3), phCoord5D(seed, x1, y1, z3, w2, u3), phCoord5D(seed, x2, y1, z3, w2, u3), phCoord5D(seed, x3, y1, z3, w2, u3), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z3, w2, u3), phCoord5D(seed, x1, y2, z3, w2, u3), phCoord5D(seed, x2, y2, z3, w2, u3), phCoord5D(seed, x3, y2, z3, w2, u3), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z3, w2, u3), phCoord5D(seed, x1, y3, z3, w2, u3), phCoord5D(seed, x2, y3, z3, w2, u3), phCoord5D(seed, x3, y3, z3, w2, u3), xs),
+                                ys),
+                            zs),
+                        cubicLerp(
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z0, w3, u3), phCoord5D(seed, x1, y0, z0, w3, u3), phCoord5D(seed, x2, y0, z0, w3, u3), phCoord5D(seed, x3, y0, z0, w3, u3), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z0, w3, u3), phCoord5D(seed, x1, y1, z0, w3, u3), phCoord5D(seed, x2, y1, z0, w3, u3), phCoord5D(seed, x3, y1, z0, w3, u3), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z0, w3, u3), phCoord5D(seed, x1, y2, z0, w3, u3), phCoord5D(seed, x2, y2, z0, w3, u3), phCoord5D(seed, x3, y2, z0, w3, u3), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z0, w3, u3), phCoord5D(seed, x1, y3, z0, w3, u3), phCoord5D(seed, x2, y3, z0, w3, u3), phCoord5D(seed, x3, y3, z0, w3, u3), xs),
+                                ys),
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z1, w3, u3), phCoord5D(seed, x1, y0, z1, w3, u3), phCoord5D(seed, x2, y0, z1, w3, u3), phCoord5D(seed, x3, y0, z1, w3, u3), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z1, w3, u3), phCoord5D(seed, x1, y1, z1, w3, u3), phCoord5D(seed, x2, y1, z1, w3, u3), phCoord5D(seed, x3, y1, z1, w3, u3), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z1, w3, u3), phCoord5D(seed, x1, y2, z1, w3, u3), phCoord5D(seed, x2, y2, z1, w3, u3), phCoord5D(seed, x3, y2, z1, w3, u3), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z1, w3, u3), phCoord5D(seed, x1, y3, z1, w3, u3), phCoord5D(seed, x2, y3, z1, w3, u3), phCoord5D(seed, x3, y3, z1, w3, u3), xs),
+                                ys),
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z2, w3, u3), phCoord5D(seed, x1, y0, z2, w3, u3), phCoord5D(seed, x2, y0, z2, w3, u3), phCoord5D(seed, x3, y0, z2, w3, u3), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z2, w3, u3), phCoord5D(seed, x1, y1, z2, w3, u3), phCoord5D(seed, x2, y1, z2, w3, u3), phCoord5D(seed, x3, y1, z2, w3, u3), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z2, w3, u3), phCoord5D(seed, x1, y2, z2, w3, u3), phCoord5D(seed, x2, y2, z2, w3, u3), phCoord5D(seed, x3, y2, z2, w3, u3), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z2, w3, u3), phCoord5D(seed, x1, y3, z2, w3, u3), phCoord5D(seed, x2, y3, z2, w3, u3), phCoord5D(seed, x3, y3, z2, w3, u3), xs),
+                                ys),
+                            cubicLerp(
+                                cubicLerp(phCoord5D(seed, x0, y0, z3, w3, u3), phCoord5D(seed, x1, y0, z3, w3, u3), phCoord5D(seed, x2, y0, z3, w3, u3), phCoord5D(seed, x3, y0, z3, w3, u3), xs),
+                                cubicLerp(phCoord5D(seed, x0, y1, z3, w3, u3), phCoord5D(seed, x1, y1, z3, w3, u3), phCoord5D(seed, x2, y1, z3, w3, u3), phCoord5D(seed, x3, y1, z3, w3, u3), xs),
+                                cubicLerp(phCoord5D(seed, x0, y2, z3, w3, u3), phCoord5D(seed, x1, y2, z3, w3, u3), phCoord5D(seed, x2, y2, z3, w3, u3), phCoord5D(seed, x3, y2, z3, w3, u3), xs),
+                                cubicLerp(phCoord5D(seed, x0, y3, z3, w3, u3), phCoord5D(seed, x1, y3, z3, w3, u3), phCoord5D(seed, x2, y3, z3, w3, u3), phCoord5D(seed, x3, y3, z3, w3, u3), xs),
+                                ys),
+                            zs),
+                        ws),
+                    us)
+            );
+        return e / (1f + Math.abs(e));
     }
 
     @Override
@@ -471,5 +930,7 @@ public class BicubicNoise implements INoise {
         return (pointHash.hashWithState(x, y, z, w, seed)) * 0x1.0p-31f;
     }
 
-
+    private float phCoord5D(int seed, int x, int y, int z, int w, int u) {
+        return (pointHash.hashWithState(x, y, z, w, u, seed)) * 0x1.0p-31f;
+    }
 }
