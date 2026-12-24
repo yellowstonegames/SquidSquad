@@ -358,6 +358,34 @@ public class GapShuffler<T> implements Iterator<T>, Iterable<T>, ISerializersNee
         return index;
     }
 
+    /**
+     * If {@code T} is a Comparable type such as String or Integer, this can be used to reset the GapShuffler to a
+     * seeded random order and also set its {@link #random}'s seed to the given one. This will shuffle itself (using
+     * seed given to random) the first time an item is requested with {@link #next()}.
+     *
+     * @param seed any long
+     * @return this, for chaining
+     */
+    public GapShuffler<T> reset(long seed) {
+        elements.sort();
+        index = Integer.MAX_VALUE;
+        random.setSeed(seed);
+        return this;
+    }
+
+    /**
+     * If {@code T} is a Comparable type such as String or Integer, this can be used to reset the GapShuffler to its
+     * naturally sorted order and set the index to {@link Integer#MAX_VALUE}, which will make this shuffle the next time
+     * an item is requested with {@link #next()}.
+     *
+     * @return this, for chaining
+     */
+    public GapShuffler<T> reset() {
+        elements.sort();
+        index = Integer.MAX_VALUE;
+        return this;
+    }
+
     @Override
     public String toString() {
         return "GapShuffler{" +

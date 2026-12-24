@@ -19,9 +19,11 @@ package com.github.yellowstonegames.text;
 import com.github.tommyettinger.digital.TextTools;
 import com.github.tommyettinger.ds.CaseInsensitiveOrderedMap;
 import com.github.tommyettinger.ds.ObjectList;
+import com.github.tommyettinger.random.AceRandom;
 import com.github.tommyettinger.random.EnhancedRandom;
 import com.github.tommyettinger.random.FlowRandom;
 import com.github.tommyettinger.random.TricycleRandom;
+import com.github.tommyettinger.random.WhiskerRandom;
 import com.github.yellowstonegames.core.GapShuffler;
 import com.github.tommyettinger.digital.Hasher;
 import com.github.yellowstonegames.core.StringTools;
@@ -38,7 +40,7 @@ import static com.github.yellowstonegames.core.StringTools.ALL_UNICODE_UPPERCASE
  * has the keywords {@code light`adj`} and {@code fire`noun`}, and could produce
  * {@code "By the shimmering inferno in my heart, I will vanquish thee!"} on one run, and
  * {@code "By the gleaming conflagration in my heart, I will vanquish thee!"} on another. This can also generate some
- * plant names and basic descriptions of potions, as well as make some text sound like {@link #ORK}. 
+ * plant names and basic descriptions of potions, as well as make some text sound like {@link #ORK}.
  */
 public class Thesaurus {
     protected static final Pattern wordMatch = Pattern.compile("([\\pL`\\|_]+|@)"),
@@ -117,7 +119,9 @@ public class Thesaurus {
         this.rng.setSeed(state);
         final int sz = mappings.size();
         for (int i = 0; i < sz; i++) {
-            mappings.getAt(i).setRNG(rng, true);
+            GapShuffler<String> gs = mappings.getAt(i);
+            gs.setRNG(rng, true);
+            gs.reset();
         }
     }
 
@@ -133,7 +137,9 @@ public class Thesaurus {
         this.rng.setState(stateA, stateB);
         final int sz = mappings.size();
         for (int i = 0; i < sz; i++) {
-            mappings.getAt(i).setRNG(rng, true);
+            GapShuffler<String> gs = mappings.getAt(i);
+            gs.setRNG(rng, true);
+            gs.reset();
         }
     }
 
@@ -150,14 +156,57 @@ public class Thesaurus {
         this.rng.setState(stateA, stateB, stateC);
         final int sz = mappings.size();
         for (int i = 0; i < sz; i++) {
-            mappings.getAt(i).setRNG(rng, true);
+            GapShuffler<String> gs = mappings.getAt(i);
+            gs.setRNG(rng, true);
+            gs.reset();
         }
     }
 
     /**
      * Changes the sequences for all groups of synonyms this can produce, effectively turning this Thesaurus into a
      * different version that knows all the same synonyms and categories but will produce different results.
-     * This version of refresh() is meant for cases where the generator this uses may have four or more states, or when
+     * This version of refresh() is meant for cases where you know the generator this uses has four states, 256 bits.
+     * @param stateA any long; the first part of a four-state EnhancedRandom like a {@link WhiskerRandom}
+     * @param stateB any long; the second part of a four-state EnhancedRandom like a {@link WhiskerRandom}
+     * @param stateC any long; the third part of a four-state EnhancedRandom like a {@link WhiskerRandom}
+     * @param stateD any long; the fourth part of a four-state EnhancedRandom like a {@link WhiskerRandom}
+     */
+    public void refresh(long stateA, long stateB, long stateC, long stateD)
+    {
+        this.rng.setState(stateA, stateB, stateC, stateD);
+        final int sz = mappings.size();
+        for (int i = 0; i < sz; i++) {
+            GapShuffler<String> gs = mappings.getAt(i);
+            gs.setRNG(rng, true);
+            gs.reset();
+        }
+    }
+
+    /**
+     * Changes the sequences for all groups of synonyms this can produce, effectively turning this Thesaurus into a
+     * different version that knows all the same synonyms and categories but will produce different results.
+     * This version of refresh() is meant for cases where you know the generator this uses has five states, 320 bits.
+     * @param stateA any long; the first part of a five-state EnhancedRandom like a {@link AceRandom}
+     * @param stateB any long; the second part of a five-state EnhancedRandom like a {@link AceRandom}
+     * @param stateC any long; the third part of a five-state EnhancedRandom like a {@link AceRandom}
+     * @param stateD any long; the fourth part of a five-state EnhancedRandom like a {@link AceRandom}
+     * @param stateE any long; the fifth part of a five-state EnhancedRandom like a {@link AceRandom}
+     */
+    public void refresh(long stateA, long stateB, long stateC, long stateD, long stateE)
+    {
+        this.rng.setState(stateA, stateB, stateC, stateD, stateE);
+        final int sz = mappings.size();
+        for (int i = 0; i < sz; i++) {
+            GapShuffler<String> gs = mappings.getAt(i);
+            gs.setRNG(rng, true);
+            gs.reset();
+        }
+    }
+
+    /**
+     * Changes the sequences for all groups of synonyms this can produce, effectively turning this Thesaurus into a
+     * different version that knows all the same synonyms and categories but will produce different results.
+     * This version of refresh() is meant for cases where the generator this uses may have six or more states, or when
      * you don't know how many long items will be in {@code states}.
      * @param states a non-null long array, usually with length equal to {@link EnhancedRandom#getStateCount()}
      */
@@ -166,7 +215,9 @@ public class Thesaurus {
         this.rng.setState(states);
         final int sz = mappings.size();
         for (int i = 0; i < sz; i++) {
-            mappings.getAt(i).setRNG(rng, true);
+            GapShuffler<String> gs = mappings.getAt(i);
+            gs.setRNG(rng, true);
+            gs.reset();
         }
     }
 
@@ -422,17 +473,17 @@ public class Thesaurus {
 
         Iterator<CharSequence> it = adjective.keySet().iterator();
         while (it.hasNext()){
-            if(!StringTools.contains(it.next(), "`adj`"))
+            if(!TextTools.contains(it.next(), "`adj`"))
                 it.remove();
         }
         it = noun.keySet().iterator();
         while (it.hasNext()){
-            if(!StringTools.contains(it.next(), "`noun`"))
+            if(!TextTools.contains(it.next(), "`noun`"))
                 it.remove();
         }
         it = nouns.keySet().iterator();
         while (it.hasNext()){
-            if(!StringTools.contains(it.next(), "`nouns`"))
+            if(!TextTools.contains(it.next(), "`nouns`"))
                 it.remove();
         }
 
@@ -633,7 +684,7 @@ public class Thesaurus {
         GapShuffler<String> mapping;
         Language lang;
         Integer num, numberAdj;
-        if(StringTools.contains(word, "|")){
+        if(TextTools.contains(word, "|")){
             word = rng.randomElement(Pattern.compile("\\|+").split(word));
         }
 
@@ -1211,7 +1262,7 @@ public class Thesaurus {
             case 1000: return "thousandth";
             case 1000000: return "millionth";
             case 1000000000: return "billionth";
-            default: 
+            default:
             {
                 switch (number % 10){
                     case 1: return number + "st";
@@ -1247,7 +1298,7 @@ public class Thesaurus {
     {
         return numberAdjective(rng.nextSignedInt(highest + 1 - lowest) + lowest);
     }
-    
+
     private static final ObjectList<String> nationTerms = with(
             "Union`adj` Union`noun` of @", "Union`adj` @ Union`noun`", "@ Union`noun`", "@ Union`noun`", "@-@ Union`noun`", "Union`adj` Union`noun` of @",
             "Union`adj` Duchy`nouns` of @",  "The @ Duchy`noun`", "The Fancy`adj` @ Duchy`noun`", "The Sole`adj` @ Empire`noun`",
@@ -1801,17 +1852,17 @@ public class Thesaurus {
         // not related to the alterations; this filters out synonyms that aren't in the appropriate list
         Iterator<CharSequence> it = adjective.keySet().iterator();
         while (it.hasNext()){
-            if(!StringTools.contains(it.next(), "`adj`"))
+            if(!TextTools.contains(it.next(), "`adj`"))
                 it.remove();
         }
         it = noun.keySet().iterator();
         while (it.hasNext()){
-            if(!StringTools.contains(it.next(), "`noun`"))
+            if(!TextTools.contains(it.next(), "`noun`"))
                 it.remove();
         }
         it = nouns.keySet().iterator();
         while (it.hasNext()){
-            if(!StringTools.contains(it.next(), "`nouns`"))
+            if(!TextTools.contains(it.next(), "`nouns`"))
                 it.remove();
         }
     }
