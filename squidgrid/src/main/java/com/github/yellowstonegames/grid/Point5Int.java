@@ -701,7 +701,7 @@ public class Point5Int implements Point5<Point5Int>, PointNInt<Point5Int, Point5
     }
 
     /** Sets this {@code Point5Int} to the value represented by the specified string according to the format of {@link #toString()}.
-     * @param s the string.
+     * @param s the string
      * @return this point for chaining */
     public Point5Int fromString (String s) {
         int s0 = s.indexOf(',', 1);
@@ -714,6 +714,29 @@ public class Point5Int implements Point5<Point5Int>, PointNInt<Point5Int, Point5
             int z = Base.BASE10.readInt(s, s1 + 1, s2);
             int w = Base.BASE10.readInt(s, s2 + 1, s3);
             int v = Base.BASE10.readInt(s, s3 + 1, s.length() - 1);
+            return this.set(x, y, z, w, u);
+        }
+
+        throw new IllegalArgumentException("Not a valid format for a Point5Int: " + s);
+    }
+
+    /** Sets this {@code Point5Int} to the value represented by the specified string according to the format of
+     * {@link #toString()}. Only reads the portion of s between start, inclusive, and end, exclusive.
+     * @param s the string
+     * @param start the first index to read from s, inclusive
+     * @param end the last index to read from s, exclusive
+     * @return this point for chaining */
+    public Point5Int fromString (String s, int start, int end) {
+        int s0 = s.indexOf(',', start + 1);
+        int s1 = s.indexOf(',', s0 + 1);
+        int s2 = s.indexOf(',', s1 + 1);
+        int s3 = s.indexOf(',', s2 + 1);
+        if (s0 != -1 && s1 != -1 && s2 != -1 && s3 != -1 && s.charAt(start) == '(' && s.charAt(end - 1) == ')') {
+            int x = Base.BASE10.readInt(s, start + 1, s0);
+            int y = Base.BASE10.readInt(s, s0 + 1, s1);
+            int z = Base.BASE10.readInt(s, s1 + 1, s2);
+            int w = Base.BASE10.readInt(s, s2 + 1, s3);
+            int u = Base.BASE10.readInt(s, s3 + 1, end - 1);
             return this.set(x, y, z, w, u);
         }
 
