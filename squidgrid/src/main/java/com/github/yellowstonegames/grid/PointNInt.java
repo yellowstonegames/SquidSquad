@@ -67,4 +67,31 @@ public interface PointNInt<P extends PointNInt<P, R>, R extends PointN<?>> exten
     default P interpolate(R target, float alpha, Interpolations.Interpolator interpolation) {
         return lerp(target, interpolation.apply(alpha));
     }
+
+    /**
+     * Produces a String that describes the contents of this point.
+     * The output format for this must be readable by {@link #fromString(String)}.
+     * This should wrap output in parentheses and separate components with commas.
+     *
+     * @return a String form of this point, in parentheses, with components separated by commas.
+     */
+    String toString();
+
+    /**
+     * Sets this point to the value represented by the specified string according to the format of {@link #toString()}.
+     *
+     * @param s the string.
+     * @return this point for chaining
+     */
+    P fromString (String s);
+
+    /** Sets this point to the value represented by the specified string according to the format of
+     * {@link #toString()}. Only reads the portion of s between start, inclusive, and end, exclusive.
+     *
+     * @param s the string.
+     * @param start the first index to read from s, inclusive
+     * @param end the last index to read from s, exclusive
+     * @return this point for chaining
+     */
+    P fromString (String s, int start, int end);
 }
