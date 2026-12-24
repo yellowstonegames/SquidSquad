@@ -745,7 +745,6 @@ public class GridTest {
     public void testBasicHashNoise() {
         LoggerFactory.disableLogging();
         Fory fory = Fory.builder().withLanguage(Language.JAVA).build();
-        fory.register(com.github.yellowstonegames.grid.FlawedPointHash.FlowerHash.class);
         fory.registerSerializerAndType(BasicHashNoise.class, new BasicHashNoiseSerializer(fory));
 
         BasicHashNoise data = new BasicHashNoise(-987654321, new FlawedPointHash.FlowerHash(123456789));

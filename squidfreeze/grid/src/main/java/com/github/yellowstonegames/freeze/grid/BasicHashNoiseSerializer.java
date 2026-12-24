@@ -24,7 +24,7 @@ import com.github.yellowstonegames.grid.BasicHashNoise;
 import com.github.yellowstonegames.grid.IPointHash;
 
 /**
- * Serializer for {@link BasicHashNoise}; needs the used implementation of {@link IPointHash} registered.
+ * Serializer for {@link BasicHashNoise}; doesn't need anything else registered.
  */
 public class BasicHashNoiseSerializer extends Serializer<BasicHashNoise> {
     public BasicHashNoiseSerializer() {
@@ -35,12 +35,12 @@ public class BasicHashNoiseSerializer extends Serializer<BasicHashNoise> {
     @Override
     public void write(final Kryo kryo, final Output output, final BasicHashNoise data) {
         output.writeInt(data.seed);
-        kryo.writeClassAndObject(output, data.pointHash);
+        output.writeString(IPointHash.Serializer.serialize(data.pointHash));
     }
 
     @Override
     public BasicHashNoise read(final Kryo kryo, final Input input, final Class<? extends BasicHashNoise> dataClass) {
-        return new BasicHashNoise(input.readInt(), (IPointHash) kryo.readClassAndObject(input));
+        return new BasicHashNoise(input.readInt(), IPointHash.Serializer.deserialize(input.readString()));
     }
 
     @Override

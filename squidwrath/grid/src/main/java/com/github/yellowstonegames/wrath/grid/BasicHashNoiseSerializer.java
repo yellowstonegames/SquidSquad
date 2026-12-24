@@ -35,11 +35,11 @@ public class BasicHashNoiseSerializer extends Serializer<BasicHashNoise> {
     @Override
     public void write(WriteContext output, BasicHashNoise value) {
         output.writeInt32(value.seed);
-        output.writeRef(value.pointHash);
+        output.writeString(IPointHash.Serializer.serialize(value.pointHash));
     }
 
     @Override
     public BasicHashNoise read(ReadContext input) {
-        return new BasicHashNoise(input.readInt32(), (IPointHash) input.readRef());
+        return new BasicHashNoise(input.readInt32(), IPointHash.Serializer.deserialize(input.readString()));
     }
 }

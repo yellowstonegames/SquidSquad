@@ -1114,7 +1114,6 @@ public class GridTest {
     @Test
     public void testBasicHashNoise() {
         Kryo kryo = new Kryo();
-        kryo.register(com.github.yellowstonegames.grid.FlawedPointHash.FlowerHash.class);
         kryo.register(BasicHashNoise.class, new BasicHashNoiseSerializer());
 
         BasicHashNoise data = new BasicHashNoise(-987654321, new FlawedPointHash.FlowerHash(123456789));
