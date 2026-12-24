@@ -654,6 +654,7 @@ public class Noise implements INoise {
         this.sharpnessInverse = 1f / this.sharpness;
         this.mutation = other.mutation;
         this.fractalSpiral = other.fractalSpiral;
+        this.fractalBounding = other.fractalBounding;
     }
 
     @Override
@@ -1531,43 +1532,43 @@ public class Noise implements INoise {
     public float getConfiguredNoise(float x, float y) {
         switch (noiseType) {
             case VALUE:
-                return getGeneral(this::singleValue, x, y);
+                return getGeneral(singleValue2, x, y);
             case VALUE_FRACTAL:
-                return getGeneralFractal(this::singleValue, x, y);
+                return getGeneralFractal(singleValue2, x, y);
             case FOAM:
-                return getGeneral(this::singleFoam, x, y);
+                return getGeneral(singleFoam2, x, y);
             case FOAM_FRACTAL:
-                return getGeneralFractal(this::singleFoam, x, y);
+                return getGeneralFractal(singleFoam2, x, y);
             case MUTANT:
-                return getGeneral(this::singleFoam, x, y, mutation);
+                return getGeneral(singleFoam3, x, y, mutation);
             case MUTANT_FRACTAL:
-                return getGeneralFractal(this::singleFoam, x, y, mutation);
+                return getGeneralFractal(singleFoam3, x, y, mutation);
             case TAFFY:
-                return getGeneral(this::singleTaffy, x, y, mutation);
+                return getGeneral(singleTaffy3, x, y, mutation);
             case TAFFY_FRACTAL:
-                return getGeneralFractal(this::singleTaffy, x, y, mutation);
+                return getGeneralFractal(singleTaffy3, x, y, mutation);
             case HONEY:
-                return getGeneral(this::singleHoney, x, y);
+                return getGeneral(singleHoney2, x, y);
             case HONEY_FRACTAL:
-                return getGeneralFractal(this::singleHoney, x, y);
+                return getGeneralFractal(singleHoney2, x, y);
             case PERLIN:
-                return getGeneral(this::singlePerlin, x, y);
+                return getGeneral(singlePerlin2, x, y);
             case PERLIN_FRACTAL:
-                return getGeneralFractal(this::singlePerlin, x, y);
+                return getGeneralFractal(singlePerlin2, x, y);
             case SIMPLEX_FRACTAL:
-                return getGeneralFractal(this::singleSimplex, x, y);
+                return getGeneralFractal(singleSimplex2, x, y);
             case CELLULAR:
-                return getGeneral(this::switchCellular, x, y);
+                return getGeneral(switchCellular2, x, y);
             case CELLULAR_FRACTAL:
-                return getGeneralFractal(this::switchCellular, x, y);
+                return getGeneralFractal(switchCellular2, x, y);
             case WHITE_NOISE:
-                return getGeneral(this::getWhiteNoise, x, y);
+                return getGeneral(getWhiteNoise2, x, y);
             case CUBIC:
-                return getGeneral(this::singleCubic, x, y);
+                return getGeneral(singleCubic2, x, y);
             case CUBIC_FRACTAL:
-                return getGeneralFractal(this::singleCubic, x, y);
+                return getGeneralFractal(singleCubic2, x, y);
             default:
-                return getGeneral(this::singleSimplex, x, y);
+                return getGeneral(singleSimplex2, x, y);
         }
     }
 
@@ -1584,43 +1585,43 @@ public class Noise implements INoise {
     public float getConfiguredNoise(float x, float y, float z) {
         switch (noiseType) {
             case VALUE:
-                return getGeneral(this::singleValue, x, y, z);
+                return getGeneral(singleValue3, x, y, z);
             case VALUE_FRACTAL:
-                return getGeneralFractal(this::singleValue, x, y, z);
+                return getGeneralFractal(singleValue3, x, y, z);
             case FOAM:
-                return getGeneral(this::singleFoam, x, y, z);
+                return getGeneral(singleFoam3, x, y, z);
             case FOAM_FRACTAL:
-                return getGeneralFractal(this::singleFoam, x, y, z);
+                return getGeneralFractal(singleFoam3, x, y, z);
             case MUTANT:
-                return getGeneral(this::singleFoam, x, y, z, mutation);
+                return getGeneral(singleFoam4, x, y, z, mutation);
             case MUTANT_FRACTAL:
-                return getGeneralFractal(this::singleFoam, x, y, z, mutation);
+                return getGeneralFractal(singleFoam4, x, y, z, mutation);
             case TAFFY:
-                return getGeneral(this::singleTaffy, x, y, z, mutation);
+                return getGeneral(singleTaffy4, x, y, z, mutation);
             case TAFFY_FRACTAL:
-                return getGeneralFractal(this::singleTaffy, x, y, z, mutation);
+                return getGeneralFractal(singleTaffy4, x, y, z, mutation);
             case HONEY:
-                return getGeneral(this::singleHoney, x, y, z);
+                return getGeneral(singleHoney3, x, y, z);
             case HONEY_FRACTAL:
-                return getGeneralFractal(this::singleHoney, x, y, z);
+                return getGeneralFractal(singleHoney3, x, y, z);
             case PERLIN:
-                return getGeneral(this::singlePerlin, x, y, z);
+                return getGeneral(singlePerlin3, x, y, z);
             case PERLIN_FRACTAL:
-                return getGeneralFractal(this::singlePerlin, x, y, z);
+                return getGeneralFractal(singlePerlin3, x, y, z);
             case SIMPLEX_FRACTAL:
-                return getGeneralFractal(this::singleSimplex, x, y, z);
+                return getGeneralFractal(singleSimplex3, x, y, z);
             case CELLULAR:
-                return getGeneral(this::switchCellular, x, y, z);
+                return getGeneral(switchCellular3, x, y, z);
             case CELLULAR_FRACTAL:
-                return getGeneralFractal(this::switchCellular, x, y, z);
+                return getGeneralFractal(switchCellular3, x, y, z);
             case WHITE_NOISE:
-                return getGeneral(this::getWhiteNoise, x, y, z);
+                return getGeneral(getWhiteNoise3, x, y, z);
             case CUBIC:
-                return getGeneral(this::singleCubic, x, y, z);
+                return getGeneral(singleCubic3, x, y, z);
             case CUBIC_FRACTAL:
-                return getGeneralFractal(this::singleCubic, x, y, z);
+                return getGeneralFractal(singleCubic3, x, y, z);
             default:
-                return getGeneral(this::singleSimplex, x, y, z);
+                return getGeneral(singleSimplex3, x, y, z);
         }
     }
     /**
@@ -1637,39 +1638,39 @@ public class Noise implements INoise {
     public float getConfiguredNoise(float x, float y, float z, float w) {
         switch (noiseType) {
             case VALUE:
-                return getGeneral(this::singleValue, x, y, z, w);
+                return getGeneral(singleValue4, x, y, z, w);
             case VALUE_FRACTAL:
-                return getGeneralFractal(this::singleValue, x, y, z, w);
+                return getGeneralFractal(singleValue4, x, y, z, w);
             case FOAM:
-                return getGeneral(this::singleFoam, x, y, z, w);
+                return getGeneral(singleFoam4, x, y, z, w);
             case FOAM_FRACTAL:
-                return getGeneralFractal(this::singleFoam, x, y, z, w);
+                return getGeneralFractal(singleFoam4, x, y, z, w);
             case MUTANT:
-                return getGeneral(this::singleFoam, x, y, z, w, mutation);
+                return getGeneral(singleFoam5, x, y, z, w, mutation);
             case MUTANT_FRACTAL:
-                return getGeneralFractal(this::singleFoam, x, y, z, w, mutation);
+                return getGeneralFractal(singleFoam5, x, y, z, w, mutation);
             case TAFFY:
-                return getGeneral(this::singleTaffy, x, y, z, w, mutation);
+                return getGeneral(singleTaffy5, x, y, z, w, mutation);
             case TAFFY_FRACTAL:
-                return getGeneralFractal(this::singleTaffy, x, y, z, w, mutation);
+                return getGeneralFractal(singleTaffy5, x, y, z, w, mutation);
             case HONEY:
-                return getGeneral(this::singleHoney, x, y, z, w);
+                return getGeneral(singleHoney4, x, y, z, w);
             case HONEY_FRACTAL:
-                return getGeneralFractal(this::singleHoney, x, y, z, w);
+                return getGeneralFractal(singleHoney4, x, y, z, w);
             case PERLIN:
-                return getGeneral(this::singlePerlin, x, y, z, w);
+                return getGeneral(singlePerlin4, x, y, z, w);
             case PERLIN_FRACTAL:
-                return getGeneralFractal(this::singlePerlin, x, y, z, w);
+                return getGeneralFractal(singlePerlin4, x, y, z, w);
             case SIMPLEX_FRACTAL:
-                return getGeneralFractal(this::singleSimplex, x, y, z, w);
+                return getGeneralFractal(singleSimplex4, x, y, z, w);
             case WHITE_NOISE:
-                return getGeneral(this::getWhiteNoise, x, y, z, w);
+                return getGeneral(getWhiteNoise4, x, y, z, w);
             case CUBIC:
-                return getGeneral(this::singleCubic, x, y, z, w);
+                return getGeneral(singleCubic4, x, y, z, w);
             case CUBIC_FRACTAL:
-                return getGeneralFractal(this::singleCubic, x, y, z, w);
+                return getGeneralFractal(singleCubic4, x, y, z, w);
             default:
-                return getGeneral(this::singleSimplex, x, y, z, w);
+                return getGeneral(singleSimplex4, x, y, z, w);
         }
     }
 
@@ -1688,35 +1689,35 @@ public class Noise implements INoise {
     public float getConfiguredNoise(float x, float y, float z, float w, float u) {
         switch (noiseType) {
             case VALUE:
-                return getGeneral(this::singleValue, x, y, z, w, u);
+                return getGeneral(singleValue5, x, y, z, w, u);
             case VALUE_FRACTAL:
-                return getGeneralFractal(this::singleValue, x, y, z, w, u);
+                return getGeneralFractal(singleValue5, x, y, z, w, u);
             case FOAM:
-                return getGeneral(this::singleFoam, x, y, z, w, u);
+                return getGeneral(singleFoam5, x, y, z, w, u);
             case FOAM_FRACTAL:
-                return getGeneralFractal(this::singleFoam, x, y, z, w, u);
+                return getGeneralFractal(singleFoam5, x, y, z, w, u);
             case MUTANT:
-                return getGeneral(this::singleFoam, x, y, z, w, u, mutation);
+                return getGeneral(singleFoam6, x, y, z, w, u, mutation);
             case MUTANT_FRACTAL:
-                return getGeneralFractal(this::singleFoam, x, y, z, w, u, mutation);
+                return getGeneralFractal(singleFoam6, x, y, z, w, u, mutation);
             case TAFFY:
-                return getGeneral(this::singleTaffy, x, y, z, w, u, mutation);
+                return getGeneral(singleTaffy6, x, y, z, w, u, mutation);
             case TAFFY_FRACTAL:
-                return getGeneralFractal(this::singleTaffy, x, y, z, w, u, mutation);
+                return getGeneralFractal(singleTaffy6, x, y, z, w, u, mutation);
             case HONEY:
-                return getGeneral(this::singleHoney, x, y, z, w, u);
+                return getGeneral(singleHoney5, x, y, z, w, u);
             case HONEY_FRACTAL:
-                return getGeneralFractal(this::singleHoney, x, y, z, w, u);
+                return getGeneralFractal(singleHoney5, x, y, z, w, u);
             case PERLIN:
-                return getGeneral(this::singlePerlin, x, y, z, w, u);
+                return getGeneral(singlePerlin5, x, y, z, w, u);
             case PERLIN_FRACTAL:
-                return getGeneralFractal(this::singlePerlin, x, y, z, w, u);
+                return getGeneralFractal(singlePerlin5, x, y, z, w, u);
             case SIMPLEX_FRACTAL:
-                return getGeneralFractal(this::singleSimplex, x, y, z, w, u);
+                return getGeneralFractal(singleSimplex5, x, y, z, w, u);
             case WHITE_NOISE:
-                return getGeneral(this::getWhiteNoise, x, y, z, w, u);
+                return getGeneral(getWhiteNoise5, x, y, z, w, u);
             default:
-                return getGeneral(this::singleSimplex, x, y, z, w, u);
+                return getGeneral(singleSimplex5, x, y, z, w, u);
         }
     }
 
@@ -1736,35 +1737,35 @@ public class Noise implements INoise {
     public float getConfiguredNoise(float x, float y, float z, float w, float u, float v) {
         switch (noiseType) {
             case VALUE:
-                return getGeneral(this::singleValue, x, y, z, w, u, v);
+                return getGeneral(singleValue6, x, y, z, w, u, v);
             case VALUE_FRACTAL:
-                return getGeneralFractal(this::singleValue, x, y, z, w, u, v);
+                return getGeneralFractal(singleValue6, x, y, z, w, u, v);
             case FOAM:
-                return getGeneral(this::singleFoam, x, y, z, w, u, v);
+                return getGeneral(singleFoam6, x, y, z, w, u, v);
             case FOAM_FRACTAL:
-                return getGeneralFractal(this::singleFoam, x, y, z, w, u, v);
+                return getGeneralFractal(singleFoam6, x, y, z, w, u, v);
             case MUTANT:
-                return getGeneral(this::singleFoam, x, y, z, w, u, v, mutation);
+                return getGeneral(singleFoam7, x, y, z, w, u, v, mutation);
             case MUTANT_FRACTAL:
-                return getGeneralFractal(this::singleFoam, x, y, z, w, u, v, mutation);
+                return getGeneralFractal(singleFoam7, x, y, z, w, u, v, mutation);
             case TAFFY:
-                return getGeneral(this::singleTaffy, x, y, z, w, u, v, mutation);
+                return getGeneral(singleTaffy7, x, y, z, w, u, v, mutation);
             case TAFFY_FRACTAL:
-                return getGeneralFractal(this::singleTaffy, x, y, z, w, u, v, mutation);
+                return getGeneralFractal(singleTaffy7, x, y, z, w, u, v, mutation);
             case HONEY:
-                return getGeneral(this::singleHoney, x, y, z, w, u, v);
+                return getGeneral(singleHoney6, x, y, z, w, u, v);
             case HONEY_FRACTAL:
-                return getGeneralFractal(this::singleHoney, x, y, z, w, u, v);
+                return getGeneralFractal(singleHoney6, x, y, z, w, u, v);
             case PERLIN:
-                return getGeneral(this::singlePerlin, x, y, z, w, u, v);
+                return getGeneral(singlePerlin6, x, y, z, w, u, v);
             case PERLIN_FRACTAL:
-                return getGeneralFractal(this::singlePerlin, x, y, z, w, u, v);
+                return getGeneralFractal(singlePerlin6, x, y, z, w, u, v);
             case SIMPLEX_FRACTAL:
-                return getGeneralFractal(this::singleSimplex, x, y, z, w, u, v);
+                return getGeneralFractal(singleSimplex6, x, y, z, w, u, v);
             case WHITE_NOISE:
-                return getGeneral(this::getWhiteNoise, x, y, z, w, u, v);
+                return getGeneral(getWhiteNoise6, x, y, z, w, u, v);
             default:
-                return getGeneral(this::singleSimplex, x, y, z, w, u, v);
+                return getGeneral(singleSimplex6, x, y, z, w, u, v);
         }
     }
 
@@ -2659,11 +2660,11 @@ public class Noise implements INoise {
     // Value noise.
 
     public float getValueFractal(float x, float y) {
-        return getGeneralFractal(this::singleValue, x, y);
+        return getGeneralFractal(singleValue2, x, y);
     }
 
     public float getValue(float x, float y) {
-        return getGeneral(this::singleValue, x, y);
+        return getGeneral(singleValue2, x, y);
     }
 
     public float singleValue (int seed, float x, float y) {
@@ -2711,11 +2712,11 @@ public class Noise implements INoise {
     }
 
     public float getValueFractal(float x, float y, float z) {
-        return getGeneralFractal(this::singleValue, x, y, z);
+        return getGeneralFractal(singleValue3, x, y, z);
     }
 
     public float getValue(float x, float y, float z) {
-        return getGeneral(this::singleValue, x, y, z);
+        return getGeneral(singleValue3, x, y, z);
     }
 
     public float singleValue(int seed, float x, float y, float z) {
@@ -2784,11 +2785,11 @@ public class Noise implements INoise {
     }
 
     public float getValueFractal(float x, float y, float z, float w) {
-        return getGeneralFractal(this::singleValue, x, y, z, w);
+        return getGeneralFractal(singleValue4, x, y, z, w);
     }
 
     public float getValue(float x, float y, float z, float w) {
-        return getGeneral(this::singleValue, x, y, z, w);
+        return getGeneral(singleValue4, x, y, z, w);
     }
 
     public float singleValue(int seed, float x, float y, float z, float w) {
@@ -2872,11 +2873,11 @@ public class Noise implements INoise {
     }
 
     public float getValueFractal(float x, float y, float z, float w, float u) {
-        return getGeneralFractal(this::singleValue, x, y, z, w, u);
+        return getGeneralFractal(singleValue5, x, y, z, w, u);
     }
 
     public float getValue(float x, float y, float z, float w, float u) {
-        return getGeneral(this::singleValue, x, y, z, w, u);
+        return getGeneral(singleValue5, x, y, z, w, u);
     }
 
     public float singleValue(int seed, float x, float y, float z, float w, float u) {
@@ -3005,11 +3006,11 @@ public class Noise implements INoise {
     }
 
     public float getValueFractal(float x, float y, float z, float w, float u, float v) {
-        return getGeneralFractal(this::singleValue, x, y, z, w, u, v);
+        return getGeneralFractal(singleValue6, x, y, z, w, u, v);
     }
 
     public float getValue(float x, float y, float z, float w, float u, float v) {
-        return getGeneral(this::singleValue, x, y, z, w, u, v);
+        return getGeneral(singleValue6, x, y, z, w, u, v);
     }
 
     public float singleValue(int seed, float x, float y, float z, float w, float u, float v) {
@@ -3408,11 +3409,11 @@ public class Noise implements INoise {
     }
 
     public float getFoamFractal(float x, float y) {
-        return getGeneralFractal(this::singleFoam, x, y);
+        return getGeneralFractal(singleFoam2, x, y);
     }
 
     public float getFoam(float x, float y) {
-        return getGeneral(this::singleFoam, x, y);
+        return getGeneral(singleFoam2, x, y);
     }
 
     public float singleFoam(int seed, float x, float y, float z){
@@ -3449,11 +3450,11 @@ public class Noise implements INoise {
     }
 
     public float getFoamFractal(float x, float y, float z) {
-        return getGeneralFractal(this::singleFoam, x, y, z);
+        return getGeneralFractal(singleFoam3, x, y, z);
     }
 
     public float getFoam(float x, float y, float z) {
-        return getGeneral(this::singleFoam, x, y, z);
+        return getGeneral(singleFoam3, x, y, z);
     }
 
     public float singleFoam(int seed, float x, float y, float z, float w) {
@@ -3501,11 +3502,11 @@ public class Noise implements INoise {
     }
 
     public float getFoamFractal(float x, float y, float z, float w) {
-        return getGeneralFractal(this::singleFoam, x, y, z, w);
+        return getGeneralFractal(singleFoam4, x, y, z, w);
     }
 
     public float getFoam(float x, float y, float z, float w) {
-        return getGeneral(this::singleFoam, x, y, z, w);
+        return getGeneral(singleFoam4, x, y, z, w);
     }
 
     public float singleFoam(int seed, float x, float y, float z, float w, float u) {
@@ -3571,11 +3572,11 @@ public class Noise implements INoise {
     }
 
     public float getFoamFractal(float x, float y, float z, float w, float u) {
-        return getGeneralFractal(this::singleFoam, x, y, z, w, u);
+        return getGeneralFractal(singleFoam5, x, y, z, w, u);
     }
 
     public float getFoam(float x, float y, float z, float w, float u) {
-        return getGeneral(this::singleFoam, x, y, z, w, u);
+        return getGeneral(singleFoam5, x, y, z, w, u);
     }
 
     public float singleFoam(int seed, float x, float y, float z, float w, float u, float v) {
@@ -3649,11 +3650,11 @@ public class Noise implements INoise {
     }
 
     public float getFoamFractal(float x, float y, float z, float w, float u, float v) {
-        return getGeneralFractal(this::singleFoam, x, y, z, w, u, v);
+        return getGeneralFractal(singleFoam6, x, y, z, w, u, v);
     }
 
     public float getFoam(float x, float y, float z, float w, float u, float v) {
-        return getGeneral(this::singleFoam, x, y, z, w, u, v);
+        return getGeneral(singleFoam6, x, y, z, w, u, v);
     }
 
     public float singleFoam(int seed, float x, float y, float z, float w, float u, float v, float m) {
@@ -3744,11 +3745,11 @@ public class Noise implements INoise {
     }
 
     public float getFoamFractal(float x, float y, float z, float w, float u, float v, float m) {
-        return getGeneralFractal(this::singleFoam, x, y, z, w, u, v, m);
+        return getGeneralFractal(singleFoam7, x, y, z, w, u, v, m);
     }
 
     public float getFoam(float x, float y, float z, float w, float u, float v, float m) {
-        return getGeneral(this::singleFoam, x, y, z, w, u, v, m);
+        return getGeneral(singleFoam7, x, y, z, w, u, v, m);
     }
 
     // Taffy Noise
@@ -4070,11 +4071,11 @@ public class Noise implements INoise {
     }
 
     public float getTaffy(float x, float y) {
-        return getGeneral(this::singleTaffy, x, y);
+        return getGeneral(singleTaffy2, x, y);
     }
 
     public float getTaffyFractal(float x, float y) {
-        return getGeneralFractal(this::singleTaffy, x, y);
+        return getGeneralFractal(singleTaffy2, x, y);
     }
 
     public float singleTaffy(int seed, float x, float y, float z){
@@ -4116,11 +4117,11 @@ public class Noise implements INoise {
     }
 
     public float getTaffy(float x, float y, float z) {
-        return getGeneral(this::singleTaffy, x, y, z);
+        return getGeneral(singleTaffy3, x, y, z);
     }
 
     public float getTaffyFractal(float x, float y, float z) {
-        return getGeneralFractal(this::singleTaffy, x, y, z);
+        return getGeneralFractal(singleTaffy3, x, y, z);
     }
 
     public float singleTaffy(int seed, float x, float y, float z, float w) {
@@ -4174,11 +4175,11 @@ public class Noise implements INoise {
     }
 
     public float getTaffy(float x, float y, float z, float w) {
-        return getGeneral(this::singleTaffy, x, y, z, w);
+        return getGeneral(singleTaffy4, x, y, z, w);
     }
 
     public float getTaffyFractal(float x, float y, float z, float w) {
-        return getGeneralFractal(this::singleTaffy, x, y, z, w);
+        return getGeneralFractal(singleTaffy4, x, y, z, w);
     }
 
     public float singleTaffy(int seed, float x, float y, float z, float w, float u) {
@@ -4251,11 +4252,11 @@ public class Noise implements INoise {
     }
 
     public float getTaffy(float x, float y, float z, float w, float u) {
-        return getGeneral(this::singleTaffy, x, y, z, w, u);
+        return getGeneral(singleTaffy5, x, y, z, w, u);
     }
 
     public float getTaffyFractal(float x, float y, float z, float w, float u) {
-        return getGeneralFractal(this::singleTaffy, x, y, z, w, u);
+        return getGeneralFractal(singleTaffy5, x, y, z, w, u);
     }
 
     public float singleTaffy(int seed, float x, float y, float z, float w, float u, float v) {
@@ -4338,11 +4339,11 @@ public class Noise implements INoise {
     }
 
     public float getTaffy(float x, float y, float z, float w, float u, float v) {
-        return getGeneral(this::singleTaffy, x, y, z, w, u, v);
+        return getGeneral(singleTaffy6, x, y, z, w, u, v);
     }
 
     public float getTaffyFractal(float x, float y, float z, float w, float u, float v) {
-        return getGeneralFractal(this::singleTaffy, x, y, z, w, u, v);
+        return getGeneralFractal(singleTaffy6, x, y, z, w, u, v);
     }
 
     public float singleTaffy(int seed, float x, float y, float z, float w, float u, float v, float m) {
@@ -4443,11 +4444,11 @@ public class Noise implements INoise {
     }
 
     public float getTaffy(float x, float y, float z, float w, float u, float v, float m) {
-        return getGeneral(this::singleTaffy, x, y, z, w, u, v, m);
+        return getGeneral(singleTaffy7, x, y, z, w, u, v, m);
     }
 
     public float getTaffyFractal(float x, float y, float z, float w, float u, float v, float m) {
-        return getGeneralFractal(this::singleTaffy, x, y, z, w, u, v, m);
+        return getGeneralFractal(singleTaffy7, x, y, z, w, u, v, m);
     }
 
     // Classic Perlin Noise
@@ -4487,11 +4488,11 @@ public class Noise implements INoise {
     }
 
     public float getPerlinFractal(float x, float y) {
-        return getGeneralFractal(this::singlePerlin, x, y);
+        return getGeneralFractal(singlePerlin2, x, y);
     }
 
     public float getPerlin(float x, float y) {
-        return getGeneral(this::singlePerlin, x, y);
+        return getGeneral(singlePerlin2, x, y);
     }
 
     protected float singlePerlin(int seed, float x, float y, float z) {
@@ -4541,11 +4542,11 @@ public class Noise implements INoise {
     }
 
     public float getPerlinFractal(float x, float y, float z) {
-        return getGeneralFractal(this::singlePerlin, x, y, z);
+        return getGeneralFractal(singlePerlin3, x, y, z);
     }
 
     public float getPerlin(float x, float y, float z) {
-        return getGeneral(this::singlePerlin, x, y, z);
+        return getGeneral(singlePerlin3, x, y, z);
     }
 
     protected float singlePerlin(int seed, float x, float y, float z, float w) {
@@ -4610,11 +4611,11 @@ public class Noise implements INoise {
     }
 
     public float getPerlinFractal(float x, float y, float z, float w) {
-        return getGeneralFractal(this::singlePerlin, x, y, z, w);
+        return getGeneralFractal(singlePerlin4, x, y, z, w);
     }
 
     public float getPerlin(float x, float y, float z, float w) {
-        return getGeneral(this::singlePerlin, x, y, z, w);
+        return getGeneral(singlePerlin4, x, y, z, w);
     }
 
     protected float singlePerlin(int seed, float x, float y, float z, float w, float u) {
@@ -4704,11 +4705,11 @@ public class Noise implements INoise {
     }
 
     public float getPerlinFractal(float x, float y, float z, float w, float u) {
-        return getGeneralFractal(this::singlePerlin, x, y, z, w, u);
+        return getGeneralFractal(singlePerlin5, x, y, z, w, u);
     }
 
     public float getPerlin(float x, float y, float z, float w, float u) {
-        return getGeneral(this::singlePerlin, x, y, z, w, u);
+        return getGeneral(singlePerlin5, x, y, z, w, u);
     }
 
     protected float singlePerlin(int seed, float x, float y, float z, float w, float u, float v) {
@@ -4847,11 +4848,11 @@ public class Noise implements INoise {
     }
 
     public float getPerlinFractal(float x, float y, float z, float w, float u, float v) {
-        return getGeneralFractal(this::singlePerlin, x, y, z, w, u, v);
+        return getGeneralFractal(singlePerlin6, x, y, z, w, u, v);
     }
 
     public float getPerlin(float x, float y, float z, float w, float u, float v) {
-        return getGeneral(this::singlePerlin, x, y, z, w, u, v);
+        return getGeneral(singlePerlin6, x, y, z, w, u, v);
     }
 
     // 2D Simplex
@@ -5072,11 +5073,11 @@ public class Noise implements INoise {
     }
 
     public float getSimplexFractal(float x, float y) {
-        return getGeneralFractal(this::singleSimplex, x, y);
+        return getGeneralFractal(singleSimplex2, x, y);
     }
 
     public float getSimplex(float x, float y) {
-        return getGeneral(this::singleSimplex, x, y);
+        return getGeneral(singleSimplex2, x, y);
     }
 
     // 3D Simplex
@@ -5373,11 +5374,11 @@ public class Noise implements INoise {
     }
 
     public float getSimplexFractal(float x, float y, float z) {
-        return getGeneralFractal(this::singleSimplex, x, y, z);
+        return getGeneralFractal(singleSimplex3, x, y, z);
     }
 
     public float getSimplex(float x, float y, float z) {
-        return getGeneral(this::singleSimplex, x, y, z);
+        return getGeneral(singleSimplex3, x, y, z);
     }
 
     // 4D Simplex
@@ -5488,11 +5489,11 @@ public class Noise implements INoise {
     }
 
     public float getSimplexFractal(float x, float y, float z, float w) {
-        return getGeneralFractal(this::singleSimplex, x, y, z, w);
+        return getGeneralFractal(singleSimplex4, x, y, z, w);
     }
 
     public float getSimplex(float x, float y, float z, float w) {
-        return getGeneral(this::singleSimplex, x, y, z, w);
+        return getGeneral(singleSimplex4, x, y, z, w);
     }
 
     // 5D Simplex
@@ -5643,11 +5644,11 @@ public class Noise implements INoise {
     }
 
     public float getSimplexFractal(float x, float y, float z, float w, float u) {
-        return getGeneralFractal(this::singleSimplex, x, y, z, w, u);
+        return getGeneralFractal(singleSimplex5, x, y, z, w, u);
     }
 
     public float getSimplex(float x, float y, float z, float w, float u) {
-        return getGeneral(this::singleSimplex, x, y, z, w, u);
+        return getGeneral(singleSimplex5, x, y, z, w, u);
     }
 
     // 6D Simplex
@@ -5838,11 +5839,11 @@ public class Noise implements INoise {
     }
 
     public float getSimplexFractal(float x, float y, float z, float w, float u, float v) {
-        return getGeneralFractal(this::singleSimplex, x, y, z, w, u, v);
+        return getGeneralFractal(singleSimplex6, x, y, z, w, u, v);
     }
 
     public float getSimplex(float x, float y, float z, float w, float u, float v) {
-        return getGeneral(this::singleSimplex, x, y, z, w, u, v);
+        return getGeneral(singleSimplex6, x, y, z, w, u, v);
     }
 
     // Cubic Noise
@@ -5878,11 +5879,11 @@ public class Noise implements INoise {
     }
 
     public float getCubicFractal(float x, float y) {
-        return getGeneralFractal(this::singleCubic, x, y);
+        return getGeneralFractal(singleCubic2, x, y);
     }
 
     public float getCubic(float x, float y) {
-        return getGeneral(this::singleCubic, x, y);
+        return getGeneral(singleCubic2, x, y);
     }
 
     protected float singleCubic(int seed, float x, float y, float z) {
@@ -5939,11 +5940,11 @@ public class Noise implements INoise {
     }
 
     public float getCubicFractal(float x, float y, float z) {
-        return getGeneralFractal(this::singleCubic, x, y, z);
+        return getGeneralFractal(singleCubic3, x, y, z);
     }
 
     public float getCubic(float x, float y, float z) {
-        return getGeneral(this::singleCubic, x, y, z);
+        return getGeneral(singleCubic3, x, y, z);
     }
 
     protected float singleCubic(int seed, float x, float y, float z, float w) {
@@ -6085,11 +6086,11 @@ public class Noise implements INoise {
     }
 
     public float getCubicFractal(float x, float y, float z, float w) {
-        return getGeneralFractal(this::singleCubic, x, y, z, w);
+        return getGeneralFractal(singleCubic4, x, y, z, w);
     }
 
     public float getCubic(float x, float y, float z, float w) {
-        return getGeneral(this::singleCubic, x, y, z, w);
+        return getGeneral(singleCubic4, x, y, z, w);
     }
 
     // Cellular 2D
@@ -6338,11 +6339,11 @@ public class Noise implements INoise {
     }
 
     public float getCellularFractal(float x, float y) {
-        return getGeneralFractal(this::switchCellular, x, y);
+        return getGeneralFractal(switchCellular2, x, y);
     }
 
     public float getCellular(float x, float y) {
-        return getGeneral(this::switchCellular, x, y);
+        return getGeneral(switchCellular2, x, y);
     }
 
     // Cellular 3D
@@ -6626,11 +6627,11 @@ public class Noise implements INoise {
     }
 
     public float getCellularFractal(float x, float y, float z) {
-        return getGeneralFractal(this::switchCellular, x, y, z);
+        return getGeneralFractal(switchCellular3, x, y, z);
     }
 
     public float getCellular(float x, float y, float z) {
-        return getGeneral(this::switchCellular, x, y, z);
+        return getGeneral(switchCellular3, x, y, z);
     }
 
     public float singleHoney(int seed, float x, float y) {
@@ -6639,11 +6640,11 @@ public class Noise implements INoise {
     }
 
     public float getHoneyFractal(float x, float y) {
-        return getGeneralFractal(this::singleHoney, x, y);
+        return getGeneralFractal(singleHoney2, x, y);
     }
 
     public float getHoney(float x, float y) {
-        return getGeneral(this::singleHoney, x, y);
+        return getGeneral(singleHoney2, x, y);
     }
 
     public float singleHoney(int seed, float x, float y, float z){
@@ -6652,11 +6653,11 @@ public class Noise implements INoise {
     }
 
     public float getHoneyFractal(float x, float y, float z) {
-        return getGeneralFractal(this::singleHoney, x, y, z);
+        return getGeneralFractal(singleHoney3, x, y, z);
     }
 
     public float getHoney(float x, float y, float z) {
-        return getGeneral(this::singleHoney, x, y, z);
+        return getGeneral(singleHoney3, x, y, z);
     }
 
     public float singleHoney(int seed, float x, float y, float z, float w) {
@@ -6665,11 +6666,11 @@ public class Noise implements INoise {
     }
 
     public float getHoneyFractal(float x, float y, float z, float w) {
-        return getGeneralFractal(this::singleHoney, x, y, z, w);
+        return getGeneralFractal(singleHoney4, x, y, z, w);
     }
 
     public float getHoney(float x, float y, float z, float w) {
-        return getGeneral(this::singleHoney, x, y, z, w);
+        return getGeneral(singleHoney4, x, y, z, w);
     }
 
     public float singleHoney(int seed, float x, float y, float z, float w, float u) {
@@ -6678,11 +6679,11 @@ public class Noise implements INoise {
     }
 
     public float getHoneyFractal(float x, float y, float z, float w, float u) {
-        return getGeneralFractal(this::singleHoney, x, y, z, w, u);
+        return getGeneralFractal(singleHoney5, x, y, z, w, u);
     }
 
     public float getHoney(float x, float y, float z, float w, float u) {
-        return getGeneral(this::singleHoney, x, y, z, w, u);
+        return getGeneral(singleHoney5, x, y, z, w, u);
     }
 
     public float singleHoney(int seed, float x, float y, float z, float w, float u, float v) {
@@ -6691,11 +6692,11 @@ public class Noise implements INoise {
     }
 
     public float getHoneyFractal(float x, float y, float z, float w, float u, float v) {
-        return getGeneralFractal(this::singleHoney, x, y, z, w, u, v);
+        return getGeneralFractal(singleHoney6, x, y, z, w, u, v);
     }
 
     public float getHoney(float x, float y, float z, float w, float u, float v) {
-        return getGeneral(this::singleHoney, x, y, z, w, u, v);
+        return getGeneral(singleHoney6, x, y, z, w, u, v);
     }
 
     // Gradient Perturb (currently unused)
@@ -6955,4 +6956,48 @@ public class Noise implements INoise {
     protected interface NoiseFunction7D {
         float singleNoise(int seed, float x, float y, float z, float w, float u, float v, float m);
     }
+
+
+    protected final transient NoiseFunction2D singleValue2 = this::singleValue;
+    protected final transient NoiseFunction2D singleFoam2 = this::singleFoam;
+    protected final transient NoiseFunction2D singleTaffy2 = this::singleTaffy;
+    protected final transient NoiseFunction2D singleHoney2 = this::singleHoney;
+    protected final transient NoiseFunction2D singlePerlin2 = this::singlePerlin;
+    protected final transient NoiseFunction2D switchCellular2 = this::switchCellular;
+    protected final transient NoiseFunction2D getWhiteNoise2 = this::getWhiteNoise;
+    protected final transient NoiseFunction2D singleCubic2 = this::singleCubic;
+    protected final transient NoiseFunction2D singleSimplex2 = this::singleSimplex;
+    protected final transient NoiseFunction3D singleValue3 = this::singleValue;
+    protected final transient NoiseFunction3D singleFoam3 = this::singleFoam;
+    protected final transient NoiseFunction3D singleTaffy3 = this::singleTaffy;
+    protected final transient NoiseFunction3D singleHoney3 = this::singleHoney;
+    protected final transient NoiseFunction3D singlePerlin3 = this::singlePerlin;
+    protected final transient NoiseFunction3D switchCellular3 = this::switchCellular;
+    protected final transient NoiseFunction3D getWhiteNoise3 = this::getWhiteNoise;
+    protected final transient NoiseFunction3D singleCubic3 = this::singleCubic;
+    protected final transient NoiseFunction3D singleSimplex3 = this::singleSimplex;
+    protected final transient NoiseFunction4D singleValue4 = this::singleValue;
+    protected final transient NoiseFunction4D singleFoam4 = this::singleFoam;
+    protected final transient NoiseFunction4D singleTaffy4 = this::singleTaffy;
+    protected final transient NoiseFunction4D singleHoney4 = this::singleHoney;
+    protected final transient NoiseFunction4D singlePerlin4 = this::singlePerlin;
+    protected final transient NoiseFunction4D getWhiteNoise4 = this::getWhiteNoise;
+    protected final transient NoiseFunction4D singleCubic4 = this::singleCubic;
+    protected final transient NoiseFunction4D singleSimplex4 = this::singleSimplex;
+    protected final transient NoiseFunction5D singleValue5 = this::singleValue;
+    protected final transient NoiseFunction5D singleFoam5 = this::singleFoam;
+    protected final transient NoiseFunction5D singleTaffy5 = this::singleTaffy;
+    protected final transient NoiseFunction5D singleHoney5 = this::singleHoney;
+    protected final transient NoiseFunction5D singlePerlin5 = this::singlePerlin;
+    protected final transient NoiseFunction5D getWhiteNoise5 = this::getWhiteNoise;
+    protected final transient NoiseFunction5D singleSimplex5 = this::singleSimplex;
+    protected final transient NoiseFunction6D singleValue6 = this::singleValue;
+    protected final transient NoiseFunction6D singleFoam6 = this::singleFoam;
+    protected final transient NoiseFunction6D singleTaffy6 = this::singleTaffy;
+    protected final transient NoiseFunction6D singleHoney6 = this::singleHoney;
+    protected final transient NoiseFunction6D singlePerlin6 = this::singlePerlin;
+    protected final transient NoiseFunction6D getWhiteNoise6 = this::getWhiteNoise;
+    protected final transient NoiseFunction6D singleSimplex6 = this::singleSimplex;
+    protected final transient NoiseFunction7D singleFoam7 = this::singleFoam;
+    protected final transient NoiseFunction7D singleTaffy7 = this::singleTaffy;
 }
