@@ -663,7 +663,7 @@ public class Point6Float implements Point6<Point6Float>, PointNFloat<Point6Float
     }
 
     /** Sets this {@code Point6Float} to the value represented by the specified string according to the format of {@link #toString()}.
-     * @param s the string.
+     * @param s the string
      * @return this point for chaining */
     public Point6Float fromString (String s) {
         int s0 = s.indexOf(',', 1);
@@ -678,6 +678,31 @@ public class Point6Float implements Point6<Point6Float>, PointNFloat<Point6Float
             float w = Base.BASE10.readFloat(s, s2 + 1, s3);
             float u = Base.BASE10.readFloat(s, s3 + 1, s4);
             float v = Base.BASE10.readFloat(s, s4 + 1, s.length() - 1);
+            return this.set(x, y, z, w, u, v);
+        }
+
+        throw new IllegalArgumentException("Not a valid format for a Point6Float: " + s);
+    }
+
+    /** Sets this {@code Point6Float} to the value represented by the specified string according to the format of
+     * {@link #toString()}. Only reads the portion of s between start, inclusive, and end, exclusive.
+     * @param s the string
+     * @param start the first index to read from s, inclusive
+     * @param end the last index to read from s, exclusive
+     * @return this point for chaining */
+    public Point6Float fromString (String s, int start, int end) {
+        int s0 = s.indexOf(',', start + 1);
+        int s1 = s.indexOf(',', s0 + 1);
+        int s2 = s.indexOf(',', s1 + 1);
+        int s3 = s.indexOf(',', s2 + 1);
+        int s4 = s.indexOf(',', s3 + 1);
+        if (s0 != -1 && s1 != -1 && s2 != -1 && s3 != -1 && s4 != -1 && s.charAt(start) == '(' && s.charAt(end - 1) == ')') {
+            float x = Base.BASE10.readFloat(s, start + 1, s0);
+            float y = Base.BASE10.readFloat(s, s0 + 1, s1);
+            float z = Base.BASE10.readFloat(s, s1 + 1, s2);
+            float w = Base.BASE10.readFloat(s, s2 + 1, s3);
+            float u = Base.BASE10.readFloat(s, s3 + 1, s4);
+            float v = Base.BASE10.readFloat(s, s4 + 1, end - 1);
             return this.set(x, y, z, w, u, v);
         }
 
