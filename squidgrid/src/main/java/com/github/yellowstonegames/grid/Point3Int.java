@@ -589,7 +589,7 @@ public class Point3Int implements Point3<Point3Int>, PointNInt<Point3Int, Point3
     }
 
     /** Sets this {@code Point3Int} to the value represented by the specified string according to the format of {@link #toString()}.
-     * @param s the string.
+     * @param s the string
      * @return this point for chaining */
     public Point3Int fromString (String s) {
         int s0 = s.indexOf(',', 1);
@@ -606,7 +606,7 @@ public class Point3Int implements Point3<Point3Int>, PointNInt<Point3Int, Point3
 
     /** Sets this {@code Point3Int} to the value represented by the specified string according to the format of
      * {@link #toString()}. Only reads the portion of s between start, inclusive, and end, exclusive.
-     * @param s the string.
+     * @param s the string
      * @param start the first index to read from s, inclusive
      * @param end the last index to read from s, exclusive
      * @return this point for chaining */

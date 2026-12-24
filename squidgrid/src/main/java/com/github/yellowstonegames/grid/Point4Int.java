@@ -661,6 +661,27 @@ public class Point4Int implements Point4<Point4Int>, PointNInt<Point4Int, Point4
         throw new IllegalArgumentException("Not a valid format for a Point4Int: " + s);
     }
 
+    /** Sets this {@code Point4Int} to the value represented by the specified string according to the format of
+     * {@link #toString()}. Only reads the portion of s between start, inclusive, and end, exclusive.
+     * @param s the string
+     * @param start the first index to read from s, inclusive
+     * @param end the last index to read from s, exclusive
+     * @return this point for chaining */
+    public Point4Int fromString (String s, int start, int end) {
+        int s0 = s.indexOf(',', start + 1);
+        int s1 = s.indexOf(',', s0 + 1);
+        int s2 = s.indexOf(',', s1 + 1);
+        if (s0 != -1 && s1 != -1 && s2 != -1 && s.charAt(start) == '(' && s.charAt(end - 1) == ')') {
+            int x = Base.BASE10.readInt(s, start + 1, s0);
+            int y = Base.BASE10.readInt(s, s0 + 1, s1);
+            int z = Base.BASE10.readInt(s, s1 + 1, s2);
+            int w = Base.BASE10.readInt(s, s2 + 1, end - 1);
+            return this.set(x, y, z, w);
+        }
+
+        throw new IllegalArgumentException("Not a valid format for a Point4Int: " + s);
+    }
+
     /**
      * Not supported; this collection is fixed-size.
      * @param c ignored
