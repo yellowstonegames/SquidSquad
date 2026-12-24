@@ -6957,6 +6957,8 @@ public class Noise implements INoise {
         float singleNoise(int seed, float x, float y, float z, float w, float u, float v, float m);
     }
 
+    // This large block of method references exists so Android doesn't create a new method reference every time
+    // a noise generation method is called. Having these here allows Android to reuse the references.
 
     protected final transient NoiseFunction2D singleValue2 = this::singleValue;
     protected final transient NoiseFunction2D singleFoam2 = this::singleFoam;

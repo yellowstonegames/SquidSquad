@@ -133,7 +133,7 @@ public class BasicHashNoise implements INoise {
     @Override
     public BasicHashNoise stringDeserialize(String data) {
         int tilde = data.indexOf('~');
-        setSeed(Base.BASE10.readLong(data, 1, tilde));
+        setSeed(Base.BASE10.readInt(data, 1, tilde));
         pointHash = IPointHash.Serializer.deserialize(data.substring(tilde + 1, data.length() - 1));
         return this;
     }
