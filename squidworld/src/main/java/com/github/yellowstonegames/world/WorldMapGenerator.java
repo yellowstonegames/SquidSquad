@@ -23,6 +23,7 @@ import com.github.tommyettinger.digital.TrigTools;
 import com.github.tommyettinger.random.FlowRandom;
 import com.github.yellowstonegames.grid.Coord;
 import com.github.yellowstonegames.grid.Noise;
+import com.github.yellowstonegames.grid.NoiseWrapper;
 import com.github.yellowstonegames.grid.Region;
 
 /**
@@ -79,7 +80,7 @@ public abstract class WorldMapGenerator {
 
     /**
      * A Noise that has a higher frequency than that class defaults to, which is useful for maps here. With the
-     * default Noise frequency of 1f/32f, the maps this produces are giant blurs. This defaults to using
+     * default Noise frequency of 1f/32f, the maps this will produce are giant blurs. This defaults to using
      * Honey noise with 1.0f frequency and only one octave (each subclass will probably need more octaves).
      * <br>
      * Even though this is a Noise and so technically can be edited, that seems to have issues when there's more
@@ -461,4 +462,10 @@ public abstract class WorldMapGenerator {
     public String stringSerialize(){
         throw new UnsupportedOperationException("stringSerialize() is not implemented.");
     }
+
+    public abstract NoiseWrapper getTerrainRidged();
+    public abstract NoiseWrapper getHeat();
+    public abstract NoiseWrapper getMoisture();
+    public abstract NoiseWrapper getClimateRidged();
+    public abstract NoiseWrapper getTerrain();
 }

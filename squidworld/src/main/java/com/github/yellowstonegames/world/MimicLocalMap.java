@@ -211,10 +211,10 @@ public class MimicLocalMap extends LocalMap {
 
         // Fields of this class:
         sb.append(terrainRidged.stringSerialize()).append('\n');
-        sb.append(terrainBasic .stringSerialize()).append('\n');
+        sb.append(terrain .stringSerialize()).append('\n');
         sb.append(heat         .stringSerialize()).append('\n');
         sb.append(moisture     .stringSerialize()).append('\n');
-        sb.append(otherRidged  .stringSerialize()).append('\n');
+        sb.append(climateRidged  .stringSerialize()).append('\n');
         b.appendUnsigned(sb, minHeat0).append('\n');
         b.appendUnsigned(sb, maxHeat0).append('\n');
         b.appendUnsigned(sb, minHeat1).append('\n');
@@ -350,14 +350,14 @@ public class MimicLocalMap extends LocalMap {
 
                 if (earth.contains(x, y)) {
                     h = terrainRidged.getNoiseWithSeed(xPos, yPos, seedB - seedA) * 0.25f;
-                    h = MathTools.swayTight(terrainBasic.getNoiseWithSeed(xPos - h, yPos - h, seedA)) * 0.85f;
+                    h = MathTools.swayTight(terrain.getNoiseWithSeed(xPos - h, yPos - h, seedA)) * 0.85f;
                     if (coast.contains(x, y))
                         h += 0.05f;
                     else
                         h += 0.15f;
                 } else {
                     h = terrainRidged.getNoiseWithSeed(xPos, yPos, seedB - seedA) * 0.25f;
-                    h = MathTools.swayTight(terrainBasic.getNoiseWithSeed(xPos - h, yPos - h, seedA)) * -0.9f;
+                    h = MathTools.swayTight(terrain.getNoiseWithSeed(xPos - h, yPos - h, seedA)) * -0.9f;
                     if (shallow.contains(x, y))
                         h = (h - 0.08f) * 0.375f;
                     else
@@ -365,10 +365,10 @@ public class MimicLocalMap extends LocalMap {
                 }
                 //h += landModifier - 1f;
                 heightData[x][y] = h;
-                p = 0.175f * otherRidged.getNoiseWithSeed(xPos, yPos, seedB + seedC);
+                p = 0.175f * climateRidged.getNoiseWithSeed(xPos, yPos, seedB + seedC);
                 heatData[x][y] = (p = heat.getNoiseWithSeed(xPos + p, yPos - p,
                     seedB));
-                temp = 0.175f * otherRidged.getNoiseWithSeed(xPos, yPos, seedC + seedA);
+                temp = 0.175f * climateRidged.getNoiseWithSeed(xPos, yPos, seedC + seedA);
                 moistureData[x][y] = (temp = moisture.getNoiseWithSeed(xPos - temp, yPos + temp, seedC));
 
                 if (fresh) {
@@ -495,10 +495,10 @@ public class MimicLocalMap extends LocalMap {
 
         // Fields of this class:
         if(!terrainRidged.equals(that.terrainRidged)) return false;
-        if(!terrainBasic .equals(that.terrainBasic )) return false;
+        if(!terrain .equals(that.terrain )) return false;
         if(!heat         .equals(that.heat         )) return false;
         if(!moisture     .equals(that.moisture     )) return false;
-        if(!otherRidged  .equals(that.otherRidged  )) return false;
+        if(!climateRidged  .equals(that.climateRidged  )) return false;
         if(Float.compare(minHeat0, that.minHeat0) != 0) return false;
         if(Float.compare(maxHeat0, that.maxHeat0) != 0) return false;
         if(Float.compare(minHeat1, that.minHeat1) != 0) return false;
@@ -526,7 +526,7 @@ public class MimicLocalMap extends LocalMap {
         return "MimicLocalMap { width: " + width + ", height: " + height
                 + ", landModifier: " + landModifier + ", heatModifier: " + heatModifier
                 + ", seedA: " + seedA + ", seedB: " + seedB
-                + ", zoom: " + zoom + ", noise tag: " + terrainBasic.getTag()
+                + ", zoom: " + zoom + ", noise tag: " + terrain.getTag()
                 + "}";
     }
 }

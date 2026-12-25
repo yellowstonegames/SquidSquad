@@ -40,7 +40,7 @@ public class TilingWorldMap extends WorldMapGenerator {
             minHeat1 = Float.POSITIVE_INFINITY, maxHeat1 = Float.NEGATIVE_INFINITY,
             minWet0 = Float.POSITIVE_INFINITY, maxWet0 = Float.NEGATIVE_INFINITY;
 
-    public final NoiseWrapper terrainRidged, heat, moisture, otherRidged, terrainBasic;
+    public final NoiseWrapper terrainRidged, heat, moisture, climateRidged, terrain;
 
     /**
      * Constructs a concrete WorldMapGenerator for a map that can be used as a tiling, wrapping east-to-west as well
@@ -126,15 +126,15 @@ public class TilingWorldMap extends WorldMapGenerator {
     public TilingWorldMap(long initialSeed, int mapWidth, int mapHeight, final INoise noiseGenerator, float octaveMultiplier) {
         super(initialSeed, mapWidth, mapHeight);
         terrainRidged = new NoiseWrapper(noiseGenerator, noiseGenerator.getSeed(), terrainRidgedFreq,
-                Noise.RIDGED_MULTI, (int) (0.5f + octaveMultiplier * 8)); // was 10
-        terrainBasic = new NoiseWrapper(noiseGenerator, noiseGenerator.getSeed(), terrainBasicFreq,
-                Noise.FBM, (int) (0.5f + octaveMultiplier * 3)); // was 8
+                NoiseWrapper.RIDGED_MULTI, (int) (0.5f + octaveMultiplier * 8)); // was 10
+        terrain = new NoiseWrapper(noiseGenerator, noiseGenerator.getSeed(), terrainBasicFreq,
+                NoiseWrapper.FBM, (int) (0.5f + octaveMultiplier * 3)); // was 8
         heat = new NoiseWrapper(noiseGenerator, noiseGenerator.getSeed(), heatFreq,
-                Noise.FBM, (int) (0.5f + octaveMultiplier * 5)); // was 3, then 2
+                NoiseWrapper.FBM, (int) (0.5f + octaveMultiplier * 5)); // was 3, then 2
         moisture = new NoiseWrapper(noiseGenerator, noiseGenerator.getSeed(), moistureFreq,
-                Noise.FBM, (int) (0.5f + octaveMultiplier * 2)); // was 4
-        otherRidged = new NoiseWrapper(noiseGenerator, noiseGenerator.getSeed(), otherFreq,
-                Noise.RIDGED_MULTI, (int) (0.5f + octaveMultiplier * 5)); // was 6
+                NoiseWrapper.FBM, (int) (0.5f + octaveMultiplier * 2)); // was 4
+        climateRidged = new NoiseWrapper(noiseGenerator, noiseGenerator.getSeed(), otherFreq,
+                NoiseWrapper.RIDGED_MULTI, (int) (0.5f + octaveMultiplier * 5)); // was 6
     }
 
     /**
@@ -145,11 +145,11 @@ public class TilingWorldMap extends WorldMapGenerator {
      */
     public TilingWorldMap(TilingWorldMap other) {
         super(other);
-        terrainBasic = other.terrainBasic;
+        terrain = other.terrain;
         terrainRidged = other.terrainRidged;
         heat = other.heat;
         moisture = other.moisture;
-        otherRidged = other.otherRidged;
+        climateRidged = other.climateRidged;
         minHeat0 = other.minHeat0;
         maxHeat0 = other.maxHeat0;
         minHeat1 = other.minHeat1;
@@ -205,10 +205,10 @@ public class TilingWorldMap extends WorldMapGenerator {
 
         // Fields of this class:
         terrainRidged = new NoiseWrapper().stringDeserialize(parts[i++]);
-        terrainBasic =  new NoiseWrapper().stringDeserialize(parts[i++]);
+        terrain =  new NoiseWrapper().stringDeserialize(parts[i++]);
         heat =          new NoiseWrapper().stringDeserialize(parts[i++]);
         moisture =      new NoiseWrapper().stringDeserialize(parts[i++]);
-        otherRidged =   new NoiseWrapper().stringDeserialize(parts[i++]);
+        climateRidged =   new NoiseWrapper().stringDeserialize(parts[i++]);
         minHeat0 = Base.BASE86.readFloatExact(parts[i++]);
         maxHeat0 = Base.BASE86.readFloatExact(parts[i++]);
         minHeat1 = Base.BASE86.readFloatExact(parts[i++]);
@@ -263,10 +263,10 @@ public class TilingWorldMap extends WorldMapGenerator {
 
         // Fields of this class:
         sb.append(terrainRidged.stringSerialize()).append('\n');
-        sb.append(terrainBasic .stringSerialize()).append('\n');
+        sb.append(terrain .stringSerialize()).append('\n');
         sb.append(heat         .stringSerialize()).append('\n');
         sb.append(moisture     .stringSerialize()).append('\n');
-        sb.append(otherRidged  .stringSerialize()).append('\n');
+        sb.append(climateRidged  .stringSerialize()).append('\n');
         b.appendUnsigned(sb, minHeat0).append('\n');
         b.appendUnsigned(sb, maxHeat0).append('\n');
         b.appendUnsigned(sb, minHeat1).append('\n');
@@ -339,12 +339,12 @@ public class TilingWorldMap extends WorldMapGenerator {
                 ps = trigTable[xt++];//TrigTools.sinSmoother(p);
                 pc = trigTable[xt++];//TrigTools.cosSmoother(p);
                 h = terrainRidged.getNoiseWithSeed(pc, ps, qc, qs, seedB - seedA) * 0.125f;
-                heightData[x][y] = (h = terrainBasic.getNoiseWithSeed(
+                heightData[x][y] = (h = terrain.getNoiseWithSeed(
                     pc - h, ps + h, qc + h, qs + h, seedA) + landModifier - 1.0f);
-                p = 0.1f * otherRidged.getNoiseWithSeed(pc, ps, qc, qs, seedB + seedC);
+                p = 0.1f * climateRidged.getNoiseWithSeed(pc, ps, qc, qs, seedB + seedC);
                 heatData[x][y] = (p = heat.getNoiseWithSeed(
                     pc + p, ps - p, qc + p, qs + p, seedB));
-                temp = 0.1f * otherRidged.getNoiseWithSeed(pc, ps, qc, qs, seedC + seedA);
+                temp = 0.1f * climateRidged.getNoiseWithSeed(pc, ps, qc, qs, seedC + seedA);
                 moistureData[x][y] = (temp = moisture.getNoiseWithSeed(pc + temp, ps + temp, qc - temp, qs + temp, seedC));
                 if (fresh) {
                     minHeight = Math.min(minHeight, h);
@@ -460,10 +460,10 @@ public class TilingWorldMap extends WorldMapGenerator {
 
         // Fields of this class:
         if(!terrainRidged.equals(that.terrainRidged)) return false;
-        if(!terrainBasic .equals(that.terrainBasic )) return false;
+        if(!terrain .equals(that.terrain )) return false;
         if(!heat         .equals(that.heat         )) return false;
         if(!moisture     .equals(that.moisture     )) return false;
-        if(!otherRidged  .equals(that.otherRidged  )) return false;
+        if(!climateRidged  .equals(that.climateRidged  )) return false;
         if(Float.compare(minHeat0, that.minHeat0) != 0) return false;
         if(Float.compare(maxHeat0, that.maxHeat0) != 0) return false;
         if(Float.compare(minHeat1, that.minHeat1) != 0) return false;
@@ -484,7 +484,32 @@ public class TilingWorldMap extends WorldMapGenerator {
         return "TilingWorldMap { width: " + width + ", height: " + height
                 + ", landModifier: " + landModifier + ", heatModifier: " + heatModifier
                 + ", seedA: " + seedA + ", seedB: " + seedB
-                + ", zoom: " + zoom + ", noise tag: " + terrainBasic.getTag()
+                + ", zoom: " + zoom + ", noise tag: " + terrain.getTag()
                 + "}";
+    }
+
+    @Override
+    public NoiseWrapper getTerrainRidged() {
+        return terrainRidged;
+    }
+
+    @Override
+    public NoiseWrapper getHeat() {
+        return heat;
+    }
+
+    @Override
+    public NoiseWrapper getMoisture() {
+        return moisture;
+    }
+
+    @Override
+    public NoiseWrapper getClimateRidged() {
+        return climateRidged;
+    }
+
+    @Override
+    public NoiseWrapper getTerrain() {
+        return terrain;
     }
 }

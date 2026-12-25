@@ -16,7 +16,7 @@ public static class EllipticalHammerMap extends WorldMapGenerator {
             minHeat1 = Double.POSITIVE_INFINITY, maxHeat1 = Double.NEGATIVE_INFINITY,
             minWet0 = Double.POSITIVE_INFINITY, maxWet0 = Double.NEGATIVE_INFINITY;
 
-    public final Noise terrain, heat, moisture, otherRidged, terrainLayered;
+    public final Noise terrain, heat, moisture, climateRidged, terrainLayered;
     public final double[][] xPositions,
             yPositions,
             zPositions;
@@ -144,7 +144,7 @@ public static class EllipticalHammerMap extends WorldMapGenerator {
         terrainLayered = new Noise.Scaled3D(noiseGenerator,  terrainRidgedFreq * 0.325);
         heat = new Noise.Scaled3D(noiseGenerator,  heatFreq);
         moisture = new Noise.Scaled3D(noiseGenerator,  moistureFreq);
-        otherRidged = new Noise.Maelstrom3D(new Noise.Ridged3D(noiseGenerator, (int) (0.5 + octaveMultiplier * 6), otherFreq));
+        climateRidged = new Noise.Maelstrom3D(new Noise.Ridged3D(noiseGenerator, (int) (0.5 + octaveMultiplier * 6), otherFreq));
     }
 
     /**
@@ -159,7 +159,7 @@ public static class EllipticalHammerMap extends WorldMapGenerator {
         terrainLayered = other.terrainLayered;
         heat = other.heat;
         moisture = other.moisture;
-        otherRidged = other.otherRidged;
+        climateRidged = other.climateRidged;
         minHeat0 = other.minHeat0;
         maxHeat0 = other.maxHeat0;
         minHeat1 = other.minHeat1;
@@ -263,10 +263,10 @@ public static class EllipticalHammerMap extends WorldMapGenerator {
                                 terrain.getNoiseWithSeed(pc, ps, qs,seedB - seedA) * 0.5,
                         ps, qs, seedA) + landModifier - 1.0);
                 heatData[x][y] = (p = heat.getNoiseWithSeed(pc, ps
-                                + 0.375 * otherRidged.getNoiseWithSeed(pc, ps, qs,seedB + seedC)
+                                + 0.375 * climateRidged.getNoiseWithSeed(pc, ps, qs,seedB + seedC)
                         , qs, seedB));
                 moistureData[x][y] = (temp = moisture.getNoiseWithSeed(pc, ps, qs
-                                + 0.375 * otherRidged.getNoiseWithSeed(pc, ps, qs, seedC + seedA)
+                                + 0.375 * climateRidged.getNoiseWithSeed(pc, ps, qs, seedC + seedA)
                         , seedC));
                 minHeightActual = Math.min(minHeightActual, h);
                 maxHeightActual = Math.max(maxHeightActual, h);

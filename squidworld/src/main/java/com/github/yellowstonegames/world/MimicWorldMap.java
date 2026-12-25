@@ -257,10 +257,10 @@ public class MimicWorldMap extends EllipticalWorldMap {
 
         // Fields of this class:
         sb.append(terrainRidged.stringSerialize()).append('\n');
-        sb.append(terrainBasic .stringSerialize()).append('\n');
+        sb.append(terrain .stringSerialize()).append('\n');
         sb.append(heat         .stringSerialize()).append('\n');
         sb.append(moisture     .stringSerialize()).append('\n');
-        sb.append(otherRidged  .stringSerialize()).append('\n');
+        sb.append(climateRidged  .stringSerialize()).append('\n');
         b.appendUnsigned(sb, minHeat0).append('\n');
         b.appendUnsigned(sb, maxHeat0).append('\n');
         b.appendUnsigned(sb, minHeat1).append('\n');
@@ -423,23 +423,23 @@ public class MimicWorldMap extends EllipticalWorldMap {
                 zPositions[x][y] = qs;
                 if (earth.contains(x, y)) {
                     h = terrainRidged.getNoiseWithSeed(pc, ps, qs, seedB - seedA) * 0.5f;
-                    h = MathTools.swayTight(terrainBasic.getNoiseWithSeed(pc - h, ps + h, qs + h, seedA)) * 0.85f;
+                    h = MathTools.swayTight(terrain.getNoiseWithSeed(pc - h, ps + h, qs + h, seedA)) * 0.85f;
                     if (coast.contains(x, y))
                         h += 0.05f;
                     else
                         h += 0.15f;
                 } else {
                     h = terrainRidged.getNoiseWithSeed(pc, ps, qs, seedB - seedA) * 0.5f;
-                    h = MathTools.swayTight(terrainBasic.getNoiseWithSeed(pc - h, ps + h, qs + h, seedA)) * -0.9f;
+                    h = MathTools.swayTight(terrain.getNoiseWithSeed(pc - h, ps + h, qs + h, seedA)) * -0.9f;
                     if (shallow.contains(x, y))
                         h = (h - 0.08f) * 0.375f;
                     else
                         h = (h - 0.125f) * 0.75f;
                 }
                 heightData[x][y] = h;
-                p = 0.175f * otherRidged.getNoiseWithSeed(pc, ps, qs, seedB + seedC);
+                p = 0.175f * climateRidged.getNoiseWithSeed(pc, ps, qs, seedB + seedC);
                 heatData[x][y] = (p = heat.getNoiseWithSeed(pc + p, ps - p, qs + p, seedB));
-                temp = 0.175f * otherRidged.getNoiseWithSeed(pc, ps, qs, seedC + seedA);
+                temp = 0.175f * climateRidged.getNoiseWithSeed(pc, ps, qs, seedC + seedA);
                 moistureData[x][y] = (temp = moisture.getNoiseWithSeed(pc + temp, ps + temp, qs - temp, seedC));
                 if (fresh) {
                     minHeight = Math.min(minHeight, h);
@@ -553,10 +553,10 @@ public class MimicWorldMap extends EllipticalWorldMap {
 
         // Fields of this class:
         if(!terrainRidged.equals(that.terrainRidged)) return false;
-        if(!terrainBasic .equals(that.terrainBasic )) return false;
+        if(!terrain .equals(that.terrain )) return false;
         if(!heat         .equals(that.heat         )) return false;
         if(!moisture     .equals(that.moisture     )) return false;
-        if(!otherRidged  .equals(that.otherRidged  )) return false;
+        if(!climateRidged  .equals(that.climateRidged  )) return false;
         if(Float.compare(minHeat0, that.minHeat0) != 0) return false;
         if(Float.compare(maxHeat0, that.maxHeat0) != 0) return false;
         if(Float.compare(minHeat1, that.minHeat1) != 0) return false;
@@ -585,7 +585,7 @@ public class MimicWorldMap extends EllipticalWorldMap {
         return "MimicWorldMap { width: " + width + ", height: " + height
                 + ", landModifier: " + landModifier + ", heatModifier: " + heatModifier
                 + ", seedA: " + seedA + ", seedB: " + seedB
-                + ", zoom: " + zoom + ", noise tag: " + terrainBasic.getTag()
+                + ", zoom: " + zoom + ", noise tag: " + terrain.getTag()
                 + "}";
     }
 }

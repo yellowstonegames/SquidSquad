@@ -20,6 +20,7 @@ import com.github.tommyettinger.digital.*;
 import com.github.tommyettinger.random.FlowRandom;
 import com.github.yellowstonegames.grid.INoise;
 import com.github.yellowstonegames.grid.Noise;
+import com.github.yellowstonegames.grid.NoiseWrapper;
 
 import java.util.Arrays;
 
@@ -526,7 +527,32 @@ public class RotatingGlobeMap extends WorldMapGenerator {
         return "RotatingGlobeMap { width: " + width + ", height: " + height
                 + ", landModifier: " + landModifier + ", heatModifier: " + heatModifier
                 + ", seedA: " + seedA + ", seedB: " + seedB
-                + ", zoom: " + zoom + ", noise tag: " + storedMap.terrainBasic.getTag()
+                + ", zoom: " + zoom + ", noise tag: " + storedMap.terrain.getTag()
                 + "}";
+    }
+
+    @Override
+    public NoiseWrapper getTerrainRidged() {
+        return storedMap.getTerrainRidged();
+    }
+
+    @Override
+    public NoiseWrapper getHeat() {
+        return storedMap.getHeat();
+    }
+
+    @Override
+    public NoiseWrapper getMoisture() {
+        return storedMap.getMoisture();
+    }
+
+    @Override
+    public NoiseWrapper getClimateRidged() {
+        return storedMap.getClimateRidged();
+    }
+
+    @Override
+    public NoiseWrapper getTerrain() {
+        return storedMap.getTerrain();
     }
 }

@@ -37,7 +37,7 @@ public class DiagonalWorldMap extends WorldMapGenerator {
             minHeat1 = Float.POSITIVE_INFINITY, maxHeat1 = Float.NEGATIVE_INFINITY,
             minWet0 = Float.POSITIVE_INFINITY, maxWet0 = Float.NEGATIVE_INFINITY;
 
-    public final NoiseWrapper terrainRidged, heat, moisture, otherRidged, terrainBasic;
+    public final NoiseWrapper terrainRidged, heat, moisture, climateRidged, terrain;
     public final float[][] xPositions,
             yPositions,
             zPositions;
@@ -106,15 +106,15 @@ public class DiagonalWorldMap extends WorldMapGenerator {
         zPositions = new float[width][height];
 
         terrainRidged = new NoiseWrapper(noiseGenerator, noiseGenerator.getSeed(), terrainFreq,
-                Noise.RIDGED_MULTI, (int) (0.5f + octaveMultiplier * 8)); // was 10
-        terrainBasic = new NoiseWrapper(noiseGenerator, noiseGenerator.getSeed(), terrainLayeredFreq,
-                Noise.FBM, (int) (0.5f + octaveMultiplier * 3)); // was 8
+                NoiseWrapper.RIDGED_MULTI, (int) (0.5f + octaveMultiplier * 8)); // was 10
+        terrain = new NoiseWrapper(noiseGenerator, noiseGenerator.getSeed(), terrainLayeredFreq,
+                NoiseWrapper.FBM, (int) (0.5f + octaveMultiplier * 3)); // was 8
         heat = new NoiseWrapper(noiseGenerator, noiseGenerator.getSeed(), heatFreq,
-                Noise.FBM, (int) (0.5f + octaveMultiplier * 5)); // was 3, then 2
+                NoiseWrapper.FBM, (int) (0.5f + octaveMultiplier * 5)); // was 3, then 2
         moisture = new NoiseWrapper(noiseGenerator, noiseGenerator.getSeed(), moistureFreq,
-                Noise.FBM, (int) (0.5f + octaveMultiplier * 2)); // was 4
-        otherRidged = new NoiseWrapper(noiseGenerator, noiseGenerator.getSeed(), otherFreq,
-                Noise.RIDGED_MULTI, (int) (0.5f + octaveMultiplier * 5)); // was 6
+                NoiseWrapper.FBM, (int) (0.5f + octaveMultiplier * 2)); // was 4
+        climateRidged = new NoiseWrapper(noiseGenerator, noiseGenerator.getSeed(), otherFreq,
+                NoiseWrapper.RIDGED_MULTI, (int) (0.5f + octaveMultiplier * 5)); // was 6
         int diag = height << 1;
         this.buffer = new float[diag << 2];
         this.epsilon = ProjectionTools.simpsonIntegrateHyperellipse(0f, 1f, 0.25f / diag, kappa);
@@ -130,10 +130,10 @@ public class DiagonalWorldMap extends WorldMapGenerator {
     public DiagonalWorldMap(DiagonalWorldMap other) {
         super(other);
         terrainRidged = other.terrainRidged;
-        terrainBasic = other.terrainBasic;
+        terrain = other.terrain;
         heat = other.heat;
         moisture = other.moisture;
-        otherRidged = other.otherRidged;
+        climateRidged = other.climateRidged;
         minHeat0 = other.minHeat0;
         maxHeat0 = other.maxHeat0;
         minHeat1 = other.minHeat1;
@@ -193,10 +193,10 @@ public class DiagonalWorldMap extends WorldMapGenerator {
 
         // Fields of this class:
         terrainRidged = new NoiseWrapper().stringDeserialize(parts[i++]);
-        terrainBasic =  new NoiseWrapper().stringDeserialize(parts[i++]);
+        terrain =  new NoiseWrapper().stringDeserialize(parts[i++]);
         heat =          new NoiseWrapper().stringDeserialize(parts[i++]);
         moisture =      new NoiseWrapper().stringDeserialize(parts[i++]);
-        otherRidged =   new NoiseWrapper().stringDeserialize(parts[i++]);
+        climateRidged =   new NoiseWrapper().stringDeserialize(parts[i++]);
         minHeat0 = Base.BASE86.readFloatExact(parts[i++]);
         maxHeat0 = Base.BASE86.readFloatExact(parts[i++]);
         minHeat1 = Base.BASE86.readFloatExact(parts[i++]);
@@ -256,10 +256,10 @@ public class DiagonalWorldMap extends WorldMapGenerator {
 
         // fields of this class:
         sb.append(terrainRidged.stringSerialize()).append('\n');
-        sb.append(terrainBasic .stringSerialize()).append('\n');
+        sb.append(terrain .stringSerialize()).append('\n');
         sb.append(heat         .stringSerialize()).append('\n');
         sb.append(moisture     .stringSerialize()).append('\n');
-        sb.append(otherRidged  .stringSerialize()).append('\n');
+        sb.append(climateRidged  .stringSerialize()).append('\n');
         b.appendUnsigned(sb, minHeat0).append('\n');
         b.appendUnsigned(sb, maxHeat0).append('\n');
         b.appendUnsigned(sb, minHeat1).append('\n');
@@ -410,18 +410,18 @@ public class DiagonalWorldMap extends WorldMapGenerator {
                     yPositions[ax][ay] = ps;
                     zPositions[ax][ay] = qs;
                     h = terrainRidged.getNoiseWithSeed(pc, ps, qs, seedB - seedA) * 0.25f;
-                    heightData[ax][ay] = (terrainBasic.getNoiseWithSeed(pc - h, ps + h, qs + h, seedA) + landModifier - 1f);
-                    p = 0.175f * otherRidged.getNoiseWithSeed(pc, ps, qs, seedB + seedC);
+                    heightData[ax][ay] = (terrain.getNoiseWithSeed(pc - h, ps + h, qs + h, seedA) + landModifier - 1f);
+                    p = 0.175f * climateRidged.getNoiseWithSeed(pc, ps, qs, seedB + seedC);
                     heatData[ax][ay] = (heat.getNoiseWithSeed(pc + p, ps - p, qs + p, seedB));
-                    temp = 0.175f * otherRidged.getNoiseWithSeed(pc, ps, qs, seedC + seedA);
+                    temp = 0.175f * climateRidged.getNoiseWithSeed(pc, ps, qs, seedC + seedA);
                     moistureData[ax][ay] = (moisture.getNoiseWithSeed(pc + temp, ps + temp, qs - temp, seedC));
                 } else {
                     h = terrainRidged.getNoiseWithSeed(pc, ps, qs, seedB - seedA) * 0.25f;
-                    heightData[ax][ay] = (h = (heightData[ax][ay] + terrainBasic.getNoiseWithSeed(
+                    heightData[ax][ay] = (h = (heightData[ax][ay] + terrain.getNoiseWithSeed(
                         pc - h, ps + h, qs + h, seedA) + landModifier - 1f) * 0.5f);
-                    p = 0.175f * otherRidged.getNoiseWithSeed(pc, ps, qs, seedB + seedC);
+                    p = 0.175f * climateRidged.getNoiseWithSeed(pc, ps, qs, seedB + seedC);
                     heatData[ax][ay] = (p = (heatData[ax][ay] + heat.getNoiseWithSeed(pc + p, ps - p, qs + p, seedB)) * 0.5f);
-                    temp = 0.375f * otherRidged.getNoiseWithSeed(pc, ps, qs, seedC + seedA);
+                    temp = 0.375f * climateRidged.getNoiseWithSeed(pc, ps, qs, seedC + seedA);
                     moistureData[ax][ay] = (temp = (moistureData[ax][ay] + moisture.getNoiseWithSeed(pc + temp, ps + temp, qs - temp, seedC)) * 0.5f);
                     ax++;
                     ay--;
@@ -550,10 +550,10 @@ public class DiagonalWorldMap extends WorldMapGenerator {
 
         // Fields of this class:
         if(!terrainRidged.equals(that.terrainRidged)) return false;
-        if(!terrainBasic .equals(that.terrainBasic )) return false;
+        if(!terrain .equals(that.terrain )) return false;
         if(!heat         .equals(that.heat         )) return false;
         if(!moisture     .equals(that.moisture     )) return false;
-        if(!otherRidged  .equals(that.otherRidged  )) return false;
+        if(!climateRidged  .equals(that.climateRidged  )) return false;
         if(Float.compare(minHeat0, that.minHeat0) != 0) return false;
         if(Float.compare(maxHeat0, that.maxHeat0) != 0) return false;
         if(Float.compare(minHeat1, that.minHeat1) != 0) return false;
@@ -577,7 +577,32 @@ public class DiagonalWorldMap extends WorldMapGenerator {
         return "DiagonalWorldMap { width: " + width + ", height: " + height
                 + ", landModifier: " + landModifier + ", heatModifier: " + heatModifier
                 + ", seedA: " + seedA + ", seedB: " + seedB
-                + ", zoom: " + zoom + ", noise tag: " + terrainBasic.getTag()
+                + ", zoom: " + zoom + ", noise tag: " + terrain.getTag()
                 + "}";
+    }
+
+    @Override
+    public NoiseWrapper getTerrainRidged() {
+        return terrainRidged;
+    }
+
+    @Override
+    public NoiseWrapper getHeat() {
+        return heat;
+    }
+
+    @Override
+    public NoiseWrapper getMoisture() {
+        return moisture;
+    }
+
+    @Override
+    public NoiseWrapper getClimateRidged() {
+        return climateRidged;
+    }
+
+    @Override
+    public NoiseWrapper getTerrain() {
+        return terrain;
     }
 }

@@ -22,6 +22,7 @@ import com.github.tommyettinger.digital.TrigTools;
 import com.github.yellowstonegames.grid.Coord;
 import com.github.yellowstonegames.grid.INoise;
 import com.github.yellowstonegames.grid.Noise;
+import com.github.yellowstonegames.grid.NoiseWrapper;
 
 import java.util.Arrays;
 
@@ -339,7 +340,7 @@ public class RotatingGlobeMapBundle extends WorldMapGenerator {
                 minHeat1 = Float.POSITIVE_INFINITY, maxHeat1 = Float.NEGATIVE_INFINITY,
                 minWet0 = Float.POSITIVE_INFINITY, maxWet0 = Float.NEGATIVE_INFINITY;
 
-        public final PlanetNoiseWrapper terrainRidged, heat, moisture, otherRidged, terrainBasic;
+        public final PlanetNoiseWrapper terrainRidged, heat, moisture, climateRidged, terrain;
         public final float[][] xPositions,
                 yPositions,
                 zPositions;
@@ -458,13 +459,13 @@ public class RotatingGlobeMapBundle extends WorldMapGenerator {
 
             terrainRidged = new PlanetNoiseWrapper(noiseGenerator, noiseGenerator.getSeed(), terrainFreq,
                     Noise.RIDGED_MULTI, (int) (0.5f + octaveMultiplier * 8)); // was 10
-            terrainBasic = new PlanetNoiseWrapper(noiseGenerator, noiseGenerator.getSeed(), terrainLayeredFreq,
+            terrain = new PlanetNoiseWrapper(noiseGenerator, noiseGenerator.getSeed(), terrainLayeredFreq,
                     Noise.FBM, (int) (0.5f + octaveMultiplier * 3)); // was 8
             heat = new PlanetNoiseWrapper(noiseGenerator, noiseGenerator.getSeed(), heatFreq,
                     Noise.FBM, (int) (0.5f + octaveMultiplier * 5)); // was 3, then 2
             moisture = new PlanetNoiseWrapper(noiseGenerator, noiseGenerator.getSeed(), moistureFreq,
                     Noise.FBM, (int) (0.5f + octaveMultiplier * 2)); // was 4
-            otherRidged = new PlanetNoiseWrapper(noiseGenerator, noiseGenerator.getSeed(), otherFreq,
+            climateRidged = new PlanetNoiseWrapper(noiseGenerator, noiseGenerator.getSeed(), otherFreq,
                     Noise.RIDGED_MULTI, (int) (0.5f + octaveMultiplier * 5)); // was 6
         }
 
@@ -504,10 +505,10 @@ public class RotatingGlobeMapBundle extends WorldMapGenerator {
         public StoredWorldMap(StoredWorldMap other) {
             super(other);
             terrainRidged = other.terrainRidged;
-            terrainBasic = other.terrainBasic;
+            terrain = other.terrain;
             heat = other.heat;
             moisture = other.moisture;
-            otherRidged = other.otherRidged;
+            climateRidged = other.climateRidged;
             minHeat0 = other.minHeat0;
             maxHeat0 = other.maxHeat0;
             minHeat1 = other.minHeat1;
@@ -568,16 +569,16 @@ public class RotatingGlobeMapBundle extends WorldMapGenerator {
                     xPositions[x][y] = pc;
                     yPositions[x][y] = ps;
                     zPositions[x][y] = qs;
-                    heightData[x][y] = (h = terrainBasic.getNoiseWithSeed(pc, ps, qs, seedA) + landModifier - 1f);
+                    heightData[x][y] = (h = terrain.getNoiseWithSeed(pc, ps, qs, seedA) + landModifier - 1f);
                     heatData[x][y] = (p = heat.getNoiseWithSeed(pc, ps, qs, seedB));
                     moistureData[x][y] = (temp = moisture.getNoiseWithSeed(pc, ps, qs, seedC));
 
-//                    heightData[x][y] = (h = terrainBasic.getNoiseWithSeed(pc, ps, qs, seedA) * 0.667f
+//                    heightData[x][y] = (h = terrain.getNoiseWithSeed(pc, ps, qs, seedA) * 0.667f
 //                            + terrainRidged.getNoiseWithSeed(pc, ps, qs, seedB - seedA) * 0.333f + landModifier - 1f);
 //                    heatData[x][y] = (p = heat.getNoiseWithSeed(pc, ps, qs, seedB) * 0.625f
-//                            + otherRidged.getNoiseWithSeed(pc, ps, qs, seedB + seedC) * 0.375f);
+//                            + climateRidged.getNoiseWithSeed(pc, ps, qs, seedB + seedC) * 0.375f);
 //                    moistureData[x][y] = (temp = moisture.getNoiseWithSeed(pc, ps, qs, seedC) * 0.625f
-//                            + otherRidged.getNoiseWithSeed(pc, ps, qs, seedC + seedA) * 0.375f);
+//                            + climateRidged.getNoiseWithSeed(pc, ps, qs, seedC + seedA) * 0.375f);
 //
                     if (fresh) {
                         minHeight = Math.min(minHeight, h);
@@ -648,6 +649,56 @@ public class RotatingGlobeMapBundle extends WorldMapGenerator {
             }
             landData.refill(heightCodeData, 4, 999);
         }
+
+        @Override
+        public NoiseWrapper getTerrainRidged() {
+            return terrainRidged;
+        }
+
+        @Override
+        public NoiseWrapper getHeat() {
+            return heat;
+        }
+
+        @Override
+        public NoiseWrapper getMoisture() {
+            return moisture;
+        }
+
+        @Override
+        public NoiseWrapper getClimateRidged() {
+            return climateRidged;
+        }
+
+        @Override
+        public NoiseWrapper getTerrain() {
+            return terrain;
+        }
+    }
+
+    @Override
+    public NoiseWrapper getTerrainRidged() {
+        return storedMap.getTerrainRidged();
+    }
+
+    @Override
+    public NoiseWrapper getHeat() {
+        return storedMap.getHeat();
+    }
+
+    @Override
+    public NoiseWrapper getMoisture() {
+        return storedMap.getMoisture();
+    }
+
+    @Override
+    public NoiseWrapper getClimateRidged() {
+        return storedMap.getClimateRidged();
+    }
+
+    @Override
+    public NoiseWrapper getTerrain() {
+        return storedMap.getTerrain();
     }
 
 }
