@@ -555,4 +555,29 @@ public class RotatingGlobeMap extends WorldMapGenerator {
     public NoiseWrapper getTerrain() {
         return storedMap.getTerrain();
     }
+
+    @Override
+    public void setTerrainRidged(NoiseWrapper terrainRidged) {
+        storedMap.setTerrainRidged(terrainRidged);
+    }
+
+    @Override
+    public void setHeat(NoiseWrapper heat) {
+        storedMap.setHeat(heat);
+    }
+
+    @Override
+    public void setMoisture(NoiseWrapper moisture) {
+        storedMap.setMoisture(moisture);
+    }
+
+    @Override
+    public void setClimateRidged(NoiseWrapper climateRidged) {
+        storedMap.setClimateRidged(climateRidged);
+    }
+
+    @Override
+    public void setTerrain(NoiseWrapper terrain) {
+        storedMap.setTerrain(terrain);
+    }
 }

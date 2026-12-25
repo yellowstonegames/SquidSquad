@@ -37,7 +37,7 @@ public class EllipticalWorldMap extends WorldMapGenerator {
             minHeat1 = Float.POSITIVE_INFINITY, maxHeat1 = Float.NEGATIVE_INFINITY,
             minWet0 = Float.POSITIVE_INFINITY, maxWet0 = Float.NEGATIVE_INFINITY;
 
-    public final NoiseWrapper terrainRidged, heat, moisture, climateRidged, terrain;
+    public NoiseWrapper terrainRidged, heat, moisture, climateRidged, terrain;
     public final float[][] xPositions,
             yPositions,
             zPositions;
@@ -585,5 +585,30 @@ public class EllipticalWorldMap extends WorldMapGenerator {
     @Override
     public NoiseWrapper getTerrain() {
         return terrain;
+    }
+
+    @Override
+    public void setTerrainRidged(NoiseWrapper terrainRidged) {
+        this.terrainRidged = terrainRidged;
+    }
+
+    @Override
+    public void setHeat(NoiseWrapper heat) {
+        this.heat = heat;
+    }
+
+    @Override
+    public void setMoisture(NoiseWrapper moisture) {
+        this.moisture = moisture;
+    }
+
+    @Override
+    public void setClimateRidged(NoiseWrapper climateRidged) {
+        this.climateRidged = climateRidged;
+    }
+
+    @Override
+    public void setTerrain(NoiseWrapper terrain) {
+        this.terrain = terrain;
     }
 }

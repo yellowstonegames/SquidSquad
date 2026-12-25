@@ -468,4 +468,10 @@ public abstract class WorldMapGenerator {
     public abstract NoiseWrapper getMoisture();
     public abstract NoiseWrapper getClimateRidged();
     public abstract NoiseWrapper getTerrain();
+
+    public abstract void setTerrainRidged(NoiseWrapper noise);
+    public abstract void setHeat(NoiseWrapper noise);
+    public abstract void setMoisture(NoiseWrapper noise);
+    public abstract void setClimateRidged(NoiseWrapper noise);
+    public abstract void setTerrain(NoiseWrapper noise);
 }

@@ -340,7 +340,7 @@ public class RotatingGlobeMapBundle extends WorldMapGenerator {
                 minHeat1 = Float.POSITIVE_INFINITY, maxHeat1 = Float.NEGATIVE_INFINITY,
                 minWet0 = Float.POSITIVE_INFINITY, maxWet0 = Float.NEGATIVE_INFINITY;
 
-        public final PlanetNoiseWrapper terrainRidged, heat, moisture, climateRidged, terrain;
+        public PlanetNoiseWrapper terrainRidged, heat, moisture, climateRidged, terrain;
         public final float[][] xPositions,
                 yPositions,
                 zPositions;
@@ -674,6 +674,31 @@ public class RotatingGlobeMapBundle extends WorldMapGenerator {
         public NoiseWrapper getTerrain() {
             return terrain;
         }
+
+        @Override
+        public void setTerrainRidged(NoiseWrapper terrainRidged) {
+            this.terrainRidged = (PlanetNoiseWrapper) terrainRidged;
+        }
+
+        @Override
+        public void setHeat(NoiseWrapper heat) {
+            this.heat = (PlanetNoiseWrapper) heat;
+        }
+
+        @Override
+        public void setMoisture(NoiseWrapper moisture) {
+            this.moisture = (PlanetNoiseWrapper) moisture;
+        }
+
+        @Override
+        public void setClimateRidged(NoiseWrapper climateRidged) {
+            this.climateRidged = (PlanetNoiseWrapper) climateRidged;
+        }
+
+        @Override
+        public void setTerrain(NoiseWrapper terrain) {
+            this.terrain = (PlanetNoiseWrapper) terrain;
+        }
     }
 
     @Override
@@ -701,4 +726,28 @@ public class RotatingGlobeMapBundle extends WorldMapGenerator {
         return storedMap.getTerrain();
     }
 
+    @Override
+    public void setTerrainRidged(NoiseWrapper terrainRidged) {
+        storedMap.setTerrainRidged(terrainRidged);
+    }
+
+    @Override
+    public void setHeat(NoiseWrapper heat) {
+        storedMap.setHeat(heat);
+    }
+
+    @Override
+    public void setMoisture(NoiseWrapper moisture) {
+        storedMap.setMoisture(moisture);
+    }
+
+    @Override
+    public void setClimateRidged(NoiseWrapper climateRidged) {
+        storedMap.setClimateRidged(climateRidged);
+    }
+
+    @Override
+    public void setTerrain(NoiseWrapper terrain) {
+        storedMap.setTerrain(terrain);
+    }
 }
