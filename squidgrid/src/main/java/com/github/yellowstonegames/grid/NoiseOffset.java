@@ -18,6 +18,7 @@ package com.github.yellowstonegames.grid;
 
 import com.github.tommyettinger.digital.Base;
 import com.github.tommyettinger.digital.BitConversion;
+import com.github.tommyettinger.random.EnhancedRandom;
 import com.github.yellowstonegames.core.ISerializersNeeded;
 import com.github.yellowstonegames.core.annotations.GwtIncompatible;
 
@@ -152,6 +153,56 @@ public class NoiseOffset implements INoise, ISerializersNeeded {
      */
     public Point6Float getScale6D() {
         return scale6D;
+    }
+
+    /**
+     * Sets the scales for each dimension to a random unit vector. For the 1D case, this is either -1 or 1.
+     *
+     * @param random any EnhancedRandom from juniper
+     * @return this, for chaining
+     */
+    public NoiseOffset randomizeScales(EnhancedRandom random){
+        scale1D = random.nextSign();
+        scale2D.setToRandomDirection(random);
+        scale3D.setToRandomDirection(random);
+        scale4D.setToRandomDirection(random);
+        scale5D.setToRandomDirection(random);
+        scale6D.setToRandomDirection(random);
+        return this;
+    }
+
+    /**
+     * Sets the scales for each dimension to a random unit vector and multiplies every scale by {@code magnitude}.
+     * For the 1D case, this is either -magnitude or magnitude.
+     *
+     * @param random any EnhancedRandom from juniper
+     * @param magnitude every scale will be multiplied with this
+     * @return this, for chaining
+     */
+    public NoiseOffset randomizeScales(EnhancedRandom random, float magnitude){
+        scale1D = random.nextSign() * magnitude;
+        scale2D.setToRandomDirection(random).mul(magnitude);
+        scale3D.setToRandomDirection(random).mul(magnitude);
+        scale4D.setToRandomDirection(random).mul(magnitude);
+        scale5D.setToRandomDirection(random).mul(magnitude);
+        scale6D.setToRandomDirection(random).mul(magnitude);
+        return this;
+    }
+
+    /**
+     * Multiplies every scale by {@code scalar}.
+     *
+     * @param scalar any float; typically finite and non-zero
+     * @return this, for chainin
+     */
+    public NoiseOffset multiplyScales(float scalar){
+        scale1D *= scalar;
+        scale2D.mul(scalar);
+        scale3D.mul(scalar);
+        scale4D.mul(scalar);
+        scale5D.mul(scalar);
+        scale6D.mul(scalar);
+        return this;
     }
 
     @Override
