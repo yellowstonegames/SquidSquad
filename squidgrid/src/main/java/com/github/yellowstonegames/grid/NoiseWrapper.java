@@ -21,11 +21,10 @@ import com.github.tommyettinger.digital.BitConversion;
 import com.github.tommyettinger.digital.TrigTools;
 import com.github.yellowstonegames.core.ISerializersNeeded;
 import com.github.yellowstonegames.core.annotations.GwtIncompatible;
+import static com.github.yellowstonegames.grid.INoise.*;
 
 import java.util.Collections;
 import java.util.List;
-
-import static com.github.yellowstonegames.grid.Noise.*;
 
 /**
  * The main way of consuming {@link INoise} types like {@link PerlinNoise} and {@link FoamNoise}. This allows
