@@ -37,8 +37,8 @@ public class NoiseWrapperDetailedSerializer extends Serializer<NoiseWrapperDetai
         kryo.writeClassAndObject(output, data.getWrapped());
         output.writeLong(data.getSeed());
         output.writeFloat(data.getFrequency());
-        output.writeInt(data.getFractalType(), true);
-        output.writeInt(data.getFractalOctaves(), true);
+        output.writeInt(data.getMode(), true);
+        output.writeInt(data.getOctaves(), true);
         output.writeBoolean(data.isFractalSpiral());
         output.writeFloat(data.getLacunarity());
         output.writeFloat(data.getGain());

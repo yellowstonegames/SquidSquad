@@ -72,7 +72,7 @@ public class NoiseWrapper implements INoise, ISerializersNeeded {
      * "Standard" layered octaves of noise, where each octave has a different frequency and weight.
      * Tends to look cloudy with more octaves, and generally like a natural process.
      * <br>
-     * Meant to be used with {@link #setFractalType(int)}.
+     * Meant to be used with {@link #setMode(int)}.
      */
     public static final int FBM = 0;
     /**
@@ -88,7 +88,7 @@ public class NoiseWrapper implements INoise, ISerializersNeeded {
      * This probably has some good uses in 3D or higher noise, but it isn't used too frequently. It can be
      * seen as the inverse of the {@link #RIDGED_MULTI} fractal type.
      * <br>
-     * Meant to be used with {@link #setFractalType(int)}.
+     * Meant to be used with {@link #setMode(int)}.
      */
     public static final int BILLOW = 1;
     /**
@@ -110,7 +110,7 @@ public class NoiseWrapper implements INoise, ISerializersNeeded {
      * This is frequently used in terrain generation to produce mountain ridges. It can be seed as the
      * inverse of the {@link #BILLOW} fractal type.
      * <br>
-     * Meant to be used with {@link #setFractalType(int)}.
+     * Meant to be used with {@link #setMode(int)}.
      */
     public static final int RIDGED_MULTI = 2;
     /**
@@ -118,7 +118,7 @@ public class NoiseWrapper implements INoise, ISerializersNeeded {
      * earlier octaves affect the inputs to later octave calculations. Tends to look cloudy but with swirling
      * distortions, and generally like a natural process.
      * <br>
-     * Meant to be used with {@link #setFractalType(int)}.
+     * Meant to be used with {@link #setMode(int)}.
      */
     public static final int DOMAIN_WARP = 3;
     /**
@@ -130,7 +130,7 @@ public class NoiseWrapper implements INoise, ISerializersNeeded {
      * See <a href="https://thingonitsown.blogspot.com/2019/02/exo-terrain.html">this blog post</a> for more info.
      * That post is also the namesake of this mode.
      * <br>
-     * Meant to be used with {@link #setFractalType(int)}.
+     * Meant to be used with {@link #setMode(int)}.
      */
     public static final int EXO = 4;
 
@@ -171,52 +171,103 @@ public class NoiseWrapper implements INoise, ISerializersNeeded {
     public NoiseWrapper(NoiseWrapper other) {
         setWrapped(other.getWrapped().copy());
         setFrequency(other.getFrequency());
-        setFractalType(other.getFractalType());
-        setFractalOctaves(other.getFractalOctaves());
+        setMode(other.getMode());
+        setOctaves(other.getOctaves());
         setFractalSpiral(other.isFractalSpiral());
     }
 
+    /**
+     * Gets the INoise instance this uses for all its internal generation.
+     *
+     * @return the INoise instance this uses
+     */
     public INoise getWrapped() {
         return wrapped;
     }
 
+    /**
+     * Sets the INoise instance this uses for all its internal generation.
+     *
+     * @param wrapped any non-null INoise; if null, it is ignored
+     * @return this, for chaining
+     */
     public NoiseWrapper setWrapped(INoise wrapped) {
-        this.wrapped = wrapped;
+        if(wrapped != null) this.wrapped = wrapped;
         return this;
     }
 
+    /**
+     * Gets the frequency of the noise's first octave; defaults to 0.03125f, or 1f/32f .
+     * The frequency is a multiplier applied to every x, y, etc. component of noise.
+     * Higher frequencies have more frequent changes and can change more abruptly.
+     * Lower frequencies change slowly and have larger details.
+     *
+     * @return the current frequency
+     */
     public float getFrequency() {
         return frequency;
     }
 
+    /**
+     * Sets the frequency of the noise's first octave; defaults to 0.03125f, or 1f/32f .
+     * The frequency is a multiplier applied to every x, y, etc. component of noise.
+     * Higher frequencies have more frequent changes and can change more abruptly.
+     * Lower frequencies change slowly and have larger details.
+     *
+     * @param frequency the frequency to use
+     * @return this, for chaining
+     */
     public NoiseWrapper setFrequency(float frequency) {
         this.frequency = frequency;
         return this;
     }
 
     /**
-     * Wraps {@link #getFractalType()}.
+     * Gets the noise mode (also called fractal type), which affects how multiple octaves are combined into one output.
+     * The options are the ints 0 to 4, matching {@link #FBM}, {@link #BILLOW}, {@link #RIDGED_MULTI},
+     * {@link #DOMAIN_WARP}, and {@link #EXO}. Any other int is treated as 0 (FBM).
+     *
      * @return an int between 0 and 4, corresponding to {@link #FBM}, {@link #BILLOW}, {@link #RIDGED_MULTI}, {@link #DOMAIN_WARP}, or {@link #EXO}
      */
     public int getMode() {
-        return getFractalType();
+        return mode;
     }
 
     /**
-     * Wraps {@link #setFractalType(int)}
+     * Sets the noise mode (also called fractal type), which affects how multiple octaves are combined into one output.
+     * The options are the ints 0 to 4, matching {@link #FBM}, {@link #BILLOW}, {@link #RIDGED_MULTI},
+     * {@link #DOMAIN_WARP}, and {@link #EXO}. Any other int is treated as 0 (FBM).
+     *
      * @param mode an int between 0 and 4, corresponding to {@link #FBM}, {@link #BILLOW}, {@link #RIDGED_MULTI}, {@link #DOMAIN_WARP}, or {@link #EXO}
+     * @return this, for chaining
      */
     public NoiseWrapper setMode(int mode) {
-        setFractalType(mode);
+        this.mode = mode;
         return this;
     }
 
+    /**
+     * Gets the noise mode (also called fractal type), which affects how multiple octaves are combined into one output.
+     * The options are the ints 0 to 4, matching {@link #FBM}, {@link #BILLOW}, {@link #RIDGED_MULTI},
+     * {@link #DOMAIN_WARP}, and {@link #EXO}. Any other int is treated as 0 (FBM).
+     * <br>
+     * This overload is provided for compatibility with the earlier {@link Noise} class.
+     *
+     * @return an int between 0 and 4, corresponding to {@link #FBM}, {@link #BILLOW}, {@link #RIDGED_MULTI}, {@link #DOMAIN_WARP}, or {@link #EXO}
+     */
     public int getFractalType() {
         return mode;
     }
 
     /**
+     * Sets the noise mode (also called fractal type), which affects how multiple octaves are combined into one output.
+     * The options are the ints 0 to 4, matching {@link #FBM}, {@link #BILLOW}, {@link #RIDGED_MULTI},
+     * {@link #DOMAIN_WARP}, and {@link #EXO}. Any other int is treated as 0 (FBM).
+     * <br>
+     * This overload is provided for compatibility with the earlier {@link Noise} class.
+     *
      * @param mode an int between 0 and 4, corresponding to {@link #FBM}, {@link #BILLOW}, {@link #RIDGED_MULTI}, {@link #DOMAIN_WARP}, or {@link #EXO}
+     * @return this, for chaining
      */
     public NoiseWrapper setFractalType(int mode) {
         this.mode = mode;
@@ -224,27 +275,47 @@ public class NoiseWrapper implements INoise, ISerializersNeeded {
     }
 
     /**
-     * Wraps {@link #getFractalOctaves()}.
+     * Gets the number of octaves of noise this uses per call to a getNoise method.
+     * Each octave typically has a different frequency and contributes a different amount to the resulting noise.
+     * With the default mode ({@link #FBM}, 2 or more octaves start to change noise from looking like blobs to looking
+     * like a cloudy, indistinct field of actual continuous noise.
+     *
      * @return how many octaves this uses to increase detail
      */
     public int getOctaves() {
-        return getFractalOctaves();
+        return octaves;
     }
 
     /**
-     * Wraps {@link #setFractalOctaves(int)}.
+     * Sets the number of octaves of noise this uses per call to a getNoise method.
+     * Each octave typically has a different frequency and contributes a different amount to the resulting noise.
+     * With the default mode ({@link #FBM}, 2 or more octaves start to change noise from looking like blobs to looking
+     * like a cloudy, indistinct field of actual continuous noise.
+     *
      * @param octaves how many octaves to use to increase detail; must be at least 1.
+     * @return this, for chaining
      */
     public NoiseWrapper setOctaves(int octaves) {
-        setFractalOctaves(octaves);
+        this.octaves = Math.max(1, octaves);
         return this;
     }
 
+    /**
+     * The same as {@link #getOctaves()}.
+     * <br>
+     * This overload is provided for compatibility with the earlier {@link Noise} class.
+     *
+     * @return how many octaves this uses to increase detail
+     */
     public int getFractalOctaves() {
         return octaves;
     }
 
     /**
+     * The same as {@link #setOctaves(int)}.
+     * <br>
+     * This overload is provided for compatibility with the earlier {@link Noise} class.
+     *
      * @param octaves how many octaves to use to increase detail; must be at least 1.
      */
     public NoiseWrapper setFractalOctaves(int octaves) {
@@ -252,10 +323,23 @@ public class NoiseWrapper implements INoise, ISerializersNeeded {
         return this;
     }
 
+    /**
+     * If set to true, then later octaves will each have their coordinates rotated to avoid axis artifacts.
+     * The default is false. Some types of INoise don't benefit from this at all, but some do.
+     *
+     * @return true if fractal spiral mode is enabled
+     */
     public boolean isFractalSpiral() {
         return fractalSpiral;
     }
 
+    /**
+     * If true, then later octaves will each have their coordinates rotated to avoid axis artifacts.
+     * The default is false. Some types of INoise don't benefit from this at all, but some do.
+     *
+     * @param fractalSpiral true to enable fractal spiral mode
+     * @return this, for chaining
+     */
     public NoiseWrapper setFractalSpiral(boolean fractalSpiral) {
         this.fractalSpiral = fractalSpiral;
         return this;

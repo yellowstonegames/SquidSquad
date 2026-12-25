@@ -323,8 +323,8 @@ public class INoiseComparison extends ApplicationAdapter {
 
         view = new ScreenViewport();
 
-        wrap0.setFractalOctaves(octaves);
-        wrap1.setFractalOctaves(octaves);
+        wrap0.setOctaves(octaves);
+        wrap1.setOctaves(octaves);
 
         wrap0.setFractalType(Noise.FBM);
         wrap1.setFractalType(Noise.FBM);
@@ -402,17 +402,18 @@ public class INoiseComparison extends ApplicationAdapter {
                         wrap1.setFractalSpiral(!wrap1.isFractalSpiral());
                         break;
                     case R: // fRactal type
-                        wrap0.setFractalType((wrap0.getFractalType() + (UIUtils.shift() ? 4 : 1)) % 5);
+                    case M: // mode
+                        wrap0.setMode((wrap0.getMode() + (UIUtils.shift() ? 4 : 1)) % 5);
                         if (!UIUtils.ctrl())
-                            wrap1.setFractalType((wrap1.getFractalType() + (UIUtils.shift() ? 4 : 1)) % 5);
+                            wrap1.setMode((wrap1.getMode() + (UIUtils.shift() ? 4 : 1)) % 5);
                         break;
                     case H: // higher octaves
-                        wrap0.setFractalOctaves((octaves = octaves + 1 & 7) + 1);
-                        wrap1.setFractalOctaves(octaves + 1);
+                        wrap0.setOctaves((octaves = octaves + 1 & 7) + 1);
+                        wrap1.setOctaves(octaves + 1);
                         break;
                     case L: // lower octaves
-                        wrap0.setFractalOctaves((octaves = octaves + 7 & 7) + 1);
-                        wrap1.setFractalOctaves(octaves + 1);
+                        wrap0.setOctaves((octaves = octaves + 7 & 7) + 1);
+                        wrap1.setOctaves(octaves + 1);
                         break;
                     case U:
                         hue = !hue;

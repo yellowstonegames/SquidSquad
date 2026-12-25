@@ -31,7 +31,7 @@ import static com.github.yellowstonegames.grid.LongPointHash.hash32;
  * Using 2 octaves tends to allow flat areas to overlap each other awkwardly, but this mostly disappears with 3 octaves.
  * <br>
  * {@link SimplexNoise} takes a different approach to increasing contrast in dimensions 4 and up, and may look better
- * when used with {@link NoiseWrapper#getFractalType() fractal types} other than FBM.
+ * when used with {@link NoiseWrapper#getMode() modes} other than FBM.
  */
 public class SimplexNoiseHard implements INoise {
 

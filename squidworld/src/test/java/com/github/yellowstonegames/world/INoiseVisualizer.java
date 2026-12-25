@@ -214,7 +214,6 @@ public class INoiseVisualizer extends ApplicationAdapter {
                     case ENTER:
                         noise.setWrapped(noises.get(noiseIndex = (noiseIndex + (UIUtils.shift() ? noises.size() - 1 : 1)) % noises.size()));
                         break;
-                    case M:
                     case MINUS:
                         noise.setWrapped(noises.get(noiseIndex = (noiseIndex + (UIUtils.shift() ? 1 : noises.size() - 1)) % noises.size()));
                         break;
@@ -225,7 +224,8 @@ public class INoiseVisualizer extends ApplicationAdapter {
                         noise.setFrequency(freq *= (UIUtils.shift() ? 1.25f : 0.8f));
                         break;
                     case R: // fRactal type
-                        noise.setFractalType((noise.getFractalType() + (UIUtils.shift() ? 4 : 1)) % 5);
+                    case M: // mode
+                        noise.setMode((noise.getMode() + (UIUtils.shift() ? 4 : 1)) % 5);
                         break;
                     case H: // higher octaves
                         noise.setFractalOctaves((octaves = octaves + 1 & 7) + 1);

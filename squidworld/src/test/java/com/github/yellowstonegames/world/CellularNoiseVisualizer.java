@@ -214,7 +214,6 @@ public class CellularNoiseVisualizer extends ApplicationAdapter {
                     case ENTER:
                         cellularNoise.setNoiseType(noiseTypeIndex = (noiseTypeIndex + (UIUtils.shift() ? -1 : 1)));
                         break;
-                    case M:
                     case MINUS:
                         cellularNoise.setNoiseType(noiseTypeIndex = (noiseTypeIndex + (UIUtils.shift() ? 1 : -1)));
                         break;
@@ -225,13 +224,14 @@ public class CellularNoiseVisualizer extends ApplicationAdapter {
                         noise.setFrequency(freq *= (UIUtils.shift() ? 1.25f : 0.8f));
                         break;
                     case R: // fRactal type
-                        noise.setFractalType((noise.getFractalType() + (UIUtils.shift() ? 4 : 1)) % 5);
+                    case M: // mode
+                        noise.setMode((noise.getMode() + (UIUtils.shift() ? 4 : 1)) % 5);
                         break;
                     case H: // higher octaves
-                        noise.setFractalOctaves((octaves = octaves + 1 & 7) + 1);
+                        noise.setOctaves((octaves = octaves + 1 & 7) + 1);
                         break;
                     case L: // lower octaves
-                        noise.setFractalOctaves((octaves = octaves + 7 & 7) + 1);
+                        noise.setOctaves((octaves = octaves + 7 & 7) + 1);
                         break;
                     case LEFT_BRACKET:
                         noise.setLacunarity(noise.getLacunarity() * (UIUtils.shift() ? 1.25f : 0.8f));
