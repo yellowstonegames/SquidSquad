@@ -399,6 +399,20 @@ public class NoiseOffset implements INoise, ISerializersNeeded {
     }
 
     @Override
+    public String toString() {
+        return "NoiseOffset{" +
+            "noiseA=" + noiseA +
+            ", noiseB=" + noiseB +
+            ", scale1D=" + scale1D +
+            ", scale2D=" + scale2D +
+            ", scale3D=" + scale3D +
+            ", scale4D=" + scale4D +
+            ", scale5D=" + scale5D +
+            ", scale6D=" + scale6D +
+            '}';
+    }
+
+    @Override
     @GwtIncompatible
     public List<Class<?>> getSerializersNeeded() {
         return Arrays.asList(noiseA.getClass(), noiseB.getClass());

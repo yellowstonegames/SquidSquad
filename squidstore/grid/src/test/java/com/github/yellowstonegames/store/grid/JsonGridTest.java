@@ -619,6 +619,22 @@ public class JsonGridTest {
     }
 
     @Test
+    public void testNoiseOffset() {
+        Json json = new Json(JsonWriter.OutputType.minimal);
+        JsonGrid.registerNoiseOffset(json);
+        NoiseOffset noise, noise2;
+        noise = new NoiseOffset(new SimplexNoise(456), new FoamplexNoise(123), 0.4f);
+        String data = json.toJson(noise);
+        System.out.println(data);
+        noise2 = json.fromJson(NoiseOffset.class, data);
+        System.out.println(INoise.Serializer.serialize(noise));
+        System.out.println(INoise.Serializer.serialize(noise2));
+        Assert.assertEquals(noise, noise2);
+        Assert.assertEquals(noise.getNoise(-123f, 0.4f, 0.625f, -1.12f), noise2.getNoise(-123f, 0.4f, 0.625f, -1.12f), Double.MIN_NORMAL);
+        System.out.println();
+    }
+
+    @Test
     public void testMutantNoiseWrapper() {
         Json json = new Json(JsonWriter.OutputType.minimal);
         JsonGrid.registerMutantNoiseWrapper(json);

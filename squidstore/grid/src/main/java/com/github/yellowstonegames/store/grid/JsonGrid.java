@@ -1060,7 +1060,7 @@ public final class JsonGrid {
 
     /**
      * Registers NoiseCombiner with the given Json object, so NoiseCombiner can be written to and read from JSON.
-     * This is a simple combiner around NoiseCombiner's built-in {@link NoiseCombiner#stringSerialize()} and
+     * This is a simple wrapper around NoiseCombiner's built-in {@link NoiseCombiner#stringSerialize()} and
      * {@link NoiseCombiner#stringDeserialize(String)} methods.
      *
      * @param json a libGDX Json object that will have a serializer registered
@@ -1085,7 +1085,7 @@ public final class JsonGrid {
 
     /**
      * Registers NoiseSelector with the given Json object, so NoiseSelector can be written to and read from JSON.
-     * This is a simple selector around NoiseSelector's built-in {@link NoiseSelector#stringSerialize()} and
+     * This is a simple wrapper around NoiseSelector's built-in {@link NoiseSelector#stringSerialize()} and
      * {@link NoiseSelector#stringDeserialize(String)} methods.
      *
      * @param json a libGDX Json object that will have a serializer registered
@@ -1104,6 +1104,31 @@ public final class JsonGrid {
             public NoiseSelector read(Json json, JsonValue jsonData, Class type) {
                 if (jsonData == null || jsonData.isNull() || !jsonData.has("v")) return null;
                 return new NoiseSelector().stringDeserialize(jsonData.get("v").asString());
+            }
+        });
+    }
+
+    /**
+     * Registers NoiseOffset with the given Json object, so NoiseOffset can be written to and read from JSON.
+     * This is a simple wrapper around NoiseOffset's built-in {@link NoiseOffset#stringSerialize()} and
+     * {@link NoiseOffset#stringDeserialize(String)} methods.
+     *
+     * @param json a libGDX Json object that will have a serializer registered
+     */
+    public static void registerNoiseOffset(Json json) {
+        json.addClassTag("NOfs", NoiseOffset.class);
+        json.setSerializer(NoiseOffset.class, new Json.Serializer<NoiseOffset>() {
+            @Override
+            public void write(Json json, NoiseOffset object, Class knownType) {
+                json.writeObjectStart(NoiseOffset.class, knownType);
+                json.writeValue("v", object.stringSerialize());
+                json.writeObjectEnd();
+            }
+
+            @Override
+            public NoiseOffset read(Json json, JsonValue jsonData, Class type) {
+                if (jsonData == null || jsonData.isNull() || !jsonData.has("v")) return null;
+                return new NoiseOffset().stringDeserialize(jsonData.get("v").asString());
             }
         });
     }

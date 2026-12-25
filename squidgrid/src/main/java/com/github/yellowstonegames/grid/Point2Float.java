@@ -728,7 +728,7 @@ public class Point2Float implements Point2<Point2Float>, PointNFloat<Point2Float
     public Point2Float fromString (String s, int start, int end) {
         int s0 = s.indexOf(',', start + 1);
         if (s0 != -1 && s.charAt(start) == '(' && s.charAt(end - 1) == ')') {
-            float x = Base.BASE10.readFloat(s, start, s0);
+            float x = Base.BASE10.readFloat(s, start + 1, s0);
             float y = Base.BASE10.readFloat(s, s0 + 1, end - 1);
             return this.set(x, y);
         }
