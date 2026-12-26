@@ -46,7 +46,7 @@ public class WorldMapWriter extends ApplicationAdapter {
 //    private static final int width = 1920, height = 1080;
 //    private static int width = 256, height = 256; // localMimic
 //    private static final int width = 400, height = 400;
-//    private static final int width = 512, height = 256; // mimic, elliptical
+    private static final int width = 512, height = 256; // mimic, elliptical
 //    private static final int width = 256, height = 128; // mimic, elliptical
 //    private static final int width = 2048, height = 1024; // mimic, elliptical
 //    private static final int width = 128, height = 128; // space view, localMimic
@@ -58,7 +58,7 @@ public class WorldMapWriter extends ApplicationAdapter {
 //    private static final int width = 401, height = 401;
 //    private static final int width = 400, height = 408;
 //    private static final int width = 2000, height = 2000;
-    private static final int width = 1920, height = 1080;
+//    private static final int width = 1920, height = 1080;
 //    private static final int width = 1000, height = 1000;
 //    private static final int width = 1800, height = 900;
 
@@ -144,8 +144,8 @@ public class WorldMapWriter extends ApplicationAdapter {
 
         WorldMapGenerator[] generators =
             {
-                new StretchWorldMap(seed, width / cellWidth << AA, height / cellHeight << AA, noise, 2f),
-//                new HyperellipticalWorldMap(seed, width / cellWidth << AA, height / cellHeight << AA, noise, 2f, 0.0625f, 2.5f),
+//                new StretchWorldMap(seed, width / cellWidth << AA, height / cellHeight << AA, noise, 2f),
+                new HyperellipticalWorldMap(seed, width / cellWidth << AA, height / cellHeight << AA, noise, 2f, 0.0625f, 2.5f),
             };
 //            {
 //                new MimicLocalMap(seed, noise, 2f),

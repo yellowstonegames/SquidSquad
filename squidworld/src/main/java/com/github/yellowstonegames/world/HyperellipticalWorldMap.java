@@ -17,11 +17,9 @@
 package com.github.yellowstonegames.world;
 
 import com.github.tommyettinger.digital.*;
+import com.github.tommyettinger.random.DistinctRandom;
 import com.github.tommyettinger.random.FlowRandom;
-import com.github.yellowstonegames.grid.Coord;
-import com.github.yellowstonegames.grid.INoise;
-import com.github.yellowstonegames.grid.Noise;
-import com.github.yellowstonegames.grid.NoiseWrapper;
+import com.github.yellowstonegames.grid.*;
 
 import java.util.Arrays;
 
@@ -46,7 +44,52 @@ public class HyperellipticalWorldMap extends WorldMapGenerator {
             minHeat1 = Float.POSITIVE_INFINITY, maxHeat1 = Float.NEGATIVE_INFINITY,
             minWet0 = Float.POSITIVE_INFINITY, maxWet0 = Float.NEGATIVE_INFINITY;
 
-    public NoiseWrapper terrainRidged, heat, moisture, climateRidged, terrain;
+    /**
+     * Used as the base noise for terrain.
+     * Normally, this is a NoiseWrapper that uses many more octaves than usual and
+     * {@link NoiseWrapper#FBM} mode.
+     */
+    public NoiseWrapper terrain;
+    /**
+     * Used to offset terrain noise.
+     * Normally, this is a NoiseWrapper that uses some more octaves than usual and
+     * {@link NoiseWrapper#RIDGED_MULTI} mode.
+     */
+    public NoiseWrapper terrainRidged;
+    /**
+     * Used as the base noise for regional average heat/temperature.
+     * Normally, this is a NoiseWrapper that uses some more octaves than usual and
+     * {@link NoiseWrapper#FBM} mode.
+     */
+    public NoiseWrapper heat;
+    /**
+     * Used as the base noise for regional average moisture/precipitation.
+     * Normally, this is a NoiseWrapper that uses fewer octaves than usual and
+     * {@link NoiseWrapper#FBM} mode.
+     */
+    public NoiseWrapper moisture;
+    /**
+     * Used to offset regional heat and moisture maps.
+     * Normally, this is a NoiseWrapper that uses some more octaves than usual and
+     * {@link NoiseWrapper#RIDGED_MULTI} mode.
+     */
+    public NoiseWrapper climateRidged;
+    /**
+     * Typically a {@link NoiseOffset} that uses {@link #terrain} and {@link #terrainRidged} with scale 0.5f, but
+     * this can be changed to any other INoise.
+     */
+    public INoise terrainCombined;
+    /**
+     * Typically a {@link NoiseOffset} that uses {@link #heat} and {@link #climateRidged} with scale 0.375f, but
+     * this can be changed to any other INoise.
+     */
+    public INoise heatCombined;
+    /**
+     * Typically a {@link NoiseOffset} that uses {@link #moisture} and {@link #climateRidged} with scale 0.375f, but
+     * this can be changed to any other INoise.
+     */
+    public INoise moistureCombined;
+
     public final float[][] xPositions,
             yPositions,
             zPositions;
@@ -128,7 +171,7 @@ public class HyperellipticalWorldMap extends WorldMapGenerator {
      * @param initialSeed    the seed for the FlowRandom this uses; this may also be set per-call to generate
      * @param mapWidth       the width of the map(s) to generate; cannot be changed later
      * @param mapHeight      the height of the map(s) to generate; cannot be changed later
-     * @param noiseGenerator an instance of a noise generator capable of 3D noise, usually {@link Noise}
+     * @param noiseGenerator an instance of a noise generator capable of 3D noise
      */
     public HyperellipticalWorldMap(long initialSeed, int mapWidth, int mapHeight, INoise noiseGenerator) {
         this(initialSeed, mapWidth, mapHeight, noiseGenerator, 1f);
@@ -153,7 +196,7 @@ public class HyperellipticalWorldMap extends WorldMapGenerator {
      * @param initialSeed      the seed for the FlowRandom this uses; this may also be set per-call to generate
      * @param mapWidth         the width of the map(s) to generate; cannot be changed later
      * @param mapHeight        the height of the map(s) to generate; cannot be changed later
-     * @param noiseGenerator   an instance of a noise generator capable of 3D noise, usually {@link Noise}
+     * @param noiseGenerator   an instance of a noise generator capable of 3D noise
      * @param octaveMultiplier used to adjust the level of detail, with 0.5f at the bare-minimum detail and 1f normal
      */
     public HyperellipticalWorldMap(long initialSeed, int mapWidth, int mapHeight, INoise noiseGenerator, float octaveMultiplier) {
@@ -179,14 +222,40 @@ public class HyperellipticalWorldMap extends WorldMapGenerator {
      * @param initialSeed      the seed for the FlowRandom this uses; this may also be set per-call to generate
      * @param mapWidth         the width of the map(s) to generate; cannot be changed later
      * @param mapHeight        the height of the map(s) to generate; cannot be changed later
-     * @param noiseGenerator   an instance of a noise generator capable of 3D noise, usually {@link Noise}
+     * @param noiseGenerator   an instance of a noise generator capable of 3D noise
      * @param octaveMultiplier used to adjust the level of detail, with 0.5f at the bare-minimum detail and 1f normal
      * @param alpha            one of the Tobler parameters;  0.0625f is the default and this can range from 0f to 1f at least
      * @param kappa            one of the Tobler parameters; 2.5f is the default but 2f-5f range values are also often used
      */
     public HyperellipticalWorldMap(long initialSeed, int mapWidth, int mapHeight, INoise noiseGenerator,
                                    float octaveMultiplier, float alpha, float kappa) {
-        this(initialSeed, mapWidth, mapHeight, noiseGenerator, noiseGenerator, noiseGenerator, noiseGenerator, noiseGenerator, octaveMultiplier, alpha, kappa);
+        super(initialSeed, mapWidth, mapHeight);
+        xPositions = new float[width][height];
+        yPositions = new float[width][height];
+        zPositions = new float[width][height];
+        edges = new int[height << 1];
+
+        DistinctRandom random = new DistinctRandom(noiseGenerator.getSeed());
+        this.terrainRidged = new NoiseWrapper(noiseGenerator, random.nextLong(), terrainFreq,
+            NoiseWrapper.RIDGED_MULTI, (int) (0.5f + octaveMultiplier * 8));
+        this.terrain = new NoiseWrapper(noiseGenerator, random.nextLong(), terrainLayeredFreq,
+            NoiseWrapper.FBM, (int) (0.5f + octaveMultiplier * 3));
+        this.heat = new NoiseWrapper(noiseGenerator, random.nextLong(), heatFreq,
+            NoiseWrapper.FBM, (int) (0.5f + octaveMultiplier * 2));
+        this.moisture = new NoiseWrapper(noiseGenerator, random.nextLong(), moistureFreq,
+            NoiseWrapper.FBM, (int) (0.5f + octaveMultiplier * 2));
+        this.climateRidged = new NoiseWrapper(noiseGenerator, random.nextLong(), otherFreq,
+            NoiseWrapper.RIDGED_MULTI, (int) (0.5f + octaveMultiplier * 5f));
+
+        terrainCombined = new NoiseOffset(terrain, terrainRidged).randomizeScales(random, 0.5f);
+        heatCombined = new NoiseOffset(heat, climateRidged).randomizeScales(random, 0.375f);
+        moistureCombined = new NoiseOffset(heat, climateRidged).randomizeScales(random, 0.375f);
+
+        this.alpha = Math.max(Float.MIN_NORMAL, alpha);
+        this.kappa = kappa;
+        this.buffer = new float[height << 2];
+        this.epsilon = ProjectionTools.simpsonIntegrateHyperellipse(0f, 1f, 0.25f / height, kappa);
+        ProjectionTools.simpsonODESolveHyperellipse(1f, this.buffer, 0.25f / height, this.alpha, kappa, epsilon);
     }
 
     /**
@@ -208,17 +277,17 @@ public class HyperellipticalWorldMap extends WorldMapGenerator {
      * @param initialSeed      the seed for the FlowRandom this uses; this may also be set per-call to generate
      * @param mapWidth         the width of the map(s) to generate; cannot be changed later
      * @param mapHeight        the height of the map(s) to generate; cannot be changed later
-     * @param terrainRidgedNoise     an instance of a noise generator capable of 3D noise, usually {@link Noise}
-     * @param terrainBasicNoise     an instance of a noise generator capable of 3D noise, usually {@link Noise}
-     * @param heatNoise     an instance of a noise generator capable of 3D noise, usually {@link Noise}
-     * @param moistureNoise     an instance of a noise generator capable of 3D noise, usually {@link Noise}
-     * @param otherRidgedNoise     an instance of a noise generator capable of 3D noise, usually {@link Noise}
+     * @param terrainRidgedNoise     an instance of a noise generator capable of 3D noise
+     * @param terrainNoise     an instance of a noise generator capable of 3D noise
+     * @param heatNoise     an instance of a noise generator capable of 3D noise
+     * @param moistureNoise     an instance of a noise generator capable of 3D noise
+     * @param climateRidgedNoise     an instance of a noise generator capable of 3D noise
      * @param octaveMultiplier used to adjust the level of detail, with 0.5f at the bare-minimum detail and 1f normal
      * @param alpha            one of the Tobler parameters;  0.0625f is the default and this can range from 0f to 1f at least
      * @param kappa            one of the Tobler parameters; 2.5f is the default but 2f-5f range values are also often used
      */
-    public HyperellipticalWorldMap(long initialSeed, int mapWidth, int mapHeight, INoise terrainRidgedNoise, INoise terrainBasicNoise,
-                                   INoise heatNoise, INoise moistureNoise, INoise otherRidgedNoise,
+    public HyperellipticalWorldMap(long initialSeed, int mapWidth, int mapHeight, INoise terrainRidgedNoise, INoise terrainNoise,
+                                   INoise heatNoise, INoise moistureNoise, INoise climateRidgedNoise,
                                    float octaveMultiplier, float alpha, float kappa) {
         super(initialSeed, mapWidth, mapHeight);
         xPositions = new float[width][height];
@@ -226,16 +295,23 @@ public class HyperellipticalWorldMap extends WorldMapGenerator {
         zPositions = new float[width][height];
         edges = new int[height << 1];
 
-        this.terrainRidged = new NoiseWrapper(terrainRidgedNoise, terrainRidgedNoise.getSeed(), terrainFreq,
+        this.terrainRidged = new NoiseWrapper(terrainRidgedNoise, terrainFreq,
                 NoiseWrapper.RIDGED_MULTI, (int) (0.5f + octaveMultiplier * 8));
-        this.terrain = new NoiseWrapper(terrainBasicNoise, terrainBasicNoise.getSeed(), terrainLayeredFreq,
+        this.terrain = new NoiseWrapper(terrainNoise, terrainLayeredFreq,
                 NoiseWrapper.FBM, (int) (0.5f + octaveMultiplier * 3));
-        this.heat = new NoiseWrapper(heatNoise, heatNoise.getSeed(), heatFreq,
+        this.heat = new NoiseWrapper(heatNoise, heatFreq,
                 NoiseWrapper.FBM, (int) (0.5f + octaveMultiplier * 2));
-        this.moisture = new NoiseWrapper(moistureNoise, moistureNoise.getSeed(), moistureFreq,
+        this.moisture = new NoiseWrapper(moistureNoise, moistureFreq,
                 NoiseWrapper.FBM, (int) (0.5f + octaveMultiplier * 2));
-        this.climateRidged = new NoiseWrapper(otherRidgedNoise, otherRidgedNoise.getSeed(), otherFreq,
+        this.climateRidged = new NoiseWrapper(climateRidgedNoise, otherFreq,
                 NoiseWrapper.RIDGED_MULTI, (int) (0.5f + octaveMultiplier * 5f));
+
+        DistinctRandom random = new DistinctRandom(terrainNoise.getSeed());
+        terrainCombined = new NoiseOffset(terrain, terrainRidged).randomizeScales(random, 0.5f);
+        random.setSeed(heatNoise.getSeed());
+        heatCombined = new NoiseOffset(heat, climateRidged).randomizeScales(random, 0.375f);
+        random.setSeed(moistureNoise.getSeed());
+        moistureCombined = new NoiseOffset(heat, climateRidged).randomizeScales(random, 0.375f);
 
         this.alpha = Math.max(Float.MIN_NORMAL, alpha);
         this.kappa = kappa;
@@ -257,6 +333,9 @@ public class HyperellipticalWorldMap extends WorldMapGenerator {
         heat = other.heat;
         moisture = other.moisture;
         climateRidged = other.climateRidged;
+        terrainCombined = other.terrainCombined;
+        heatCombined = other.heatCombined;
+        moistureCombined = other.moistureCombined;
         minHeat0 = other.minHeat0;
         maxHeat0 = other.maxHeat0;
         minHeat1 = other.minHeat1;
@@ -338,6 +417,9 @@ public class HyperellipticalWorldMap extends WorldMapGenerator {
         kappa = Base.BASE86.readFloatExact(parts[i++]);
         epsilon = Base.BASE86.readFloatExact(parts[i++]);
         buffer = Base.BASE86.floatSplitExact(parts[i++], " ");
+        terrainCombined = NoiseOffset.recreateFromString(parts[i++]);
+        heatCombined = NoiseOffset.recreateFromString(parts[i++]);
+        moistureCombined = NoiseOffset.recreateFromString(parts[i++]);
     }
 
     /**
@@ -386,10 +468,10 @@ public class HyperellipticalWorldMap extends WorldMapGenerator {
 
         // fields of this class:
         sb.append(terrainRidged.stringSerialize()).append('\n');
-        sb.append(terrain .stringSerialize()).append('\n');
+        sb.append(terrain      .stringSerialize()).append('\n');
         sb.append(heat         .stringSerialize()).append('\n');
         sb.append(moisture     .stringSerialize()).append('\n');
-        sb.append(climateRidged  .stringSerialize()).append('\n');
+        sb.append(climateRidged.stringSerialize()).append('\n');
         b.appendUnsigned(sb, minHeat0).append('\n');
         b.appendUnsigned(sb, maxHeat0).append('\n');
         b.appendUnsigned(sb, minHeat1).append('\n');
@@ -403,7 +485,10 @@ public class HyperellipticalWorldMap extends WorldMapGenerator {
         b.appendUnsigned(sb, alpha).append('\n');
         b.appendUnsigned(sb, kappa ).append('\n');
         b.appendUnsigned(sb, epsilon ).append('\n');
-        b.appendJoinedExact(sb, " ", buffer);
+        b.appendJoinedExact(sb, " ", buffer).append('\n');
+        sb.append(terrainCombined      .stringSerialize()).append('\n');
+        sb.append(heatCombined         .stringSerialize()).append('\n');
+        sb.append(moistureCombined     .stringSerialize());
 
         return sb.toString();
     }
@@ -554,12 +639,9 @@ public class HyperellipticalWorldMap extends WorldMapGenerator {
                 xPositions[x][y] = pc;
                 yPositions[x][y] = ps;
                 zPositions[x][y] = qs;
-                h = terrainRidged.getNoiseWithSeed(pc, ps, qs, seedB - seedA) * 0.25f;
-                heightData[x][y] = (h = terrain.getNoiseWithSeed(pc - h, ps + h, qs + h, seedA) + landModifier - 1f);
-                p = 0.175f * climateRidged.getNoiseWithSeed(pc, ps, qs, seedB + seedC);
-                heatData[x][y] = (p = heat.getNoiseWithSeed(pc + p, ps - p, qs + p, seedB));
-                temp = 0.175f * climateRidged.getNoiseWithSeed(pc, ps, qs, seedC + seedA);
-                moistureData[x][y] = (temp = moisture.getNoiseWithSeed(pc + temp, ps + temp, qs - temp, seedC));
+                heightData[x][y] = (h = terrainCombined.getNoiseWithSeed(pc, ps, qs, seedA) + landModifier - 1f);
+                heatData[x][y] = (p = heatCombined.getNoiseWithSeed(pc, ps, qs, seedB));
+                moistureData[x][y] = (temp = moistureCombined.getNoiseWithSeed(pc, ps, qs, seedC));
                 if (fresh) {
                     minHeight = Math.min(minHeight, h);
                     maxHeight = Math.max(maxHeight, h);

@@ -35,11 +35,36 @@ public class DiagonalWorldMap extends WorldMapGenerator {
             minHeat1 = Float.POSITIVE_INFINITY, maxHeat1 = Float.NEGATIVE_INFINITY,
             minWet0 = Float.POSITIVE_INFINITY, maxWet0 = Float.NEGATIVE_INFINITY;
 
-    public NoiseWrapper terrainRidged;
-    public NoiseWrapper heat;
-    public NoiseWrapper moisture;
-    public NoiseWrapper climateRidged;
+    /**
+     * Used as the base noise for terrain.
+     * Normally, this is a NoiseWrapper that uses many more octaves than usual and
+     * {@link NoiseWrapper#FBM} mode.
+     */
     public NoiseWrapper terrain;
+    /**
+     * Used to offset terrain noise.
+     * Normally, this is a NoiseWrapper that uses some more octaves than usual and
+     * {@link NoiseWrapper#RIDGED_MULTI} mode.
+     */
+    public NoiseWrapper terrainRidged;
+    /**
+     * Used as the base noise for regional average heat/temperature.
+     * Normally, this is a NoiseWrapper that uses some more octaves than usual and
+     * {@link NoiseWrapper#FBM} mode.
+     */
+    public NoiseWrapper heat;
+    /**
+     * Used as the base noise for regional average moisture/precipitation.
+     * Normally, this is a NoiseWrapper that uses fewer octaves than usual and
+     * {@link NoiseWrapper#FBM} mode.
+     */
+    public NoiseWrapper moisture;
+    /**
+     * Used to offset regional heat and moisture maps.
+     * Normally, this is a NoiseWrapper that uses some more octaves than usual and
+     * {@link NoiseWrapper#RIDGED_MULTI} mode.
+     */
+    public NoiseWrapper climateRidged;
     /**
      * Typically a {@link NoiseOffset} that uses {@link #terrain} and {@link #terrainRidged} with scale 0.5f, but
      * this can be changed to any other INoise.
@@ -55,7 +80,7 @@ public class DiagonalWorldMap extends WorldMapGenerator {
      * this can be changed to any other INoise.
      */
     public INoise moistureCombined;
-    
+
     public final float[][] xPositions,
             yPositions,
             zPositions;
@@ -104,7 +129,7 @@ public class DiagonalWorldMap extends WorldMapGenerator {
      *
      * @param initialSeed    the seed for the FlowRandom this uses; this may also be set per-call to generate
      * @param mapSize  the width and height of the map(s) to generate; cannot be changed later
-     * @param noiseGenerator an instance of a noise generator capable of 3D noise, usually {@link Noise}
+     * @param noiseGenerator an instance of a noise generator capable of 3D noise
      */
     public DiagonalWorldMap(long initialSeed, int mapSize, INoise noiseGenerator) {
         this(initialSeed, mapSize, noiseGenerator, 1f);
@@ -123,18 +148,17 @@ public class DiagonalWorldMap extends WorldMapGenerator {
         yPositions = new float[width][height];
         zPositions = new float[width][height];
 
-        terrainRidged = new NoiseWrapper(noiseGenerator, noiseGenerator.getSeed(), terrainFreq,
-                NoiseWrapper.RIDGED_MULTI, (int) (0.5f + octaveMultiplier * 8));
-        terrain = new NoiseWrapper(noiseGenerator, noiseGenerator.getSeed(), terrainLayeredFreq,
-                NoiseWrapper.FBM, (int) (0.5f + octaveMultiplier * 3));
-        heat = new NoiseWrapper(noiseGenerator, noiseGenerator.getSeed(), heatFreq,
-                NoiseWrapper.FBM, (int) (0.5f + octaveMultiplier * 5));
-        moisture = new NoiseWrapper(noiseGenerator, noiseGenerator.getSeed(), moistureFreq,
-                NoiseWrapper.FBM, (int) (0.5f + octaveMultiplier * 2));
-        climateRidged = new NoiseWrapper(noiseGenerator, noiseGenerator.getSeed(), otherFreq,
-                NoiseWrapper.RIDGED_MULTI, (int) (0.5f + octaveMultiplier * 5));
-
         DistinctRandom random = new DistinctRandom(noiseGenerator.getSeed());
+        terrainRidged = new NoiseWrapper(noiseGenerator, random.nextLong(), terrainFreq,
+                NoiseWrapper.RIDGED_MULTI, (int) (0.5f + octaveMultiplier * 8));
+        terrain = new NoiseWrapper(noiseGenerator, random.nextLong(), terrainLayeredFreq,
+                NoiseWrapper.FBM, (int) (0.5f + octaveMultiplier * 3));
+        heat = new NoiseWrapper(noiseGenerator, random.nextLong(), heatFreq,
+                NoiseWrapper.FBM, (int) (0.5f + octaveMultiplier * 5));
+        moisture = new NoiseWrapper(noiseGenerator, random.nextLong(), moistureFreq,
+                NoiseWrapper.FBM, (int) (0.5f + octaveMultiplier * 2));
+        climateRidged = new NoiseWrapper(noiseGenerator, random.nextLong(), otherFreq,
+                NoiseWrapper.RIDGED_MULTI, (int) (0.5f + octaveMultiplier * 5));
         terrainCombined = new NoiseOffset(terrain, terrainRidged).randomizeScales(random, 0.5f);
         heatCombined = new NoiseOffset(heat, climateRidged).randomizeScales(random, 0.375f);
         moistureCombined = new NoiseOffset(heat, climateRidged).randomizeScales(random, 0.375f);
