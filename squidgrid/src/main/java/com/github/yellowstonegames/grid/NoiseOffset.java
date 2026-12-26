@@ -49,6 +49,18 @@ public class NoiseOffset implements INoise, ISerializersNeeded {
 
     /**
      * Creates a NoiseOffset that calls {@code noiseA} using {@code noiseB} as an offset, scaling noiseB's output by
+     * {@code 1f} on all axes.
+     *
+     * @param noiseA an INoise, such as a {@link Noise} or {@link SimplexNoise}, that will produce the main output
+     * @param noiseB an INoise, such as a {@link Noise} or {@link SimplexNoise}, that will be added to axes in noiseA
+     */
+    public NoiseOffset(INoise noiseA, INoise noiseB) {
+        this.noiseA = noiseA;
+        this.noiseB = noiseB;
+    }
+
+    /**
+     * Creates a NoiseOffset that calls {@code noiseA} using {@code noiseB} as an offset, scaling noiseB's output by
      * {@code scale} on all axes.
      *
      * @param noiseA an INoise, such as a {@link Noise} or {@link SimplexNoise}, that will produce the main output
