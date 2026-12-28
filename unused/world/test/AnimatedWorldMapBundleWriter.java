@@ -46,6 +46,7 @@ import java.text.DateFormat;
 import java.util.Date;
 
 import static com.github.tommyettinger.anim8.Dithered.DitherAlgorithm.BLUE_NOISE;
+import static com.github.tommyettinger.anim8.Dithered.DitherAlgorithm.LOAF;
 
 /**
  * Writes one or more spinning globes to the out/ folder.
@@ -123,7 +124,7 @@ public class AnimatedWorldMapBundleWriter extends ApplicationAdapter {
     private AnimatedGif writer;
     private AnimatedPNG apng;
     private FastPNG png;
-    
+
     private String date, path;
     private INoise noise;
     private static final int SPACE = DescriptiveColorRgb.TRANSPARENT;
@@ -150,10 +151,10 @@ public class AnimatedWorldMapBundleWriter extends ApplicationAdapter {
         }
 
 //        for(DitherAlgorithm dither : new DitherAlgorithm[]{GOURD, GRADIENT_NOISE, BLUE_NOISE, NONE,}) {
-        for(DitherAlgorithm dither : new DitherAlgorithm[]{BLUE_NOISE, }) {
+        for(DitherAlgorithm dither : new DitherAlgorithm[]{LOAF, }) {
 //        for(DitherAlgorithm dither : new DitherAlgorithm[]{NONE, GOURD, BLUE_NOISE, ROBERTS, GRADIENT_NOISE, PATTERN}) {
             writer.setDitherAlgorithm(dither);
-            writer.setDitherStrength(0.75f);
+            writer.setDitherStrength(0.5f);
             rng = new DistinctRandom(Hasher.balam.hash64(date) + 1L);
             seed = rng.state;
             thesaurus = new Thesaurus(rng);
