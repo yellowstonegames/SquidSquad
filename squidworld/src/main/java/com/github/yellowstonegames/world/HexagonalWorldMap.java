@@ -17,9 +17,11 @@
 package com.github.yellowstonegames.world;
 
 import com.github.tommyettinger.digital.*;
+import com.github.tommyettinger.random.DistinctRandom;
 import com.github.tommyettinger.random.FlowRandom;
 import com.github.yellowstonegames.grid.INoise;
 import com.github.yellowstonegames.grid.Noise;
+import com.github.yellowstonegames.grid.NoiseOffset;
 import com.github.yellowstonegames.grid.NoiseWrapper;
 
 import java.util.Arrays;
@@ -36,7 +38,52 @@ public class HexagonalWorldMap extends WorldMapGenerator {
             minHeat1 = Float.POSITIVE_INFINITY, maxHeat1 = Float.NEGATIVE_INFINITY,
             minWet0 = Float.POSITIVE_INFINITY, maxWet0 = Float.NEGATIVE_INFINITY;
 
-    public NoiseWrapper terrainRidged, heat, moisture, climateRidged, terrain;
+    /**
+     * Used as the base noise for terrain.
+     * Normally, this is a NoiseWrapper that uses many more octaves than usual and
+     * {@link NoiseWrapper#FBM} mode.
+     */
+    public NoiseWrapper terrain;
+    /**
+     * Used to offset terrain noise.
+     * Normally, this is a NoiseWrapper that uses some more octaves than usual and
+     * {@link NoiseWrapper#RIDGED_MULTI} mode.
+     */
+    public NoiseWrapper terrainRidged;
+    /**
+     * Used as the base noise for regional average heat/temperature.
+     * Normally, this is a NoiseWrapper that uses some more octaves than usual and
+     * {@link NoiseWrapper#FBM} mode.
+     */
+    public NoiseWrapper heat;
+    /**
+     * Used as the base noise for regional average moisture/precipitation.
+     * Normally, this is a NoiseWrapper that uses fewer octaves than usual and
+     * {@link NoiseWrapper#FBM} mode.
+     */
+    public NoiseWrapper moisture;
+    /**
+     * Used to offset regional heat and moisture maps.
+     * Normally, this is a NoiseWrapper that uses some more octaves than usual and
+     * {@link NoiseWrapper#RIDGED_MULTI} mode.
+     */
+    public NoiseWrapper climateRidged;
+    /**
+     * Typically a {@link NoiseOffset} that uses {@link #terrain} and {@link #terrainRidged} with scale 0.5f, but
+     * this can be changed to any other INoise.
+     */
+    public INoise terrainCombined;
+    /**
+     * Typically a {@link NoiseOffset} that uses {@link #heat} and {@link #climateRidged} with scale 0.375f, but
+     * this can be changed to any other INoise.
+     */
+    public INoise heatCombined;
+    /**
+     * Typically a {@link NoiseOffset} that uses {@link #moisture} and {@link #climateRidged} with scale 0.375f, but
+     * this can be changed to any other INoise.
+     */
+    public INoise moistureCombined;
+
     public final float[][] xPositions,
             yPositions,
             zPositions;
@@ -109,13 +156,12 @@ public class HexagonalWorldMap extends WorldMapGenerator {
      * Takes an initial seed and the width/height of the map. The {@code initialSeed}
      * parameter may or may not be used, since you can specify the seed to use when you call {@link #generate(long, long)}.
      * The width and height of the map cannot be changed after the fact, but you can zoom in.
-     * Uses the given noise generator, with 1.0 as the octave multiplier affecting detail. The suggested Noise3D
-     * implementation to use is {@link Noise#instance}
+     * Uses the given noise generator, with 1.0 as the octave multiplier affecting detail.
      *
      * @param initialSeed    the seed for the FlowRandom this uses; this may also be set per-call to generate
      * @param mapWidth       the width of the map(s) to generate; cannot be changed later
      * @param mapHeight      the height of the map(s) to generate; cannot be changed later
-     * @param noiseGenerator a {@link Noise} instance
+     * @param noiseGenerator any {@link INoise} instance
      */
     public HexagonalWorldMap(long initialSeed, int mapWidth, int mapHeight, INoise noiseGenerator) {
         this(initialSeed, mapWidth, mapHeight, noiseGenerator, 1f);
@@ -124,15 +170,14 @@ public class HexagonalWorldMap extends WorldMapGenerator {
     /**
      * Constructs a concrete WorldMapGenerator for a map that can be used to display a projection of a globe onto an
      * ellipse without distortion of the sizes of features but with significant distortion of shape.
-     * Takes an initial seed, the width/height of the map, and parameters for noise generation (a
-     * {@link Noise} instance, and a
+     * Takes an initial seed, the width/height of the map, and parameters for noise generation (any
+     * {@link INoise} instance, and a
      * multiplier on how many octaves of noise to use, with 1.0 being normal (high) detail and higher multipliers
      * producing even more detailed noise when zoomed-in). The {@code initialSeed} parameter may or may not be used,
      * since you can specify the seed to use when you call {@link #generate(long, long)}. The width and height of the map
      * cannot be changed after the fact, but you can zoom in. FastNoise will be the fastest 3D generator to use for
      * {@code noiseGenerator}, and the seed it's constructed with doesn't matter because this will change the
-     * seed several times at different scales of noise (it's fine to use the static {@link Noise#instance}
-     * because it has no changing state between runs of the program). The {@code octaveMultiplier} parameter should
+     * seed several times at different scales of noise. The {@code octaveMultiplier} parameter should
      * probably be no lower than 0.5, but can be arbitrarily high if you're willing to spend much more time on
      * generating detail only noticeable at very high zoom; normally 1.0 is fine and may even be too high for maps
      * that don't require zooming.
@@ -150,21 +195,26 @@ public class HexagonalWorldMap extends WorldMapGenerator {
         zPositions = new float[width][height];
         edges = new int[height << 1];
 
-        terrainRidged = new NoiseWrapper(noiseGenerator, noiseGenerator.getSeed(), terrainFreq,
-                NoiseWrapper.RIDGED_MULTI, (int) (0.5f + octaveMultiplier * 8)); // was 10
-        terrain = new NoiseWrapper(noiseGenerator, noiseGenerator.getSeed(), terrainLayeredFreq,
-                NoiseWrapper.FBM, (int) (0.5f + octaveMultiplier * 3)); // was 8
-        heat = new NoiseWrapper(noiseGenerator, noiseGenerator.getSeed(), heatFreq,
-                NoiseWrapper.FBM, (int) (0.5f + octaveMultiplier * 5)); // was 3, then 2
-        moisture = new NoiseWrapper(noiseGenerator, noiseGenerator.getSeed(), moistureFreq,
-                NoiseWrapper.FBM, (int) (0.5f + octaveMultiplier * 2)); // was 4
-        climateRidged = new NoiseWrapper(noiseGenerator, noiseGenerator.getSeed(), otherFreq,
-                NoiseWrapper.RIDGED_MULTI, (int) (0.5f + octaveMultiplier * 5)); // was 6
+        DistinctRandom random = new DistinctRandom(noiseGenerator.getSeed());
+        this.terrainRidged = new NoiseWrapper(noiseGenerator, random.nextLong(), terrainFreq,
+            NoiseWrapper.RIDGED_MULTI, (int) (0.5f + octaveMultiplier * 8));
+        this.terrain = new NoiseWrapper(noiseGenerator, random.nextLong(), terrainLayeredFreq,
+            NoiseWrapper.FBM, (int) (0.5f + octaveMultiplier * 3));
+        this.heat = new NoiseWrapper(noiseGenerator, random.nextLong(), heatFreq,
+            NoiseWrapper.FBM, (int) (0.5f + octaveMultiplier * 2));
+        this.moisture = new NoiseWrapper(noiseGenerator, random.nextLong(), moistureFreq,
+            NoiseWrapper.FBM, (int) (0.5f + octaveMultiplier * 2));
+        this.climateRidged = new NoiseWrapper(noiseGenerator, random.nextLong(), otherFreq,
+            NoiseWrapper.RIDGED_MULTI, (int) (0.5f + octaveMultiplier * 5f));
+
+        terrainCombined = new NoiseOffset(terrain, terrainRidged).randomizeScales(random, 0.5f);
+        heatCombined = new NoiseOffset(heat, climateRidged).randomizeScales(random, 0.375f);
+        moistureCombined = new NoiseOffset(heat, climateRidged).randomizeScales(random, 0.375f);
     }
 
     /**
      * Copies the HexagonalMap {@code other} to construct a new one that is exactly the same. References will only
-     * be shared to Noise classes.
+     * be shared to INoise classes.
      *
      * @param other a HexagonalMap to copy
      */
@@ -175,6 +225,9 @@ public class HexagonalWorldMap extends WorldMapGenerator {
         heat = other.heat;
         moisture = other.moisture;
         climateRidged = other.climateRidged;
+        terrainCombined = other.terrainCombined;
+        heatCombined = other.heatCombined;
+        moistureCombined = other.moistureCombined;
         minHeat0 = other.minHeat0;
         maxHeat0 = other.maxHeat0;
         minHeat1 = other.minHeat1;
@@ -248,6 +301,9 @@ public class HexagonalWorldMap extends WorldMapGenerator {
         yPositions = Base.BASE86.floatSplitExact2D(parts[i++], "\t", " ");
         zPositions = Base.BASE86.floatSplitExact2D(parts[i++], "\t", " ");
         edges = Base.BASE86.intSplit(parts[i++], " ");
+        terrainCombined = NoiseOffset.recreateFromString(parts[i++]);
+        heatCombined = NoiseOffset.recreateFromString(parts[i++]);
+        moistureCombined = NoiseOffset.recreateFromString(parts[i++]);
     }
 
     /**
@@ -309,7 +365,10 @@ public class HexagonalWorldMap extends WorldMapGenerator {
         b.appendJoinedExact2D(sb, "\t", " ", xPositions).append('\n');
         b.appendJoinedExact2D(sb, "\t", " ", yPositions).append('\n');
         b.appendJoinedExact2D(sb, "\t", " ", zPositions).append('\n');
-        b.appendJoined(sb, " ", edges);
+        b.appendJoined(sb, " ", edges).append('\n');
+        sb.append(terrainCombined      .stringSerialize()).append('\n');
+        sb.append(heatCombined         .stringSerialize()).append('\n');
+        sb.append(moistureCombined     .stringSerialize());
 
         return sb.toString();
     }
@@ -413,12 +472,9 @@ public class HexagonalWorldMap extends WorldMapGenerator {
                 xPositions[x][y] = pc;
                 yPositions[x][y] = ps;
                 zPositions[x][y] = qs;
-                h = terrainRidged.getNoiseWithSeed(pc, ps, qs, seedB - seedA) * 0.25f;
-                heightData[x][y] = (h = terrain.getNoiseWithSeed(pc - h, ps + h, qs + h, seedA) + landModifier - 1f);
-                p = 0.175f * climateRidged.getNoiseWithSeed(pc, ps, qs, seedB + seedC);
-                heatData[x][y] = (p = heat.getNoiseWithSeed(pc + p, ps - p, qs + p, seedB));
-                temp = 0.175f * climateRidged.getNoiseWithSeed(pc, ps, qs, seedC + seedA);
-                moistureData[x][y] = (temp = moisture.getNoiseWithSeed(pc + temp, ps + temp, qs - temp, seedC));
+                heightData[x][y] = (h = terrainCombined.getNoiseWithSeed(pc, ps, qs, seedA) + landModifier - 1f);
+                heatData[x][y] = (p = heatCombined.getNoiseWithSeed(pc, ps, qs, seedB));
+                moistureData[x][y] = (temp = moistureCombined.getNoiseWithSeed(pc, ps, qs, seedC));
                 if (fresh) {
                     minHeight = Math.min(minHeight, h);
                     maxHeight = Math.max(maxHeight, h);
