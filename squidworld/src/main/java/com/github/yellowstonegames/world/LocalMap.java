@@ -20,9 +20,11 @@ import com.github.tommyettinger.digital.ArrayTools;
 import com.github.tommyettinger.digital.Base;
 import com.github.tommyettinger.digital.Hasher;
 import com.github.tommyettinger.digital.TextTools;
+import com.github.tommyettinger.random.DistinctRandom;
 import com.github.tommyettinger.random.FlowRandom;
 import com.github.yellowstonegames.grid.INoise;
 import com.github.yellowstonegames.grid.Noise;
+import com.github.yellowstonegames.grid.NoiseOffset;
 import com.github.yellowstonegames.grid.NoiseWrapper;
 
 import java.util.Arrays;
@@ -40,7 +42,52 @@ public class LocalMap extends WorldMapGenerator {
             minHeat1 = Float.POSITIVE_INFINITY, maxHeat1 = Float.NEGATIVE_INFINITY,
             minWet0 = Float.POSITIVE_INFINITY, maxWet0 = Float.NEGATIVE_INFINITY;
 
-    public NoiseWrapper terrainRidged, heat, moisture, climateRidged, terrain;
+    /**
+     * Used as the base noise for terrain.
+     * Normally, this is a NoiseWrapper that uses many more octaves than usual and
+     * {@link NoiseWrapper#FBM} mode.
+     */
+    public NoiseWrapper terrain;
+    /**
+     * Used to offset terrain noise.
+     * Normally, this is a NoiseWrapper that uses some more octaves than usual and
+     * {@link NoiseWrapper#RIDGED_MULTI} mode.
+     */
+    public NoiseWrapper terrainRidged;
+    /**
+     * Used as the base noise for regional average heat/temperature.
+     * Normally, this is a NoiseWrapper that uses some more octaves than usual and
+     * {@link NoiseWrapper#FBM} mode.
+     */
+    public NoiseWrapper heat;
+    /**
+     * Used as the base noise for regional average moisture/precipitation.
+     * Normally, this is a NoiseWrapper that uses fewer octaves than usual and
+     * {@link NoiseWrapper#FBM} mode.
+     */
+    public NoiseWrapper moisture;
+    /**
+     * Used to offset regional heat and moisture maps.
+     * Normally, this is a NoiseWrapper that uses some more octaves than usual and
+     * {@link NoiseWrapper#RIDGED_MULTI} mode.
+     */
+    public NoiseWrapper climateRidged;
+    /**
+     * Typically a {@link NoiseOffset} that uses {@link #terrain} and {@link #terrainRidged} with scale 0.5f, but
+     * this can be changed to any other INoise.
+     */
+    public INoise terrainCombined;
+    /**
+     * Typically a {@link NoiseOffset} that uses {@link #heat} and {@link #climateRidged} with scale 0.375f, but
+     * this can be changed to any other INoise.
+     */
+    public INoise heatCombined;
+    /**
+     * Typically a {@link NoiseOffset} that uses {@link #moisture} and {@link #climateRidged} with scale 0.375f, but
+     * this can be changed to any other INoise.
+     */
+    public INoise moistureCombined;
+
     public final float[][] xPositions,
             yPositions,
             zPositions;
@@ -117,7 +164,7 @@ public class LocalMap extends WorldMapGenerator {
      * @param initialSeed    the seed for the FlowRandom this uses; this may also be set per-call to generate
      * @param mapWidth       the width of the map(s) to generate; cannot be changed later
      * @param mapHeight      the height of the map(s) to generate; cannot be changed later
-     * @param noiseGenerator an instance of a noise generator capable of 3D noise, usually {@link Noise}
+     * @param noiseGenerator an instance of a noise generator capable of 3D noise
      */
     public LocalMap(long initialSeed, int mapWidth, int mapHeight, INoise noiseGenerator) {
         this(initialSeed, mapWidth, mapHeight, noiseGenerator, 1f);
@@ -151,16 +198,21 @@ public class LocalMap extends WorldMapGenerator {
         yPositions = new float[width][height];
         zPositions = new float[width][height];
 
-        terrainRidged = new NoiseWrapper(noiseGenerator, noiseGenerator.getSeed(), terrainFreq,
-                NoiseWrapper.RIDGED_MULTI, (int) (0.5f + octaveMultiplier * 8)); // was 10
-        terrain = new NoiseWrapper(noiseGenerator, noiseGenerator.getSeed(), terrainLayeredFreq,
-                NoiseWrapper.FBM, (int) (0.5f + octaveMultiplier * 3)); // was 8
-        heat = new NoiseWrapper(noiseGenerator, noiseGenerator.getSeed(), heatFreq,
-                NoiseWrapper.FBM, (int) (0.5f + octaveMultiplier * 5)); // was 3, then 2
-        moisture = new NoiseWrapper(noiseGenerator, noiseGenerator.getSeed(), moistureFreq,
-                NoiseWrapper.FBM, (int) (0.5f + octaveMultiplier * 2)); // was 4
-        climateRidged = new NoiseWrapper(noiseGenerator, noiseGenerator.getSeed(), otherFreq,
-                NoiseWrapper.RIDGED_MULTI, (int) (0.5f + octaveMultiplier * 5)); // was 6
+        DistinctRandom random = new DistinctRandom(noiseGenerator.getSeed());
+        this.terrainRidged = new NoiseWrapper(noiseGenerator, random.nextLong(), terrainFreq,
+            NoiseWrapper.RIDGED_MULTI, (int) (0.5f + octaveMultiplier * 8));
+        this.terrain = new NoiseWrapper(noiseGenerator, random.nextLong(), terrainLayeredFreq,
+            NoiseWrapper.FBM, (int) (0.5f + octaveMultiplier * 3));
+        this.heat = new NoiseWrapper(noiseGenerator, random.nextLong(), heatFreq,
+            NoiseWrapper.FBM, (int) (0.5f + octaveMultiplier * 2));
+        this.moisture = new NoiseWrapper(noiseGenerator, random.nextLong(), moistureFreq,
+            NoiseWrapper.FBM, (int) (0.5f + octaveMultiplier * 2));
+        this.climateRidged = new NoiseWrapper(noiseGenerator, random.nextLong(), otherFreq,
+            NoiseWrapper.RIDGED_MULTI, (int) (0.5f + octaveMultiplier * 5f));
+
+        terrainCombined = new NoiseOffset(terrain, terrainRidged).randomizeScales(random, 0.5f);
+        heatCombined = new NoiseOffset(heat, climateRidged).randomizeScales(random, 0.375f);
+        moistureCombined = new NoiseOffset(heat, climateRidged).randomizeScales(random, 0.375f);
     }
 
     /**
@@ -176,6 +228,9 @@ public class LocalMap extends WorldMapGenerator {
         heat = other.heat;
         moisture = other.moisture;
         climateRidged = other.climateRidged;
+        terrainCombined = other.terrainCombined;
+        heatCombined = other.heatCombined;
+        moistureCombined = other.moistureCombined;
         minHeat0 = other.minHeat0;
         maxHeat0 = other.maxHeat0;
         minHeat1 = other.minHeat1;
@@ -247,6 +302,9 @@ public class LocalMap extends WorldMapGenerator {
         xPositions = Base.BASE86.floatSplitExact2D(parts[i++], "\t", " ");
         yPositions = Base.BASE86.floatSplitExact2D(parts[i++], "\t", " ");
         zPositions = Base.BASE86.floatSplitExact2D(parts[i++], "\t", " ");
+        terrainCombined = NoiseOffset.recreateFromString(parts[i++]);
+        heatCombined = NoiseOffset.recreateFromString(parts[i++]);
+        moistureCombined = NoiseOffset.recreateFromString(parts[i++]);
     }
 
     /**
@@ -307,7 +365,10 @@ public class LocalMap extends WorldMapGenerator {
         b.appendUnsigned(sb, maxWet0 ).append('\n');
         b.appendJoinedExact2D(sb, "\t", " ", xPositions).append('\n');
         b.appendJoinedExact2D(sb, "\t", " ", yPositions).append('\n');
-        b.appendJoinedExact2D(sb, "\t", " ", zPositions);
+        b.appendJoinedExact2D(sb, "\t", " ", zPositions).append('\n');
+        sb.append(terrainCombined      .stringSerialize()).append('\n');
+        sb.append(heatCombined         .stringSerialize()).append('\n');
+        sb.append(moistureCombined     .stringSerialize());
 
         return sb.toString();
     }
@@ -376,13 +437,9 @@ public class LocalMap extends WorldMapGenerator {
                 xPositions[x][y] = xPos;
                 yPositions[x][y] = yPos;
                 zPositions[x][y] = 0f;
-                h = terrainRidged.getNoiseWithSeed(xPos, yPos, seedB - seedA) * 0.25f;
-                heightData[x][y] = (h = terrain.getNoiseWithSeed(xPos - h, yPos - h, seedA) + landModifier - 1f);
-                p = 0.175f * climateRidged.getNoiseWithSeed(xPos, yPos, seedB + seedC);
-                heatData[x][y] = (p = heat.getNoiseWithSeed(xPos + p, yPos - p,
-                        seedB));
-                temp = 0.175f * climateRidged.getNoiseWithSeed(xPos, yPos, seedC + seedA);
-                moistureData[x][y] = (temp = moisture.getNoiseWithSeed(xPos - temp, yPos + temp, seedC));
+                heightData[x][y] = (h = terrainCombined.getNoiseWithSeed(xPos, yPos, seedA) + landModifier - 1f);
+                heatData[x][y] = (p = heatCombined.getNoiseWithSeed(xPos, yPos, seedB));
+                moistureData[x][y] = (temp = moistureCombined.getNoiseWithSeed(xPos, yPos, seedC));
 
                 if (fresh) {
                     minHeight = Math.min(minHeight, h);

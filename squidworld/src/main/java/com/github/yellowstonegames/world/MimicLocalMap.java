@@ -109,7 +109,7 @@ public class MimicLocalMap extends LocalMap {
      *
      * @param initialSeed    the seed for the FlowRandom this uses; this may also be set per-call to generate
      * @param toMimic        the world map to imitate, as a Region with land as "on"; the height and width will be copied
-     * @param noiseGenerator an instance of a noise generator capable of 3D noise, usually {@link Noise} or {@link Noise}
+     * @param noiseGenerator an instance of a noise generator capable of 3D noise
      */
     public MimicLocalMap(long initialSeed, Region toMimic, INoise noiseGenerator) {
         this(initialSeed, toMimic, noiseGenerator, 1f);
@@ -133,7 +133,7 @@ public class MimicLocalMap extends LocalMap {
      *
      * @param initialSeed      the seed for the FlowRandom this uses; this may also be set per-call to generate
      * @param toMimic          the world map to imitate, as a Region with land as "on"; the height and width will be copied
-     * @param noiseGenerator   an instance of a noise generator capable of 3D noise, usually {@link Noise} or {@link Noise}
+     * @param noiseGenerator   an instance of a noise generator capable of 3D noise
      * @param octaveMultiplier used to adjust the level of detail, with 0.5f at the bare-minimum detail and 1f normal
      */
     public MimicLocalMap(long initialSeed, Region toMimic, INoise noiseGenerator, float octaveMultiplier) {
