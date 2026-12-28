@@ -123,7 +123,7 @@ public class RotatingGlobeMap extends WorldMapGenerator {
      * @param initialSeed    the seed for the FlowRandom this uses; this may also be set per-call to generate
      * @param mapWidth       the width of the map(s) to generate; cannot be changed later
      * @param mapHeight      the height of the map(s) to generate; cannot be changed later
-     * @param noiseGenerator an instance of a noise generator capable of 3D noise, usually {@link Noise}
+     * @param noiseGenerator an instance of a noise generator capable of 3D noise
      */
     public RotatingGlobeMap(long initialSeed, int mapWidth, int mapHeight, INoise noiseGenerator) {
         this(initialSeed, mapWidth, mapHeight, noiseGenerator, 1f);
@@ -148,7 +148,7 @@ public class RotatingGlobeMap extends WorldMapGenerator {
      * @param initialSeed      the seed for the FlowRandom this uses; this may also be set per-call to generate
      * @param mapWidth         the width of the map(s) to generate; cannot be changed later
      * @param mapHeight        the height of the map(s) to generate; cannot be changed later
-     * @param noiseGenerator   an instance of a noise generator capable of 3D noise, usually {@link Noise}
+     * @param noiseGenerator   an instance of a noise generator capable of 3D noise
      * @param octaveMultiplier used to adjust the level of detail, with 0.5f at the bare-minimum detail and 1f normal
      */
     public RotatingGlobeMap(long initialSeed, int mapWidth, int mapHeight, INoise noiseGenerator, float octaveMultiplier) {
