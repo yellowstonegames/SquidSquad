@@ -348,7 +348,9 @@ public class NoiseOffset implements INoise, ISerializersNeeded {
      */
     @Override
     public String stringSerialize() {
-        return "`" + Serializer.serialize(noiseA) + '~' + Serializer.serialize(noiseB) +
+        String a = Serializer.serialize(noiseA);
+        String b = Serializer.serialize(noiseB);
+        return "`" + a.length() + '~' + a + '~' + b.length() + '~' + b +
             '~' + scale1D +
             '~' + scale2D +
             '~' + scale3D +
@@ -367,9 +369,11 @@ public class NoiseOffset implements INoise, ISerializersNeeded {
      */
     @Override
     public NoiseOffset stringDeserialize(String data) {
-        int pos = data.indexOf('`', data.indexOf('`', 2) + 1)+1;
-        setNoiseA(Serializer.deserialize(data.substring(1, pos)));
-        setNoiseB(Serializer.deserialize(data.substring(pos+1, pos = data.indexOf('`', data.indexOf('`', pos+2)+1)+1)));
+        int pos = data.indexOf('`');
+        int len = Base.BASE10.readInt(data, pos+1, pos = data.indexOf('~', pos + 1));
+        setNoiseA(Serializer.deserialize(data.substring(pos+1, pos = pos+1+len)));
+        len = Base.BASE10.readInt(data, pos+1, pos = data.indexOf('~', pos + 1));
+        setNoiseB(Serializer.deserialize(data.substring(pos+1, pos = pos+1+len)));
         scale1D = Base.BASE10.readFloat(data, pos+1, pos = data.indexOf('~', pos + 1));
         scale2D.fromString(data, pos+1, pos = data.indexOf('~', pos + 1));
         scale3D.fromString(data, pos+1, pos = data.indexOf('~', pos + 1));

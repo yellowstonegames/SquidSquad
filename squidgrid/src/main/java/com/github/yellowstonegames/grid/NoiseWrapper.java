@@ -368,12 +368,14 @@ public class NoiseWrapper implements INoise, ISerializersNeeded {
 
     @Override
     public String stringSerialize() {
+        String w = Serializer.serialize(wrapped);
         return "`" +
-                frequency + '~' +
-                mode + '~' +
-                octaves + '~' +
-                (fractalSpiral ? '1' : '0') + "~" +
-                Serializer.serialize(wrapped) + '`';
+            frequency + '~' +
+            mode + '~' +
+            octaves + '~' +
+            (fractalSpiral ? '1' : '0') + "~" +
+            w.length() + '~' +
+            w + '`';
     }
 
     @Override
@@ -385,7 +387,8 @@ public class NoiseWrapper implements INoise, ISerializersNeeded {
         // This will only read in 1 for on, or anything else for off, but...
         // ... subclasses might not use fractalSpiral. They can repurpose this to store any int.
         setFractalSpiral(Base.BASE10.readInt(data, pos+1, pos = data.indexOf('~', pos+2)) == 1);
-        setWrapped(Serializer.deserialize(data.substring(pos+1, data.lastIndexOf('`')-1)));
+        int length = Base.BASE10.readInt(data, pos+1, pos = data.indexOf('~', pos+2));
+        setWrapped(Serializer.deserialize(data.substring(pos+1, pos + 1 + length)));
         return this;
     }
 
