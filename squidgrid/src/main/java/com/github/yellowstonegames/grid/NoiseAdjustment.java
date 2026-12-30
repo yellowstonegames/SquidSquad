@@ -16,6 +16,7 @@
 
 package com.github.yellowstonegames.grid;
 
+import com.github.tommyettinger.digital.Base;
 import com.github.tommyettinger.digital.Interpolations;
 import com.github.tommyettinger.digital.Interpolations.InterpolationFunction;
 import com.github.tommyettinger.digital.Interpolations.Interpolator;
@@ -200,7 +201,8 @@ public class NoiseAdjustment implements INoise, ISerializersNeeded {
      */
     @Override
     public String stringSerialize() {
-        return "`" + Serializer.serialize(wrapped) + '~' + adjustment.getTag() + "`";
+        String w = Serializer.serialize(wrapped);
+        return "`" + w.length() + '~' + w + '~' + adjustment.getTag() + "`";
     }
 
     /**
@@ -212,8 +214,9 @@ public class NoiseAdjustment implements INoise, ISerializersNeeded {
      */
     @Override
     public NoiseAdjustment stringDeserialize(String data) {
-        int pos = data.indexOf('`', data.indexOf('`', 2) + 1)+1;
-        setWrapped(Serializer.deserialize(data.substring(1, pos)));
+        int pos = data.indexOf('`');
+        int len = Base.BASE10.readInt(data, pos+1, pos = data.indexOf('~', pos+2));
+        setWrapped(Serializer.deserialize(data.substring(pos+1, pos = pos+1+len)));
         setAdjustment(Interpolations.get(data.substring(pos+1, data.indexOf('`', pos+2))));
         return this;
     }

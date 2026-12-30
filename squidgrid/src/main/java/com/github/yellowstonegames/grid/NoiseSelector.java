@@ -235,7 +235,10 @@ public class NoiseSelector implements INoise, ISerializersNeeded {
      */
     @Override
     public String stringSerialize() {
-        return "`" + Serializer.serialize(highNoise) + '~' + Serializer.serialize(lowNoise) + '~' + Serializer.serialize(selector) + "~" + threshold + "`";
+        String h = Serializer.serialize(highNoise);
+        String l = Serializer.serialize(lowNoise);
+        String s = Serializer.serialize(selector);
+        return "`" + h.length() + '~' + h + '~' + l.length() + '~' + l + '~' + s.length() + '~' + s + "~" + threshold + "`";
     }
 
     /**
@@ -247,11 +250,14 @@ public class NoiseSelector implements INoise, ISerializersNeeded {
      */
     @Override
     public NoiseSelector stringDeserialize(String data) {
-        int pos = data.indexOf('`', data.indexOf('`', 2) + 1)+1;
-        setHighNoise(Serializer.deserialize(data.substring(1, pos)));
-        setLowNoise(Serializer.deserialize(data.substring(pos+1, pos = data.indexOf('`', data.indexOf('`', pos+2)+1)+1)));
-        setSelector(Serializer.deserialize(data.substring(pos+1, pos = data.indexOf('`', data.indexOf('`', pos+2)+1)+1)));
-        setThreshold(Base.BASE10.readFloat(data, pos+1, data.indexOf('`', pos + 1)));
+        int pos = data.indexOf('`');
+        int len = Base.BASE10.readInt(data, pos+1, pos = data.indexOf('~', pos+2));
+        setHighNoise(Serializer.deserialize(data.substring(pos+1, pos=pos+1+len)));
+        len = Base.BASE10.readInt(data, pos+1, pos = data.indexOf('~', pos+2));
+        setLowNoise(Serializer.deserialize(data.substring(pos+1, pos=pos+1+len)));
+        len = Base.BASE10.readInt(data, pos+1, pos = data.indexOf('~', pos+2));
+        setSelector(Serializer.deserialize(data.substring(pos+1, pos=pos+1+len)));
+        setThreshold(Base.BASE10.readFloat(data, pos+1, data.length()));
         return this;
     }
 

@@ -16,6 +16,7 @@
 
 package com.github.yellowstonegames.grid;
 
+import com.github.tommyettinger.digital.Base;
 import com.github.yellowstonegames.core.ISerializersNeeded;
 import com.github.yellowstonegames.core.annotations.GwtIncompatible;
 import com.github.yellowstonegames.grid.Combiners.Combiner;
@@ -225,7 +226,9 @@ public class NoiseCombiner implements INoise, ISerializersNeeded {
      */
     @Override
     public String stringSerialize() {
-        return "`" + Serializer.serialize(noiseA) + '~' + Serializer.serialize(noiseB) + '~' + combiner.tag + "`";
+        String a = Serializer.serialize(noiseA);
+        String b = Serializer.serialize(noiseB);
+        return "`" + a.length() + '~' + a + '~' + b.length() + '~' + b + '~' + combiner.tag + "`";
     }
 
     /**
@@ -237,9 +240,11 @@ public class NoiseCombiner implements INoise, ISerializersNeeded {
      */
     @Override
     public NoiseCombiner stringDeserialize(String data) {
-        int pos = data.indexOf('`', data.indexOf('`', 2) + 1)+1;
-        setNoiseA(Serializer.deserialize(data.substring(1, pos)));
-        setNoiseB(Serializer.deserialize(data.substring(pos+1, pos = data.indexOf('`', data.indexOf('`', pos+2)+1)+1)));
+        int pos = data.indexOf('`');
+        int len = Base.BASE10.readInt(data, pos+1, pos = data.indexOf('~', pos+2));
+        setNoiseA(Serializer.deserialize(data.substring(pos+1, pos=pos+1+len)));
+        len = Base.BASE10.readInt(data, pos+1, pos = data.indexOf('~', pos+2));
+        setNoiseB(Serializer.deserialize(data.substring(pos+1, pos = pos+1+len)));
         setCombiner(Combiners.get(data.substring(pos+1, data.indexOf('`', pos + 1))));
         return this;
     }
