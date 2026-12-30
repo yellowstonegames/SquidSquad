@@ -564,6 +564,7 @@ public interface INoise extends Externalizable {
             register(new MutantNoiseWrapper());
             register(new NoiseAdjustment());
             register(new NoiseCombiner());
+            register(new NoiseOffset());
             register(new NoiseSelector());
             register(new NoiseWrapper());
             register(new NoiseWrapperDetailed());
