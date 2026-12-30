@@ -353,7 +353,8 @@ public class DualMutantNoiseWrapper implements INoise, ISerializersNeeded {
 
     @Override
     public String stringSerialize() {
-        return "`" + mutationA + "~" + mutationB + "~" + Serializer.serialize(basis) + "`";
+        String b = Serializer.serialize(basis);
+        return "`" + mutationA + "~" + mutationB + "~" + b.length()  + "~" + b + "`";
     }
 
     @Override
@@ -361,7 +362,8 @@ public class DualMutantNoiseWrapper implements INoise, ISerializersNeeded {
         int idx = 2;
         mutationA = Base.BASE10.readFloat(data, 1, idx = data.indexOf('~', idx));
         mutationB = Base.BASE10.readFloat(data, idx+1, idx = data.indexOf('~', idx+1));
-        basis = Serializer.deserialize(data.substring(idx+1, data.lastIndexOf('`')-1));
+        int len = Base.BASE10.readInt(data, idx+1, idx = data.indexOf('~', idx + 1));
+        basis = Serializer.deserialize(data.substring(idx+1, idx+1+len));
         return this;
     }
 
@@ -369,7 +371,8 @@ public class DualMutantNoiseWrapper implements INoise, ISerializersNeeded {
         int idx = 2;
         float mutationA = Base.BASE10.readFloat(data, 1, idx = data.indexOf('~', idx));
         float mutationB = Base.BASE10.readFloat(data, idx+1, idx = data.indexOf('~', idx+1));
-        INoise basis = Serializer.deserialize(data.substring(idx+1, data.lastIndexOf('`')-1));
+        int len = Base.BASE10.readInt(data, idx+1, idx = data.indexOf('~', idx + 1));
+        INoise basis = Serializer.deserialize(data.substring(idx+1, idx+1+len));
         return new DualMutantNoiseWrapper(basis, mutationA, mutationB);
 
     }

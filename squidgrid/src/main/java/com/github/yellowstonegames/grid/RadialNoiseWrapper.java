@@ -145,21 +145,25 @@ public class RadialNoiseWrapper extends NoiseWrapper implements ISerializersNeed
 
     @Override
     public String stringSerialize() {
-        return "`" + Serializer.serialize(wrapped) + '~' +
-                frequency + '~' +
-                mode + '~' +
-                octaves + '~' +
-                (fractalSpiral ? '1' : '0') + '~' +
-                centerX + '~' +
-                centerY + '~' +
-                divisions + '~' +
-                (mirror ? '1' : '0') + '`';
+        String w = Serializer.serialize(wrapped);
+        return "`" +
+            w.length() + '~' +
+            w + '~' +
+            frequency + '~' +
+            mode + '~' +
+            octaves + '~' +
+            (fractalSpiral ? '1' : '0') + '~' +
+            centerX + '~' +
+            centerY + '~' +
+            divisions + '~' +
+            (mirror ? '1' : '0') + '`';
     }
 
     @Override
     public RadialNoiseWrapper stringDeserialize(String data) {
-        int pos = data.indexOf('`', data.indexOf('`', 2) + 1)+1;
-        setWrapped(Serializer.deserialize(data.substring(1, pos)));
+        int pos = data.indexOf('`');
+        int len = Base.BASE10.readInt(data, pos+1, pos = data.indexOf('~', pos+2));
+        setWrapped(Serializer.deserialize(data.substring(pos+1, pos = pos+1+len)));
         setFrequency(Base.BASE10.readFloat(data, pos+1, pos = data.indexOf('~', pos+2)));
         setMode(Base.BASE10.readInt(data, pos+1, pos = data.indexOf('~', pos+2)));
         setOctaves(Base.BASE10.readInt(data, pos+1, pos = data.indexOf('~', pos+2)));
