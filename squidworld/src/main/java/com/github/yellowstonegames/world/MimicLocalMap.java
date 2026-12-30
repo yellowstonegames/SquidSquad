@@ -156,7 +156,7 @@ public class MimicLocalMap extends LocalMap {
         super(width, height, serialized);
         String[] parts = TextTools.split(serialized, "\n");
 
-        int i = 45;
+        int i = 48;
         // WorldMapGenerator's many fields were mostly already read.
         // The fields of this class:
         earth = Region.decompress(parts[i++]);
@@ -224,6 +224,9 @@ public class MimicLocalMap extends LocalMap {
         b.appendJoinedExact2D(sb, "\t", " ", xPositions).append('\n');
         b.appendJoinedExact2D(sb, "\t", " ", yPositions).append('\n');
         b.appendJoinedExact2D(sb, "\t", " ", zPositions).append('\n');
+        sb.append(INoise.Serializer.serialize(terrainCombined)).append('\n');
+        sb.append(INoise.Serializer.serialize(heatCombined)).append('\n');
+        sb.append(INoise.Serializer.serialize(moistureCombined)).append('\n');
         sb.append(earth.toCompressedString()).append('\n');
         sb.append(earthOriginal.toCompressedString()).append('\n');
         sb.append(coast.toCompressedString()).append('\n');
