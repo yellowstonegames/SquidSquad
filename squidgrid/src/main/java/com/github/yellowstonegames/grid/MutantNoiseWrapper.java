@@ -192,21 +192,24 @@ public class MutantNoiseWrapper implements INoise, ISerializersNeeded {
 
     @Override
     public String stringSerialize() {
-        return "`" + mutation + "~" + Serializer.serialize(basis) + "`";
+        String b = Serializer.serialize(basis);
+        return "`" + mutation + "~" + b.length()  + "~" + b + "`";
     }
 
     @Override
     public MutantNoiseWrapper stringDeserialize(String data) {
         int idx = 2;
         mutation = Base.BASE10.readFloat(data, 1, idx = data.indexOf('~', idx));
-        basis = Serializer.deserialize(data.substring(idx+1, data.lastIndexOf('`')-1));
+        int len = Base.BASE10.readInt(data, idx + 1, idx = data.indexOf('~', idx + 1));
+        basis = Serializer.deserialize(data.substring(idx+1, idx+1+len));
         return this;
     }
 
     public static MutantNoiseWrapper recreateFromString(String data) {
         int idx = 2;
         float mutation = Base.BASE10.readFloat(data, 1, idx = data.indexOf('~', idx));
-        INoise basis = Serializer.deserialize(data.substring(idx+1, data.lastIndexOf('`')-1));
+        int len = Base.BASE10.readInt(data, idx + 1, idx = data.indexOf('~', idx + 1));
+        INoise basis = Serializer.deserialize(data.substring(idx+1, idx+1+len));
         return new MutantNoiseWrapper(basis, mutation);
 
     }

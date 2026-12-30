@@ -373,6 +373,7 @@ public class NoiseWrapperDetailed extends NoiseWrapper implements INoise, ISeria
 
     @Override
     public String stringSerialize() {
+        String w = Serializer.serialize(wrapped);
         return "`" +
             frequency + '~' +
             mode + '~' +
@@ -380,7 +381,8 @@ public class NoiseWrapperDetailed extends NoiseWrapper implements INoise, ISeria
             (fractalSpiral ? '1' : '0') + "~" +
             lacunarity + '~' +
             gain + '~' +
-            Serializer.serialize(wrapped) + '`';
+            w.length() + '~' +
+            w + '`';
     }
 
     @Override
@@ -394,9 +396,25 @@ public class NoiseWrapperDetailed extends NoiseWrapper implements INoise, ISeria
         setFractalSpiral(Base.BASE10.readInt(data, pos+1, pos = data.indexOf('~', pos+2)) == 1);
         setLacunarity(Base.BASE10.readFloat(data, pos+1, pos = data.indexOf('~', pos+2)));
         gain = (Base.BASE10.readFloat(data, pos+1, pos = data.indexOf('~', pos+2)));
-        setWrapped(Serializer.deserialize(data.substring(pos+1, data.lastIndexOf('`')-1)));
+        int length = Base.BASE10.readInt(data, pos+1, pos = data.indexOf('~', pos+2));
+        setWrapped(Serializer.deserialize(data.substring(pos+1, pos + 1 + length)));
         calculateFractalBounding();
         return this;
+    }
+
+    public static NoiseWrapperDetailed recreateFromString(String data) {
+        int pos = data.indexOf('`');
+        float frequency=(Base.BASE10.readFloat(data, pos+1, pos = data.indexOf('~', pos+2)));
+        int mode=(Base.BASE10.readInt(data, pos+1, pos = data.indexOf('~', pos+2)));
+        int octaves=(Base.BASE10.readInt(data, pos+1, pos = data.indexOf('~', pos+2)));
+        // This will only read in 1 for on, or anything else for off, but...
+        // ... subclasses might not use fractalSpiral. They can repurpose this to store any int.
+        boolean fractalSpiral=(Base.BASE10.readInt(data, pos+1, pos = data.indexOf('~', pos+2)) == 1);
+        float lacunarity=(Base.BASE10.readFloat(data, pos+1, pos = data.indexOf('~', pos+2)));
+        float gain=(Base.BASE10.readFloat(data, pos+1, pos = data.indexOf('~', pos+2)));
+        int length = Base.BASE10.readInt(data, pos+1, pos = data.indexOf('~', pos+2));
+        INoise wrapped=(Serializer.deserialize(data.substring(pos+1, pos + 1 + length)));
+        return new NoiseWrapperDetailed(wrapped, frequency, mode, octaves, fractalSpiral, lacunarity, gain);
     }
 
     @Override
