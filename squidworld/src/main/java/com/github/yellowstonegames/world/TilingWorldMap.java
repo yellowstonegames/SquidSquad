@@ -270,9 +270,9 @@ public class TilingWorldMap extends WorldMapGenerator {
         maxHeat1 = Base.BASE86.readFloatExact(parts[i++]);
         minWet0 = Base.BASE86.readFloatExact(parts[i++]);
         maxWet0 = Base.BASE86.readFloatExact(parts[i++]);
-        terrainCombined = NoiseOffset.recreateFromString(parts[i++]);
-        heatCombined = NoiseOffset.recreateFromString(parts[i++]);
-        moistureCombined = NoiseOffset.recreateFromString(parts[i++]);
+        terrainCombined = INoise.Serializer.deserialize(parts[i++]);
+        heatCombined = INoise.Serializer.deserialize(parts[i++]);
+        moistureCombined = INoise.Serializer.deserialize(parts[i++]);
     }
 
     /**
@@ -331,9 +331,9 @@ public class TilingWorldMap extends WorldMapGenerator {
         b.appendUnsigned(sb, maxHeat1).append('\n');
         b.appendUnsigned(sb, minWet0 ).append('\n');
         b.appendUnsigned(sb, maxWet0 ).append('\n');
-        sb.append(terrainCombined      .stringSerialize()).append('\n');
-        sb.append(heatCombined         .stringSerialize()).append('\n');
-        sb.append(moistureCombined     .stringSerialize());
+        sb.append(INoise.Serializer.serialize(terrainCombined)).append('\n');
+        sb.append(INoise.Serializer.serialize(heatCombined)).append('\n');
+        sb.append(INoise.Serializer.serialize(moistureCombined));
 
         return sb.toString();
     }

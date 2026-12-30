@@ -258,9 +258,9 @@ public class DiagonalWorldMap extends WorldMapGenerator {
         zPositions = Base.BASE86.floatSplitExact2D(parts[i++], "\t", " ");
         epsilon = Base.BASE86.readFloatExact(parts[i++]);
         buffer = Base.BASE86.floatSplitExact(parts[i++], " ");
-        terrainCombined = NoiseOffset.recreateFromString(parts[i++]);
-        heatCombined = NoiseOffset.recreateFromString(parts[i++]);
-        moistureCombined = NoiseOffset.recreateFromString(parts[i++]);
+        terrainCombined = INoise.Serializer.deserialize(parts[i++]);
+        heatCombined = INoise.Serializer.deserialize(parts[i++]);
+        moistureCombined = INoise.Serializer.deserialize(parts[i++]);
     }
 
     /**
@@ -324,9 +324,9 @@ public class DiagonalWorldMap extends WorldMapGenerator {
         b.appendJoinedExact2D(sb, "\t", " ", zPositions).append('\n');
         b.appendUnsigned(sb, epsilon ).append('\n');
         b.appendJoinedExact(sb, " ", buffer).append('\n');
-        sb.append(terrainCombined      .stringSerialize()).append('\n');
-        sb.append(heatCombined         .stringSerialize()).append('\n');
-        sb.append(moistureCombined     .stringSerialize());
+        sb.append(INoise.Serializer.serialize(terrainCombined)).append('\n');
+        sb.append(INoise.Serializer.serialize(heatCombined)).append('\n');
+        sb.append(INoise.Serializer.serialize(moistureCombined));
 
         return sb.toString();
     }

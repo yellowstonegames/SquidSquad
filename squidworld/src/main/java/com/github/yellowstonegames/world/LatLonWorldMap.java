@@ -303,9 +303,9 @@ public class LatLonWorldMap extends WorldMapGenerator {
         xPositions = Base.BASE86.floatSplitExact2D(parts[i++], "\t", " ");
         yPositions = Base.BASE86.floatSplitExact2D(parts[i++], "\t", " ");
         zPositions = Base.BASE86.floatSplitExact2D(parts[i++], "\t", " ");
-        terrainCombined = NoiseOffset.recreateFromString(parts[i++]);
-        heatCombined = NoiseOffset.recreateFromString(parts[i++]);
-        moistureCombined = NoiseOffset.recreateFromString(parts[i++]);
+        terrainCombined = INoise.Serializer.deserialize(parts[i++]);
+        heatCombined = INoise.Serializer.deserialize(parts[i++]);
+        moistureCombined = INoise.Serializer.deserialize(parts[i++]);
     }
 
     /**
@@ -367,9 +367,9 @@ public class LatLonWorldMap extends WorldMapGenerator {
         b.appendJoinedExact2D(sb, "\t", " ", xPositions).append('\n');
         b.appendJoinedExact2D(sb, "\t", " ", yPositions).append('\n');
         b.appendJoinedExact2D(sb, "\t", " ", zPositions).append('\n');
-        sb.append(terrainCombined      .stringSerialize()).append('\n');
-        sb.append(heatCombined         .stringSerialize()).append('\n');
-        sb.append(moistureCombined     .stringSerialize());
+        sb.append(INoise.Serializer.serialize(terrainCombined)).append('\n');
+        sb.append(INoise.Serializer.serialize(heatCombined)).append('\n');
+        sb.append(INoise.Serializer.serialize(moistureCombined));
 
         return sb.toString();
     }
