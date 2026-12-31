@@ -50,13 +50,13 @@ import static com.github.tommyettinger.anim8.Dithered.DitherAlgorithm.*;
  */
 public class AnimatedWorldMapWriter extends ApplicationAdapter {
 //    private static final int width = 480, height = 480; // BIG space view
-    private static final int width = 240, height = 240; // space view
-//    private static final int width = 300, height = 300;
+//    private static final int width = 240, height = 240; // space view
+    private static final int width = 350, height = 350;
 //    private static final int width = 512, height = 512;
 
     private static final int LIMIT = 5;
     private static final int FRAMES = 280;
-    private static final boolean ALIEN_COLORS = true;
+    private static final boolean ALIEN_COLORS = false;
     private static final boolean MANY_STILL = false;
     private static final boolean SHADOW = false;
     private int baseSeed = 1234567890;
@@ -111,7 +111,7 @@ public class AnimatedWorldMapWriter extends ApplicationAdapter {
     private AnimatedGif writer;
 //    private AnimatedPNG apng;
     private FastPNG png;
-    
+
     private String date, path;
     private INoise noise;
     private static final int SPACE = DescriptiveColorRgb.TRANSPARENT;
@@ -143,15 +143,20 @@ public class AnimatedWorldMapWriter extends ApplicationAdapter {
         //rng.setState(rng.nextLong() + 2000L); // change addend when you need different results on the same date
 
 //            INoise fn = new NoiseWrapper(new FoamNoise(seed), 1.4f, NoiseWrapper.FBM, 1);
-        INoise fn = new NoiseWrapper(new PerlinNoise(seed), 0.7f, NoiseWrapper.FBM, 3);
+//        INoise fn = new NoiseWrapper(new PerlinNoise(seed), 0.7f, NoiseWrapper.FBM, 3);
 //        INoise fn = new CyclicNoise(seed, 3, 1.5f);
 //        INoise fn = new PuffyNoise(seed, 2, 2.6f);
 //        INoise fn = new HuskyNoise(seed, 2, 2.6f);
+        INoise fn = new BasicHashNoise((int)seed, new FlawedPointHash.FlowerHash(seed));
 
         noise = fn;
 
         world = new RotatingGlobeMap(seed, width << AA, height << AA, noise, 1.2f);
 //        world = new GlobeMap(seed, width << AA, height << AA, noise, 0.75f);
+
+        world.setTerrainNoise(new NoiseWrapper(noise, 2.1f, NoiseWrapper.FBM, 8));
+        world.setHeatNoise(new NoiseWrapper(noise, 1.9f, NoiseWrapper.FBM, 5));
+        world.setTerrainNoise(new NoiseWrapper(noise, 2.1f, NoiseWrapper.FBM, 3));
 
         wmv = new BlendedWorldMapView(world);
 
