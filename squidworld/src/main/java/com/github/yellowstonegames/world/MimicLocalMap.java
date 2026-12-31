@@ -347,27 +347,21 @@ public class MimicLocalMap extends LocalMap {
                 zPositions[x][y] = 0f;
 
                 if (earth.contains(x, y)) {
-                    h = terrainRidged.getNoiseWithSeed(xPos, yPos, seedB - seedA) * 0.25f;
-                    h = MathTools.swayTight(terrain.getNoiseWithSeed(xPos - h, yPos - h, seedA)) * 0.85f;
+                    h = MathTools.swayTight(terrainCombined.getNoiseWithSeed(xPos, yPos, seedA)) * 0.85f;
                     if (coast.contains(x, y))
                         h += 0.05f;
                     else
                         h += 0.15f;
                 } else {
-                    h = terrainRidged.getNoiseWithSeed(xPos, yPos, seedB - seedA) * 0.25f;
-                    h = MathTools.swayTight(terrain.getNoiseWithSeed(xPos - h, yPos - h, seedA)) * -0.9f;
+                    h = MathTools.swayTight(terrainCombined.getNoiseWithSeed(xPos, yPos, seedA)) * -0.9f;
                     if (shallow.contains(x, y))
                         h = (h - 0.08f) * 0.375f;
                     else
                         h = (h - 0.125f) * 0.75f;
                 }
-                //h += landModifier - 1f;
                 heightData[x][y] = h;
-                p = 0.175f * climateRidged.getNoiseWithSeed(xPos, yPos, seedB + seedC);
-                heatData[x][y] = (p = heat.getNoiseWithSeed(xPos + p, yPos - p,
-                    seedB));
-                temp = 0.175f * climateRidged.getNoiseWithSeed(xPos, yPos, seedC + seedA);
-                moistureData[x][y] = (temp = moisture.getNoiseWithSeed(xPos - temp, yPos + temp, seedC));
+                heatData[x][y] = (p = heatCombined.getNoiseWithSeed(xPos, yPos, seedB));
+                moistureData[x][y] = (temp = moistureCombined.getNoiseWithSeed(xPos, yPos, seedC));
 
                 if (fresh) {
                     minHeight = Math.min(minHeight, h);
