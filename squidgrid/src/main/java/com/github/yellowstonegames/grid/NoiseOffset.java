@@ -93,21 +93,39 @@ public class NoiseOffset implements INoise, ISerializersNeeded {
         this.scale6D.set(other.scale6D);
     }
 
+    /**
+     * Gets the INoise that will be sampled as the base noise, using another noise as an offset.
+     * @return the base noise
+     */
     public INoise getNoiseA() {
         return noiseA;
     }
 
+    /**
+     * Sets the INoise that will be sampled as the base noise, using another noise as an offset.
+     * @param noiseA the non-null base noise to use
+     * @return this, for chaining
+     */
     public NoiseOffset setNoiseA(INoise noiseA) {
-        this.noiseA = noiseA;
+        if(noiseA != null) this.noiseA = noiseA;
         return this;
     }
 
+    /**
+     * Gets the INoise sampled to offset coordinates for the base noise.
+     * @return the offset noise
+     */
     public INoise getNoiseB() {
         return noiseB;
     }
 
+    /**
+     * Sets the INoise sampled to offset coordinates for the base noise.
+     * @param noiseB the non-null offset noise to use
+     * @return this, for chaining
+     */
     public NoiseOffset setNoiseB(INoise noiseB) {
-        this.noiseB = noiseB;
+        if(noiseB != null) this.noiseB = noiseB;
         return this;
     }
 

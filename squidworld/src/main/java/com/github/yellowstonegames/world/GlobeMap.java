@@ -594,13 +594,11 @@ public class GlobeMap extends WorldMapGenerator {
         if(!Arrays.deepEquals(moistureData, that.moistureData)) return false;
         if(!landData.equals(that.landData)) return false;
         if(!Arrays.deepEquals(heightCodeData, that.heightCodeData)) return false;
+        if(!terrainCombined      .equals(that.terrainCombined      )) return false;
+        if(!heatCombined         .equals(that.heatCombined         )) return false;
+        if(!moistureCombined     .equals(that.moistureCombined     )) return false;
 
         // Fields of this class:
-        if(!terrainRidged.equals(that.terrainRidged)) return false;
-        if(!terrain .equals(that.terrain )) return false;
-        if(!heat         .equals(that.heat         )) return false;
-        if(!moisture     .equals(that.moisture     )) return false;
-        if(!climateRidged  .equals(that.climateRidged  )) return false;
         if(Float.compare(minHeat0, that.minHeat0) != 0) return false;
         if(Float.compare(maxHeat0, that.maxHeat0) != 0) return false;
         if(Float.compare(minHeat1, that.minHeat1) != 0) return false;
