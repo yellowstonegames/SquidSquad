@@ -527,7 +527,7 @@ public class RotatingGlobeMap extends WorldMapGenerator {
         return "RotatingGlobeMap { width: " + width + ", height: " + height
             + ", landModifier: " + storedMap.landModifier + ", heatModifier: " + storedMap.heatModifier
             + ", seedA: " + seedA + ", seedB: " + seedB
-            + ", zoom: " + zoom + ", terrainCombined tag: " + storedMap.terrainCombined.getTag()
+            + ", zoom: " + zoom + ", terrainNoise tag: " + storedMap.terrainNoise.getTag()
             + "}";
     }
 
@@ -579,5 +579,35 @@ public class RotatingGlobeMap extends WorldMapGenerator {
     @Override
     public void setTerrain(NoiseWrapper terrain) {
         storedMap.setTerrain(terrain);
+    }
+
+    @Override
+    public INoise getTerrainNoise() {
+        return storedMap.getTerrainNoise();
+    }
+
+    @Override
+    public void setTerrainNoise(INoise terrainNoise) {
+        storedMap.setTerrainNoise(terrainNoise);
+    }
+
+    @Override
+    public INoise getMoistureNoise() {
+        return storedMap.getMoistureNoise();
+    }
+
+    @Override
+    public void setMoistureNoise(INoise moistureNoise) {
+        storedMap.setMoistureNoise(moistureNoise);
+    }
+
+    @Override
+    public INoise getHeatNoise() {
+        return storedMap.getHeatNoise();
+    }
+
+    @Override
+    public void setHeatNoise(INoise heatNoise) {
+        storedMap.setHeatNoise(heatNoise);
     }
 }

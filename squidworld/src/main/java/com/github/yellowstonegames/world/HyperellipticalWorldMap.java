@@ -200,9 +200,9 @@ public class HyperellipticalWorldMap extends WorldMapGenerator {
         this.climateRidged = new NoiseWrapper(noiseGenerator, random.nextLong(), otherFreq,
             NoiseWrapper.RIDGED_MULTI, (int) (0.5f + octaveMultiplier * 5f));
 
-        terrainCombined = new NoiseOffset(terrain, terrainRidged).randomizeScales(random, 0.5f);
-        heatCombined = new NoiseOffset(heat, climateRidged).randomizeScales(random, 0.375f);
-        moistureCombined = new NoiseOffset(heat, climateRidged).randomizeScales(random, 0.375f);
+        terrainNoise = new NoiseOffset(terrain, terrainRidged).randomizeScales(random, 0.5f);
+        heatNoise = new NoiseOffset(heat, climateRidged).randomizeScales(random, 0.375f);
+        moistureNoise = new NoiseOffset(heat, climateRidged).randomizeScales(random, 0.375f);
 
         this.alpha = Math.max(Float.MIN_NORMAL, alpha);
         this.kappa = kappa;
@@ -260,11 +260,11 @@ public class HyperellipticalWorldMap extends WorldMapGenerator {
                 NoiseWrapper.RIDGED_MULTI, (int) (0.5f + octaveMultiplier * 5f));
 
         DistinctRandom random = new DistinctRandom(terrainNoise.getSeed());
-        terrainCombined = new NoiseOffset(terrain, terrainRidged).randomizeScales(random, 0.5f);
+        this.terrainNoise = new NoiseOffset(terrain, terrainRidged).randomizeScales(random, 0.5f);
         random.setSeed(heatNoise.getSeed());
-        heatCombined = new NoiseOffset(heat, climateRidged).randomizeScales(random, 0.375f);
+        this.heatNoise = new NoiseOffset(heat, climateRidged).randomizeScales(random, 0.375f);
         random.setSeed(moistureNoise.getSeed());
-        moistureCombined = new NoiseOffset(heat, climateRidged).randomizeScales(random, 0.375f);
+        this.moistureNoise = new NoiseOffset(heat, climateRidged).randomizeScales(random, 0.375f);
 
         this.alpha = Math.max(Float.MIN_NORMAL, alpha);
         this.kappa = kappa;
@@ -286,9 +286,9 @@ public class HyperellipticalWorldMap extends WorldMapGenerator {
         heat = other.heat;
         moisture = other.moisture;
         climateRidged = other.climateRidged;
-        terrainCombined = other.terrainCombined;
-        heatCombined = other.heatCombined;
-        moistureCombined = other.moistureCombined;
+        terrainNoise = other.terrainNoise;
+        heatNoise = other.heatNoise;
+        moistureNoise = other.moistureNoise;
         minHeat0 = other.minHeat0;
         maxHeat0 = other.maxHeat0;
         minHeat1 = other.minHeat1;
@@ -349,9 +349,9 @@ public class HyperellipticalWorldMap extends WorldMapGenerator {
         ArrayTools.set(Base.BASE86.floatSplitExact2D(parts[i++], "\t", " "), moistureData);
         landData.decompressInto(parts[i++]);
         ArrayTools.set(Base.BASE86.intSplit2D(parts[i++], "\t", " "), heightCodeData);
-        terrainCombined = INoise.Serializer.deserialize(parts[i++]);
-        heatCombined = INoise.Serializer.deserialize(parts[i++]);
-        moistureCombined = INoise.Serializer.deserialize(parts[i++]);
+        terrainNoise = INoise.Serializer.deserialize(parts[i++]);
+        heatNoise = INoise.Serializer.deserialize(parts[i++]);
+        moistureNoise = INoise.Serializer.deserialize(parts[i++]);
 
         // Fields of this class:
         minHeat0 = Base.BASE86.readFloatExact(parts[i++]);
@@ -413,9 +413,9 @@ public class HyperellipticalWorldMap extends WorldMapGenerator {
         b.appendJoinedExact2D(sb, "\t", " ", moistureData).append('\n');
         sb.append(landData.toCompressedString()).append('\n');
         b.appendJoined2D(sb, "\t", " ", heightCodeData).append('\n');
-        sb.append(INoise.Serializer.serialize(terrainCombined)).append('\n');
-        sb.append(INoise.Serializer.serialize(heatCombined)).append('\n');
-        sb.append(INoise.Serializer.serialize(moistureCombined)).append('\n');
+        sb.append(INoise.Serializer.serialize(terrainNoise)).append('\n');
+        sb.append(INoise.Serializer.serialize(heatNoise)).append('\n');
+        sb.append(INoise.Serializer.serialize(moistureNoise)).append('\n');
 
         // fields of this class:
         b.appendUnsigned(sb, minHeat0).append('\n');
@@ -582,9 +582,9 @@ public class HyperellipticalWorldMap extends WorldMapGenerator {
                 xPositions[x][y] = pc;
                 yPositions[x][y] = ps;
                 zPositions[x][y] = qs;
-                heightData[x][y] = (h = terrainCombined.getNoiseWithSeed(pc, ps, qs, seedA) + landModifier - 1f);
-                heatData[x][y] = (p = heatCombined.getNoiseWithSeed(pc, ps, qs, seedB));
-                moistureData[x][y] = (temp = moistureCombined.getNoiseWithSeed(pc, ps, qs, seedC));
+                heightData[x][y] = (h = terrainNoise.getNoiseWithSeed(pc, ps, qs, seedA) + landModifier - 1f);
+                heatData[x][y] = (p = heatNoise.getNoiseWithSeed(pc, ps, qs, seedB));
+                moistureData[x][y] = (temp = moistureNoise.getNoiseWithSeed(pc, ps, qs, seedC));
                 if (fresh) {
                     minHeight = Math.min(minHeight, h);
                     maxHeight = Math.max(maxHeight, h);
@@ -694,9 +694,9 @@ public class HyperellipticalWorldMap extends WorldMapGenerator {
         if(!Arrays.deepEquals(moistureData, that.moistureData)) return false;
         if(!landData.equals(that.landData)) return false;
         if(!Arrays.deepEquals(heightCodeData, that.heightCodeData)) return false;
-        if(!terrainCombined      .equals(that.terrainCombined      )) return false;
-        if(!heatCombined         .equals(that.heatCombined         )) return false;
-        if(!moistureCombined     .equals(that.moistureCombined     )) return false;
+        if(!terrainNoise.equals(that.terrainNoise)) return false;
+        if(!heatNoise.equals(that.heatNoise)) return false;
+        if(!moistureNoise.equals(that.moistureNoise)) return false;
 
         // Fields of this class:
         if(Float.compare(minHeat0, that.minHeat0) != 0) return false;
@@ -727,7 +727,7 @@ public class HyperellipticalWorldMap extends WorldMapGenerator {
         return "HyperellipticalWorldMap { width: " + width + ", height: " + height
             + ", landModifier: " + landModifier + ", heatModifier: " + heatModifier
             + ", seedA: " + seedA + ", seedB: " + seedB
-            + ", zoom: " + zoom + ", terrainCombined tag: " + terrainCombined.getTag()
+            + ", zoom: " + zoom + ", terrainNoise tag: " + terrainNoise.getTag()
             + "}";
     }
 }

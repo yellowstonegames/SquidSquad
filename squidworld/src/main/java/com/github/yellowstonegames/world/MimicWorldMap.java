@@ -254,9 +254,9 @@ public class MimicWorldMap extends EllipticalWorldMap {
         b.appendJoinedExact2D(sb, "\t", " ", moistureData).append('\n');
         sb.append(landData.toCompressedString()).append('\n');
         b.appendJoined2D(sb, "\t", " ", heightCodeData).append('\n');
-        sb.append(INoise.Serializer.serialize(terrainCombined)).append('\n');
-        sb.append(INoise.Serializer.serialize(heatCombined)).append('\n');
-        sb.append(INoise.Serializer.serialize(moistureCombined)).append('\n');
+        sb.append(INoise.Serializer.serialize(terrainNoise)).append('\n');
+        sb.append(INoise.Serializer.serialize(heatNoise)).append('\n');
+        sb.append(INoise.Serializer.serialize(moistureNoise)).append('\n');
 
         // Fields of this class:
         b.appendUnsigned(sb, minHeat0).append('\n');
@@ -420,21 +420,21 @@ public class MimicWorldMap extends EllipticalWorldMap {
                 yPositions[x][y] = ps;
                 zPositions[x][y] = qs;
                 if (earth.contains(x, y)) {
-                    h = MathTools.swayTight(terrainCombined.getNoiseWithSeed(xPos, yPos, seedA)) * 0.85f;
+                    h = MathTools.swayTight(terrainNoise.getNoiseWithSeed(xPos, yPos, seedA)) * 0.85f;
                     if (coast.contains(x, y))
                         h += 0.05f;
                     else
                         h += 0.15f;
                 } else {
-                    h = MathTools.swayTight(terrainCombined.getNoiseWithSeed(xPos, yPos, seedA)) * -0.9f;
+                    h = MathTools.swayTight(terrainNoise.getNoiseWithSeed(xPos, yPos, seedA)) * -0.9f;
                     if (shallow.contains(x, y))
                         h = (h - 0.08f) * 0.375f;
                     else
                         h = (h - 0.125f) * 0.75f;
                 }
                 heightData[x][y] = h;
-                heatData[x][y] = (p = heatCombined.getNoiseWithSeed(xPos, yPos, seedB));
-                moistureData[x][y] = (temp = moistureCombined.getNoiseWithSeed(xPos, yPos, seedC));
+                heatData[x][y] = (p = heatNoise.getNoiseWithSeed(xPos, yPos, seedB));
+                moistureData[x][y] = (temp = moistureNoise.getNoiseWithSeed(xPos, yPos, seedC));
                 if (fresh) {
                     minHeight = Math.min(minHeight, h);
                     maxHeight = Math.max(maxHeight, h);
@@ -544,9 +544,9 @@ public class MimicWorldMap extends EllipticalWorldMap {
         if(!Arrays.deepEquals(moistureData, that.moistureData)) return false;
         if(!landData.equals(that.landData)) return false;
         if(!Arrays.deepEquals(heightCodeData, that.heightCodeData)) return false;
-        if(!terrainCombined      .equals(that.terrainCombined      )) return false;
-        if(!heatCombined         .equals(that.heatCombined         )) return false;
-        if(!moistureCombined     .equals(that.moistureCombined     )) return false;
+        if(!terrainNoise.equals(that.terrainNoise)) return false;
+        if(!heatNoise.equals(that.heatNoise)) return false;
+        if(!moistureNoise.equals(that.moistureNoise)) return false;
 
         // Fields of this class:
         if(Float.compare(minHeat0, that.minHeat0) != 0) return false;
@@ -577,7 +577,7 @@ public class MimicWorldMap extends EllipticalWorldMap {
         return "MimicWorldMap { width: " + width + ", height: " + height
             + ", landModifier: " + landModifier + ", heatModifier: " + heatModifier
             + ", seedA: " + seedA + ", seedB: " + seedB
-            + ", zoom: " + zoom + ", terrainCombined tag: " + terrainCombined.getTag()
+            + ", zoom: " + zoom + ", terrainNoise tag: " + terrainNoise.getTag()
             + "}";
     }
 }

@@ -163,9 +163,9 @@ public class LocalMap extends WorldMapGenerator {
         this.climateRidged = new NoiseWrapper(noiseGenerator, random.nextLong(), otherFreq,
             NoiseWrapper.RIDGED_MULTI, (int) (0.5f + octaveMultiplier * 5f));
 
-        terrainCombined = new NoiseOffset(terrain, terrainRidged).randomizeScales(random, 0.5f);
-        heatCombined = new NoiseOffset(heat, climateRidged).randomizeScales(random, 0.375f);
-        moistureCombined = new NoiseOffset(heat, climateRidged).randomizeScales(random, 0.375f);
+        terrainNoise = new NoiseOffset(terrain, terrainRidged).randomizeScales(random, 0.5f);
+        heatNoise = new NoiseOffset(heat, climateRidged).randomizeScales(random, 0.375f);
+        moistureNoise = new NoiseOffset(heat, climateRidged).randomizeScales(random, 0.375f);
     }
 
     /**
@@ -181,9 +181,9 @@ public class LocalMap extends WorldMapGenerator {
         heat = other.heat;
         moisture = other.moisture;
         climateRidged = other.climateRidged;
-        terrainCombined = other.terrainCombined;
-        heatCombined = other.heatCombined;
-        moistureCombined = other.moistureCombined;
+        terrainNoise = other.terrainNoise;
+        heatNoise = other.heatNoise;
+        moistureNoise = other.moistureNoise;
         minHeat0 = other.minHeat0;
         maxHeat0 = other.maxHeat0;
         minHeat1 = other.minHeat1;
@@ -239,9 +239,9 @@ public class LocalMap extends WorldMapGenerator {
         ArrayTools.set(Base.BASE86.floatSplitExact2D(parts[i++], "\t", " "), moistureData);
         landData.decompressInto(parts[i++]);
         ArrayTools.set(Base.BASE86.intSplit2D(parts[i++], "\t", " "), heightCodeData);
-        terrainCombined = INoise.Serializer.deserialize(parts[i++]);
-        heatCombined = INoise.Serializer.deserialize(parts[i++]);
-        moistureCombined = INoise.Serializer.deserialize(parts[i++]);
+        terrainNoise = INoise.Serializer.deserialize(parts[i++]);
+        heatNoise = INoise.Serializer.deserialize(parts[i++]);
+        moistureNoise = INoise.Serializer.deserialize(parts[i++]);
 
         // Fields of this class:
         minHeat0 = Base.BASE86.readFloatExact(parts[i++]);
@@ -298,9 +298,9 @@ public class LocalMap extends WorldMapGenerator {
         b.appendJoinedExact2D(sb, "\t", " ", moistureData).append('\n');
         sb.append(landData.toCompressedString()).append('\n');
         b.appendJoined2D(sb, "\t", " ", heightCodeData).append('\n');
-        sb.append(INoise.Serializer.serialize(terrainCombined)).append('\n');
-        sb.append(INoise.Serializer.serialize(heatCombined)).append('\n');
-        sb.append(INoise.Serializer.serialize(moistureCombined)).append('\n');
+        sb.append(INoise.Serializer.serialize(terrainNoise)).append('\n');
+        sb.append(INoise.Serializer.serialize(heatNoise)).append('\n');
+        sb.append(INoise.Serializer.serialize(moistureNoise)).append('\n');
 
         // Fields of this class:
         b.appendUnsigned(sb, minHeat0).append('\n');
@@ -380,9 +380,9 @@ public class LocalMap extends WorldMapGenerator {
                 xPositions[x][y] = xPos;
                 yPositions[x][y] = yPos;
                 zPositions[x][y] = 0f;
-                heightData[x][y] = (h = terrainCombined.getNoiseWithSeed(xPos, yPos, seedA) + landModifier - 1f);
-                heatData[x][y] = (p = heatCombined.getNoiseWithSeed(xPos, yPos, seedB));
-                moistureData[x][y] = (temp = moistureCombined.getNoiseWithSeed(xPos, yPos, seedC));
+                heightData[x][y] = (h = terrainNoise.getNoiseWithSeed(xPos, yPos, seedA) + landModifier - 1f);
+                heatData[x][y] = (p = heatNoise.getNoiseWithSeed(xPos, yPos, seedB));
+                moistureData[x][y] = (temp = moistureNoise.getNoiseWithSeed(xPos, yPos, seedC));
 
                 if (fresh) {
                     minHeight = Math.min(minHeight, h);
@@ -505,9 +505,9 @@ public class LocalMap extends WorldMapGenerator {
         if(!Arrays.deepEquals(moistureData, that.moistureData)) return false;
         if(!landData.equals(that.landData)) return false;
         if(!Arrays.deepEquals(heightCodeData, that.heightCodeData)) return false;
-        if(!terrainCombined      .equals(that.terrainCombined      )) return false;
-        if(!heatCombined         .equals(that.heatCombined         )) return false;
-        if(!moistureCombined     .equals(that.moistureCombined     )) return false;
+        if(!terrainNoise.equals(that.terrainNoise)) return false;
+        if(!heatNoise.equals(that.heatNoise)) return false;
+        if(!moistureNoise.equals(that.moistureNoise)) return false;
 
         // Fields of this class:
         if(Float.compare(minHeat0, that.minHeat0) != 0) return false;
@@ -533,7 +533,7 @@ public class LocalMap extends WorldMapGenerator {
         return "LocalMap { width: " + width + ", height: " + height
             + ", landModifier: " + landModifier + ", heatModifier: " + heatModifier
             + ", seedA: " + seedA + ", seedB: " + seedB
-            + ", zoom: " + zoom + ", terrainCombined tag: " + terrainCombined.getTag()
+            + ", zoom: " + zoom + ", terrainNoise tag: " + terrainNoise.getTag()
             + "}";
     }
 }

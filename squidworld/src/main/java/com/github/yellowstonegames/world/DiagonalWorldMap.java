@@ -112,9 +112,9 @@ public class DiagonalWorldMap extends WorldMapGenerator {
                 NoiseWrapper.FBM, (int) (0.5f + octaveMultiplier * 2));
         climateRidged = new NoiseWrapper(noiseGenerator, random.nextLong(), otherFreq,
                 NoiseWrapper.RIDGED_MULTI, (int) (0.5f + octaveMultiplier * 5));
-        terrainCombined = new NoiseOffset(terrain, terrainRidged).randomizeScales(random, 0.5f);
-        heatCombined = new NoiseOffset(heat, climateRidged).randomizeScales(random, 0.375f);
-        moistureCombined = new NoiseOffset(heat, climateRidged).randomizeScales(random, 0.375f);
+        terrainNoise = new NoiseOffset(terrain, terrainRidged).randomizeScales(random, 0.5f);
+        heatNoise = new NoiseOffset(heat, climateRidged).randomizeScales(random, 0.375f);
+        moistureNoise = new NoiseOffset(heat, climateRidged).randomizeScales(random, 0.375f);
         int diag = height << 1;
         this.buffer = new float[diag << 2];
         this.epsilon = ProjectionTools.simpsonIntegrateHyperellipse(0f, 1f, 0.25f / diag, kappa);
@@ -134,9 +134,9 @@ public class DiagonalWorldMap extends WorldMapGenerator {
         heat = other.heat;
         moisture = other.moisture;
         climateRidged = other.climateRidged;
-        terrainCombined = other.terrainCombined;
-        heatCombined = other.heatCombined;
-        moistureCombined = other.moistureCombined;
+        terrainNoise = other.terrainNoise;
+        heatNoise = other.heatNoise;
+        moistureNoise = other.moistureNoise;
         minHeat0 = other.minHeat0;
         maxHeat0 = other.maxHeat0;
         minHeat1 = other.minHeat1;
@@ -193,9 +193,9 @@ public class DiagonalWorldMap extends WorldMapGenerator {
         ArrayTools.set(Base.BASE86.floatSplitExact2D(parts[i++], "\t", " "), moistureData);
         landData.decompressInto(parts[i++]);
         ArrayTools.set(Base.BASE86.intSplit2D(parts[i++], "\t", " "), heightCodeData);
-        terrainCombined = INoise.Serializer.deserialize(parts[i++]);
-        heatCombined = INoise.Serializer.deserialize(parts[i++]);
-        moistureCombined = INoise.Serializer.deserialize(parts[i++]);
+        terrainNoise = INoise.Serializer.deserialize(parts[i++]);
+        heatNoise = INoise.Serializer.deserialize(parts[i++]);
+        moistureNoise = INoise.Serializer.deserialize(parts[i++]);
 
         // Fields of this class:
         minHeat0 = Base.BASE86.readFloatExact(parts[i++]);
@@ -254,9 +254,9 @@ public class DiagonalWorldMap extends WorldMapGenerator {
         b.appendJoinedExact2D(sb, "\t", " ", moistureData).append('\n');
         sb.append(landData.toCompressedString()).append('\n');
         b.appendJoined2D(sb, "\t", " ", heightCodeData).append('\n');
-        sb.append(INoise.Serializer.serialize(terrainCombined)).append('\n');
-        sb.append(INoise.Serializer.serialize(heatCombined)).append('\n');
-        sb.append(INoise.Serializer.serialize(moistureCombined)).append('\n');
+        sb.append(INoise.Serializer.serialize(terrainNoise)).append('\n');
+        sb.append(INoise.Serializer.serialize(heatNoise)).append('\n');
+        sb.append(INoise.Serializer.serialize(moistureNoise)).append('\n');
 
         // fields of this class:
         b.appendUnsigned(sb, minHeat0).append('\n');
@@ -408,14 +408,14 @@ public class DiagonalWorldMap extends WorldMapGenerator {
                     xPositions[ax][ay] = pc;
                     yPositions[ax][ay] = ps;
                     zPositions[ax][ay] = qs;
-                    heightData[ax][ay] = (terrainCombined.getNoiseWithSeed(pc, ps, qs, seedA) + landModifier - 1f);
-                    heatData[ax][ay] = (heatCombined.getNoiseWithSeed(pc, ps, qs, seedB));
-                    moistureData[ax][ay] = (moistureCombined.getNoiseWithSeed(pc, ps, qs, seedC));
+                    heightData[ax][ay] = (terrainNoise.getNoiseWithSeed(pc, ps, qs, seedA) + landModifier - 1f);
+                    heatData[ax][ay] = (heatNoise.getNoiseWithSeed(pc, ps, qs, seedB));
+                    moistureData[ax][ay] = (moistureNoise.getNoiseWithSeed(pc, ps, qs, seedC));
                 } else {
-                    heightData[ax][ay] = (h = (heightData[ax][ay] + terrainCombined.getNoiseWithSeed(
+                    heightData[ax][ay] = (h = (heightData[ax][ay] + terrainNoise.getNoiseWithSeed(
                         pc, ps, qs, seedA) + landModifier - 1f) * 0.5f);
-                    heatData[ax][ay] = (p = (heatData[ax][ay] + heatCombined.getNoiseWithSeed(pc, ps, qs, seedB)) * 0.5f);
-                    moistureData[ax][ay] = (temp = (moistureData[ax][ay] + moistureCombined.getNoiseWithSeed(pc, ps, qs, seedC)) * 0.5f);
+                    heatData[ax][ay] = (p = (heatData[ax][ay] + heatNoise.getNoiseWithSeed(pc, ps, qs, seedB)) * 0.5f);
+                    moistureData[ax][ay] = (temp = (moistureData[ax][ay] + moistureNoise.getNoiseWithSeed(pc, ps, qs, seedC)) * 0.5f);
                     ax++;
                     ay--;
                     if (fresh) {
@@ -540,9 +540,9 @@ public class DiagonalWorldMap extends WorldMapGenerator {
         if(!Arrays.deepEquals(moistureData, that.moistureData)) return false;
         if(!landData.equals(that.landData)) return false;
         if(!Arrays.deepEquals(heightCodeData, that.heightCodeData)) return false;
-        if(!terrainCombined      .equals(that.terrainCombined      )) return false;
-        if(!heatCombined         .equals(that.heatCombined         )) return false;
-        if(!moistureCombined     .equals(that.moistureCombined     )) return false;
+        if(!terrainNoise.equals(that.terrainNoise)) return false;
+        if(!heatNoise.equals(that.heatNoise)) return false;
+        if(!moistureNoise.equals(that.moistureNoise)) return false;
 
         // Fields of this class:
         if(Float.compare(minHeat0, that.minHeat0) != 0) return false;
@@ -568,7 +568,7 @@ public class DiagonalWorldMap extends WorldMapGenerator {
         return "DiagonalWorldMap { width: " + width + ", height: " + height
             + ", landModifier: " + landModifier + ", heatModifier: " + heatModifier
             + ", seedA: " + seedA + ", seedB: " + seedB
-            + ", zoom: " + zoom + ", terrainCombined tag: " + terrainCombined.getTag()
+            + ", zoom: " + zoom + ", terrainNoise tag: " + terrainNoise.getTag()
             + "}";
     }
 }
