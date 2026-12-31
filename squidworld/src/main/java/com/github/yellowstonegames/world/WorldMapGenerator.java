@@ -21,10 +21,7 @@ import com.github.tommyettinger.ds.IntList;
 import com.github.tommyettinger.digital.ArrayTools;
 import com.github.tommyettinger.digital.TrigTools;
 import com.github.tommyettinger.random.FlowRandom;
-import com.github.yellowstonegames.grid.Coord;
-import com.github.yellowstonegames.grid.Noise;
-import com.github.yellowstonegames.grid.NoiseWrapper;
-import com.github.yellowstonegames.grid.Region;
+import com.github.yellowstonegames.grid.*;
 
 /**
  * Can be used to generate world maps with a wide variety of data, starting with height, temperature and moisture.
@@ -64,7 +61,17 @@ public abstract class WorldMapGenerator {
     public final float[][] heightData, heatData, moistureData;
     public final Region landData;
     public final int[][] heightCodeData;
+    /**
+     * Typically near 1.0f, with higher values producing larger landmasses and less ocean space.
+     * If this is negative, it will be randomized when {@link #regenerate(int, int, int, int, float, float, long, long)}
+     * is called.
+     */
     public float landModifier = -1f;
+    /**
+     * Typically near 1.0f, with higher values producing more deserts and smaller polar ice caps.
+     * If this is negative, it will be randomized when {@link #regenerate(int, int, int, int, float, float, long, long)}
+     * is called.
+     */
     public float heatModifier = 1f;
     public float minHeight = Float.POSITIVE_INFINITY;
     public float maxHeight = Float.NEGATIVE_INFINITY;
@@ -77,6 +84,52 @@ public abstract class WorldMapGenerator {
     public int zoom, startX, startY, usedWidth, usedHeight;
     protected IntList startCacheX = new IntList(8), startCacheY = new IntList(8);
     protected int zoomStartX, zoomStartY;
+
+    /**
+     * Used as the base noise for terrain.
+     * Normally, this is a NoiseWrapper that uses many more octaves than usual and
+     * {@link NoiseWrapper#FBM} mode.
+     */
+    public NoiseWrapper terrain;
+    /**
+     * Used to offset terrain noise.
+     * Normally, this is a NoiseWrapper that uses some more octaves than usual and
+     * {@link NoiseWrapper#RIDGED_MULTI} mode.
+     */
+    public NoiseWrapper terrainRidged;
+    /**
+     * Used as the base noise for regional average heat/temperature.
+     * Normally, this is a NoiseWrapper that uses some more octaves than usual and
+     * {@link NoiseWrapper#FBM} mode.
+     */
+    public NoiseWrapper heat;
+    /**
+     * Used as the base noise for regional average moisture/precipitation.
+     * Normally, this is a NoiseWrapper that uses fewer octaves than usual and
+     * {@link NoiseWrapper#FBM} mode.
+     */
+    public NoiseWrapper moisture;
+    /**
+     * Used to offset regional heat and moisture maps.
+     * Normally, this is a NoiseWrapper that uses some more octaves than usual and
+     * {@link NoiseWrapper#RIDGED_MULTI} mode.
+     */
+    public NoiseWrapper climateRidged;
+    /**
+     * Typically a {@link NoiseOffset} that uses {@link #terrain} and {@link #terrainRidged} with scale 0.5f, but
+     * this can be changed to any other INoise.
+     */
+    public INoise terrainCombined;
+    /**
+     * Typically a {@link NoiseOffset} that uses {@link #heat} and {@link #climateRidged} with scale 0.375f, but
+     * this can be changed to any other INoise.
+     */
+    public INoise heatCombined;
+    /**
+     * Typically a {@link NoiseOffset} that uses {@link #moisture} and {@link #climateRidged} with scale 0.375f, but
+     * this can be changed to any other INoise.
+     */
+    public INoise moistureCombined;
 
     /**
      * A Noise that has a higher frequency than that class defaults to, which is useful for maps here. With the
@@ -463,15 +516,165 @@ public abstract class WorldMapGenerator {
         throw new UnsupportedOperationException("stringSerialize() is not implemented.");
     }
 
-    public abstract NoiseWrapper getTerrainRidged();
-    public abstract NoiseWrapper getHeat();
-    public abstract NoiseWrapper getMoisture();
-    public abstract NoiseWrapper getClimateRidged();
-    public abstract NoiseWrapper getTerrain();
+    /**
+     * Gets the base noise for terrain, as a NoiseWrapper.
+     * Normally, this is a NoiseWrapper that uses many more octaves than usual and
+     * {@link NoiseWrapper#FBM} mode.
+     * If {@link #terrainCombined} hasn't changed, this NoiseWrapper will be its {@link NoiseOffset#getNoiseA()}.
+     *
+     * @return the base noise for terrain
+     */
+    public NoiseWrapper getTerrain() {
+        return terrain;
+    }
 
-    public abstract void setTerrainRidged(NoiseWrapper noise);
-    public abstract void setHeat(NoiseWrapper noise);
-    public abstract void setMoisture(NoiseWrapper noise);
-    public abstract void setClimateRidged(NoiseWrapper noise);
-    public abstract void setTerrain(NoiseWrapper noise);
+    /**
+     * Gets the offset noise for terrain, as a NoiseWrapper.
+     * Normally, this is a NoiseWrapper that uses some more octaves than usual and
+     * {@link NoiseWrapper#RIDGED_MULTI} mode.
+     * If {@link #terrainCombined} hasn't changed, this NoiseWrapper will be its {@link NoiseOffset#getNoiseB()}.
+     *
+     * @return the offset noise for terrain
+     */
+    public NoiseWrapper getTerrainRidged() {
+        return terrainRidged;
+    }
+
+    /**
+     * Gets the base noise for regional average heat/temperature, as a NoiseWrapper.
+     * Normally, this is a NoiseWrapper that uses some more octaves than usual and
+     * {@link NoiseWrapper#FBM} mode.
+     * If {@link #heatCombined} hasn't changed, this NoiseWrapper will be its {@link NoiseOffset#getNoiseA()}.
+     *
+     * @return the base noise for heat
+     */
+    public NoiseWrapper getHeat() {
+        return heat;
+    }
+
+    /**
+     * Gets the base noise for regional average moisture/precipitation, as a NoiseWrapper.
+     * Normally, this is a NoiseWrapper that uses fewer octaves than usual and
+     * {@link NoiseWrapper#FBM} mode.
+     * If {@link #moistureCombined} hasn't changed, this NoiseWrapper will be its {@link NoiseOffset#getNoiseA()}.
+     *
+     * @return the base noise for moisture
+     */
+    public NoiseWrapper getMoisture() {
+        return moisture;
+    }
+
+    /**
+     * Gets the offset noise for regional heat and moisture maps, as a NoiseWrapper.
+     * Normally, this is a NoiseWrapper that uses some more octaves than usual and
+     * {@link NoiseWrapper#RIDGED_MULTI} mode.
+     * If {@link #heatCombined} hasn't changed, this NoiseWrapper will be its {@link NoiseOffset#getNoiseB()}.
+     * If {@link #moistureCombined} hasn't changed, this NoiseWrapper will be its {@link NoiseOffset#getNoiseB()}.
+     *
+     * @return the offset noise for heat and moisture
+     */
+    public NoiseWrapper getClimateRidged() {
+        return climateRidged;
+    }
+
+
+    /**
+     * Sets the base noise for terrain, as a NoiseWrapper.
+     * Normally, this is a NoiseWrapper that uses many more octaves than usual and
+     * {@link NoiseWrapper#FBM} mode.
+     * If {@link #terrainCombined} hasn't changed, this NoiseWrapper will be its {@link NoiseOffset#getNoiseA()}.
+     * This normally changes the reference used for terrain, but if {@link #terrainCombined} is still a
+     * NoiseOffset, setting the terrain will set its noiseA as well.
+     *
+     * @param terrain the non-null base noise for terrain
+     */
+    public void setTerrain(NoiseWrapper terrain) {
+        if(terrain != null && this.terrain != terrain) {
+            this.terrain = terrain;
+            if(terrainCombined instanceof NoiseOffset){
+                ((NoiseOffset)terrainCombined).setNoiseA(this.terrain);
+            }
+        }
+    }
+
+    /**
+     * Sets the offset noise for terrain, as a NoiseWrapper.
+     * Normally, this is a NoiseWrapper that uses some more octaves than usual and
+     * {@link NoiseWrapper#RIDGED_MULTI} mode.
+     * If {@link #terrainCombined} hasn't changed, this NoiseWrapper will be its {@link NoiseOffset#getNoiseB()}.
+     * This normally changes the reference used for terrainRidged, but if {@link #terrainCombined} is still a
+     * NoiseOffset, setting the terrainRidged will set its noiseB as well.
+     *
+     * @param terrainRidged the non-null offset noise for terrain
+     */
+    public void setTerrainRidged(NoiseWrapper terrainRidged) {
+        if(terrainRidged != null && this.terrainRidged != terrainRidged) {
+            this.terrainRidged = terrainRidged;
+            if(terrainCombined instanceof NoiseOffset){
+                ((NoiseOffset)terrainCombined).setNoiseB(this.terrainRidged);
+            }
+        }
+    }
+
+    /**
+     * Sets the base noise for regional average heat/temperature, as a NoiseWrapper.
+     * Normally, this is a NoiseWrapper that uses some more octaves than usual and
+     * {@link NoiseWrapper#FBM} mode.
+     * If {@link #heatCombined} hasn't changed, this NoiseWrapper will be its {@link NoiseOffset#getNoiseA()}.
+     * This normally changes the reference used for heat, but if {@link #heatCombined} is still a
+     * NoiseOffset, setting the heat will set its noiseA as well.
+     *
+     * @param heat the non-null base noise for heat
+     */
+    public void setHeat(NoiseWrapper heat) {
+        if(heat != null && this.heat != heat) {
+            this.heat = heat;
+            if(heatCombined instanceof NoiseOffset){
+                ((NoiseOffset)heatCombined).setNoiseA(this.heat);
+            }
+        }
+    }
+
+    /**
+     * Sets the base noise for regional average moisture/precipitation, as a NoiseWrapper.
+     * Normally, this is a NoiseWrapper that uses fewer octaves than usual and
+     * {@link NoiseWrapper#FBM} mode.
+     * If {@link #moistureCombined} hasn't changed, this NoiseWrapper will be its {@link NoiseOffset#getNoiseA()}.
+     * This normally changes the reference used for moisture, but if {@link #moistureCombined} is still a
+     * NoiseOffset, setting the moisture will set its noiseA as well.
+     *
+     * @param moisture the non-null base noise for moisture
+     */
+    public void setMoisture(NoiseWrapper moisture) {
+        if(moisture != null && this.moisture != moisture) {
+            this.moisture = moisture;
+            if(moistureCombined instanceof NoiseOffset){
+                ((NoiseOffset)moistureCombined).setNoiseA(this.moisture);
+            }
+        }
+    }
+
+    /**
+     * Sets the offset noise for regional heat and moisture maps, as a NoiseWrapper.
+     * Normally, this is a NoiseWrapper that uses some more octaves than usual and
+     * {@link NoiseWrapper#RIDGED_MULTI} mode.
+     * If {@link #heatCombined} hasn't changed, this NoiseWrapper will be its {@link NoiseOffset#getNoiseB()}.
+     * If {@link #moistureCombined} hasn't changed, this NoiseWrapper will be its {@link NoiseOffset#getNoiseB()}.
+     * This normally changes the reference used for climateRidged, but:
+     * If {@link #heatCombined} is still a NoiseOffset, setting the climateRidged will set its noiseB as well, and:
+     * If {@link #moistureCombined} is still a NoiseOffset, setting the climateRidged will set its noiseB as well.
+     *
+     * @param climateRidged the non-null offset noise for heat and moisture
+     */
+    public void setClimateRidged(NoiseWrapper climateRidged) {
+        if(climateRidged != null && this.climateRidged != climateRidged) {
+            this.climateRidged = climateRidged;
+            if(heatCombined instanceof NoiseOffset){
+                ((NoiseOffset)heatCombined).setNoiseB(this.climateRidged);
+            }
+            if(moistureCombined instanceof NoiseOffset){
+                ((NoiseOffset)moistureCombined).setNoiseB(this.climateRidged);
+            }
+        }
+    }
 }

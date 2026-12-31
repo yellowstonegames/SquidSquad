@@ -434,7 +434,7 @@ public class RotatingGlobeMap extends WorldMapGenerator {
 
     protected void regenerate(int startX, int startY, int usedWidth, int usedHeight,
                               float landMod, float heatMod, long stateA, long stateB) {
-        if (cacheA != stateA || cacheB != stateB)// || landMod != storedMap.landModifier || coolMod != storedMap.coolingModifier)
+        if (cacheA != stateA || cacheB != stateB)
         {
             storedMap.regenerate(0, 0, width << 1, height, landMod, heatMod, stateA, stateB);
 
@@ -525,10 +525,10 @@ public class RotatingGlobeMap extends WorldMapGenerator {
     @Override
     public String toString() {
         return "RotatingGlobeMap { width: " + width + ", height: " + height
-                + ", landModifier: " + landModifier + ", heatModifier: " + heatModifier
-                + ", seedA: " + seedA + ", seedB: " + seedB
-                + ", zoom: " + zoom + ", noise tag: " + storedMap.terrain.getTag()
-                + "}";
+            + ", landModifier: " + storedMap.landModifier + ", heatModifier: " + storedMap.heatModifier
+            + ", seedA: " + seedA + ", seedB: " + seedB
+            + ", zoom: " + zoom + ", terrainCombined tag: " + storedMap.terrainCombined.getTag()
+            + "}";
     }
 
     @Override

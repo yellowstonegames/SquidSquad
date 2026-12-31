@@ -586,9 +586,9 @@ public class MimicWorldMap extends EllipticalWorldMap {
     @Override
     public String toString() {
         return "MimicWorldMap { width: " + width + ", height: " + height
-                + ", landModifier: " + landModifier + ", heatModifier: " + heatModifier
-                + ", seedA: " + seedA + ", seedB: " + seedB
-                + ", zoom: " + zoom + ", noise tag: " + terrain.getTag()
-                + "}";
+            + ", landModifier: " + landModifier + ", heatModifier: " + heatModifier
+            + ", seedA: " + seedA + ", seedB: " + seedB
+            + ", zoom: " + zoom + ", terrainCombined tag: " + terrainCombined.getTag()
+            + "}";
     }
 }

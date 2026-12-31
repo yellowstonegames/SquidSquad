@@ -527,9 +527,9 @@ public class MimicLocalMap extends LocalMap {
     @Override
     public String toString() {
         return "MimicLocalMap { width: " + width + ", height: " + height
-                + ", landModifier: " + landModifier + ", heatModifier: " + heatModifier
-                + ", seedA: " + seedA + ", seedB: " + seedB
-                + ", zoom: " + zoom + ", noise tag: " + terrain.getTag()
-                + "}";
+            + ", landModifier: " + landModifier + ", heatModifier: " + heatModifier
+            + ", seedA: " + seedA + ", seedB: " + seedB
+            + ", zoom: " + zoom + ", terrainCombined tag: " + terrainCombined.getTag()
+            + "}";
     }
 }

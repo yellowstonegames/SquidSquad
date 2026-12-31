@@ -35,59 +35,10 @@ import java.util.Arrays;
  * <a href="http://yellowstonegames.github.io/SquidLib/DetailedWorldMapDemo.png" >Example map</a>.
  */
 public class TilingWorldMap extends WorldMapGenerator {
-
     protected static final float terrainFreq = 0.95f, terrainLayeredFreq = 2.6f, heatFreq = 2.1f, moistureFreq = 2.125f, otherFreq = 3.375f;
-//    protected static final float terrainFreq = 2.1f, terrainLayeredFreq = 0.9f, heatFreq = 1.9f, moistureFreq = 2.1f, otherFreq = 4.6f;
     protected float minHeat0 = Float.POSITIVE_INFINITY, maxHeat0 = Float.NEGATIVE_INFINITY,
             minHeat1 = Float.POSITIVE_INFINITY, maxHeat1 = Float.NEGATIVE_INFINITY,
             minWet0 = Float.POSITIVE_INFINITY, maxWet0 = Float.NEGATIVE_INFINITY;
-
-
-    /**
-     * Used as the base noise for terrain.
-     * Normally, this is a NoiseWrapper that uses many more octaves than usual and
-     * {@link NoiseWrapper#FBM} mode.
-     */
-    public NoiseWrapper terrain;
-    /**
-     * Used to offset terrain noise.
-     * Normally, this is a NoiseWrapper that uses some more octaves than usual and
-     * {@link NoiseWrapper#RIDGED_MULTI} mode.
-     */
-    public NoiseWrapper terrainRidged;
-    /**
-     * Used as the base noise for regional average heat/temperature.
-     * Normally, this is a NoiseWrapper that uses some more octaves than usual and
-     * {@link NoiseWrapper#FBM} mode.
-     */
-    public NoiseWrapper heat;
-    /**
-     * Used as the base noise for regional average moisture/precipitation.
-     * Normally, this is a NoiseWrapper that uses fewer octaves than usual and
-     * {@link NoiseWrapper#FBM} mode.
-     */
-    public NoiseWrapper moisture;
-    /**
-     * Used to offset regional heat and moisture maps.
-     * Normally, this is a NoiseWrapper that uses some more octaves than usual and
-     * {@link NoiseWrapper#RIDGED_MULTI} mode.
-     */
-    public NoiseWrapper climateRidged;
-    /**
-     * Typically a {@link NoiseOffset} that uses {@link #terrain} and {@link #terrainRidged} with scale 0.5f, but
-     * this can be changed to any other INoise.
-     */
-    public INoise terrainCombined;
-    /**
-     * Typically a {@link NoiseOffset} that uses {@link #heat} and {@link #climateRidged} with scale 0.375f, but
-     * this can be changed to any other INoise.
-     */
-    public INoise heatCombined;
-    /**
-     * Typically a {@link NoiseOffset} that uses {@link #moisture} and {@link #climateRidged} with scale 0.375f, but
-     * this can be changed to any other INoise.
-     */
-    public INoise moistureCombined;
 
     /**
      * Constructs a concrete WorldMapGenerator for a map that can be used as a tiling, wrapping east-to-west as well
@@ -517,10 +468,10 @@ public class TilingWorldMap extends WorldMapGenerator {
 
         // Fields of this class:
         if(!terrainRidged.equals(that.terrainRidged)) return false;
-        if(!terrain .equals(that.terrain )) return false;
+        if(!terrain      .equals(that.terrain      )) return false;
         if(!heat         .equals(that.heat         )) return false;
         if(!moisture     .equals(that.moisture     )) return false;
-        if(!climateRidged  .equals(that.climateRidged  )) return false;
+        if(!climateRidged.equals(that.climateRidged)) return false;
         if(Float.compare(minHeat0, that.minHeat0) != 0) return false;
         if(Float.compare(maxHeat0, that.maxHeat0) != 0) return false;
         if(Float.compare(minHeat1, that.minHeat1) != 0) return false;
@@ -539,59 +490,9 @@ public class TilingWorldMap extends WorldMapGenerator {
     @Override
     public String toString() {
         return "TilingWorldMap { width: " + width + ", height: " + height
-                + ", landModifier: " + landModifier + ", heatModifier: " + heatModifier
-                + ", seedA: " + seedA + ", seedB: " + seedB
-                + ", zoom: " + zoom + ", noise tag: " + terrain.getTag()
-                + "}";
-    }
-
-    @Override
-    public NoiseWrapper getTerrainRidged() {
-        return terrainRidged;
-    }
-
-    @Override
-    public NoiseWrapper getHeat() {
-        return heat;
-    }
-
-    @Override
-    public NoiseWrapper getMoisture() {
-        return moisture;
-    }
-
-    @Override
-    public NoiseWrapper getClimateRidged() {
-        return climateRidged;
-    }
-
-    @Override
-    public NoiseWrapper getTerrain() {
-        return terrain;
-    }
-
-    @Override
-    public void setTerrainRidged(NoiseWrapper terrainRidged) {
-        this.terrainRidged = terrainRidged;
-    }
-
-    @Override
-    public void setHeat(NoiseWrapper heat) {
-        this.heat = heat;
-    }
-
-    @Override
-    public void setMoisture(NoiseWrapper moisture) {
-        this.moisture = moisture;
-    }
-
-    @Override
-    public void setClimateRidged(NoiseWrapper climateRidged) {
-        this.climateRidged = climateRidged;
-    }
-
-    @Override
-    public void setTerrain(NoiseWrapper terrain) {
-        this.terrain = terrain;
+            + ", landModifier: " + landModifier + ", heatModifier: " + heatModifier
+            + ", seedA: " + seedA + ", seedB: " + seedB
+            + ", zoom: " + zoom + ", terrainCombined tag: " + terrainCombined.getTag()
+            + "}";
     }
 }
