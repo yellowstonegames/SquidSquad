@@ -17,7 +17,6 @@
 package com.github.yellowstonegames.world;
 
 import com.github.tommyettinger.digital.*;
-import com.github.tommyettinger.random.DistinctRandom;
 import com.github.tommyettinger.random.FlowRandom;
 import com.github.yellowstonegames.grid.*;
 
@@ -101,20 +100,19 @@ public class DiagonalWorldMap extends WorldMapGenerator {
         yPositions = new float[width][height];
         zPositions = new float[width][height];
 
-        DistinctRandom random = new DistinctRandom(noiseGenerator.getSeed());
-        terrainRidged = new NoiseWrapper(noiseGenerator, random.nextLong(), terrainFreq,
+        terrainRidged = new NoiseWrapper(noiseGenerator, rng.nextLong(), terrainFreq,
                 NoiseWrapper.RIDGED_MULTI, (int) (0.5f + octaveMultiplier * 8));
-        terrain = new NoiseWrapper(noiseGenerator, random.nextLong(), terrainLayeredFreq,
+        terrain = new NoiseWrapper(noiseGenerator, rng.nextLong(), terrainLayeredFreq,
                 NoiseWrapper.FBM, (int) (0.5f + octaveMultiplier * 3));
-        heat = new NoiseWrapper(noiseGenerator, random.nextLong(), heatFreq,
+        heat = new NoiseWrapper(noiseGenerator, rng.nextLong(), heatFreq,
                 NoiseWrapper.FBM, (int) (0.5f + octaveMultiplier * 5));
-        moisture = new NoiseWrapper(noiseGenerator, random.nextLong(), moistureFreq,
+        moisture = new NoiseWrapper(noiseGenerator, rng.nextLong(), moistureFreq,
                 NoiseWrapper.FBM, (int) (0.5f + octaveMultiplier * 2));
-        climateRidged = new NoiseWrapper(noiseGenerator, random.nextLong(), otherFreq,
+        climateRidged = new NoiseWrapper(noiseGenerator, rng.nextLong(), otherFreq,
                 NoiseWrapper.RIDGED_MULTI, (int) (0.5f + octaveMultiplier * 5));
-        terrainNoise = new NoiseOffset(terrain, terrainRidged).randomizeScales(random, 0.5f);
-        heatNoise = new NoiseOffset(heat, climateRidged).randomizeScales(random, 0.375f);
-        moistureNoise = new NoiseOffset(heat, climateRidged).randomizeScales(random, 0.375f);
+        terrainNoise = new NoiseOffset(terrain, terrainRidged).randomizeScales(rng, 0.5f);
+        heatNoise = new NoiseOffset(heat, climateRidged).randomizeScales(rng, 0.375f);
+        moistureNoise = new NoiseOffset(heat, climateRidged).randomizeScales(rng, 0.375f);
         int diag = height << 1;
         this.buffer = new float[diag << 2];
         this.epsilon = ProjectionTools.simpsonIntegrateHyperellipse(0f, 1f, 0.25f / diag, kappa);
