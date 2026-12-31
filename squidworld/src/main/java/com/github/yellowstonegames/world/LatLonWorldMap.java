@@ -240,13 +240,11 @@ public class LatLonWorldMap extends WorldMapGenerator {
         ArrayTools.set(Base.BASE86.floatSplitExact2D(parts[i++], "\t", " "), moistureData);
         landData.decompressInto(parts[i++]);
         ArrayTools.set(Base.BASE86.intSplit2D(parts[i++], "\t", " "), heightCodeData);
+        terrainCombined = INoise.Serializer.deserialize(parts[i++]);
+        heatCombined = INoise.Serializer.deserialize(parts[i++]);
+        moistureCombined = INoise.Serializer.deserialize(parts[i++]);
 
         // Fields of this class:
-        terrainRidged = new NoiseWrapper().stringDeserialize(parts[i++]);
-        terrain =  new NoiseWrapper().stringDeserialize(parts[i++]);
-        heat =          new NoiseWrapper().stringDeserialize(parts[i++]);
-        moisture =      new NoiseWrapper().stringDeserialize(parts[i++]);
-        climateRidged =   new NoiseWrapper().stringDeserialize(parts[i++]);
         minHeat0 = Base.BASE86.readFloatExact(parts[i++]);
         maxHeat0 = Base.BASE86.readFloatExact(parts[i++]);
         minHeat1 = Base.BASE86.readFloatExact(parts[i++]);
@@ -256,9 +254,6 @@ public class LatLonWorldMap extends WorldMapGenerator {
         xPositions = Base.BASE86.floatSplitExact2D(parts[i++], "\t", " ");
         yPositions = Base.BASE86.floatSplitExact2D(parts[i++], "\t", " ");
         zPositions = Base.BASE86.floatSplitExact2D(parts[i++], "\t", " ");
-        terrainCombined = INoise.Serializer.deserialize(parts[i++]);
-        heatCombined = INoise.Serializer.deserialize(parts[i++]);
-        moistureCombined = INoise.Serializer.deserialize(parts[i++]);
     }
 
     /**
@@ -304,13 +299,11 @@ public class LatLonWorldMap extends WorldMapGenerator {
         b.appendJoinedExact2D(sb, "\t", " ", moistureData).append('\n');
         sb.append(landData.toCompressedString()).append('\n');
         b.appendJoined2D(sb, "\t", " ", heightCodeData).append('\n');
+        sb.append(INoise.Serializer.serialize(terrainCombined)).append('\n');
+        sb.append(INoise.Serializer.serialize(heatCombined)).append('\n');
+        sb.append(INoise.Serializer.serialize(moistureCombined)).append('\n');
 
         // Fields of this class:
-        sb.append(terrainRidged.stringSerialize()).append('\n');
-        sb.append(terrain .stringSerialize()).append('\n');
-        sb.append(heat         .stringSerialize()).append('\n');
-        sb.append(moisture     .stringSerialize()).append('\n');
-        sb.append(climateRidged  .stringSerialize()).append('\n');
         b.appendUnsigned(sb, minHeat0).append('\n');
         b.appendUnsigned(sb, maxHeat0).append('\n');
         b.appendUnsigned(sb, minHeat1).append('\n');
@@ -320,9 +313,6 @@ public class LatLonWorldMap extends WorldMapGenerator {
         b.appendJoinedExact2D(sb, "\t", " ", xPositions).append('\n');
         b.appendJoinedExact2D(sb, "\t", " ", yPositions).append('\n');
         b.appendJoinedExact2D(sb, "\t", " ", zPositions).append('\n');
-        sb.append(INoise.Serializer.serialize(terrainCombined)).append('\n');
-        sb.append(INoise.Serializer.serialize(heatCombined)).append('\n');
-        sb.append(INoise.Serializer.serialize(moistureCombined));
 
         return sb.toString();
     }

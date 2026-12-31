@@ -202,7 +202,7 @@ public class MimicWorldMap extends EllipticalWorldMap {
         super(width, height, serialized);
         String[] parts = TextTools.split(serialized, "\n");
 
-        int i = 49;
+        int i = 44;
         // WorldMapGenerator's many fields were mostly already read.
         // The fields of this class:
         earth = Region.decompress(parts[i++]);
@@ -254,13 +254,11 @@ public class MimicWorldMap extends EllipticalWorldMap {
         b.appendJoinedExact2D(sb, "\t", " ", moistureData).append('\n');
         sb.append(landData.toCompressedString()).append('\n');
         b.appendJoined2D(sb, "\t", " ", heightCodeData).append('\n');
+        sb.append(INoise.Serializer.serialize(terrainCombined)).append('\n');
+        sb.append(INoise.Serializer.serialize(heatCombined)).append('\n');
+        sb.append(INoise.Serializer.serialize(moistureCombined)).append('\n');
 
         // Fields of this class:
-        sb.append(terrainRidged.stringSerialize()).append('\n');
-        sb.append(terrain .stringSerialize()).append('\n');
-        sb.append(heat         .stringSerialize()).append('\n');
-        sb.append(moisture     .stringSerialize()).append('\n');
-        sb.append(climateRidged  .stringSerialize()).append('\n');
         b.appendUnsigned(sb, minHeat0).append('\n');
         b.appendUnsigned(sb, maxHeat0).append('\n');
         b.appendUnsigned(sb, minHeat1).append('\n');
@@ -271,9 +269,6 @@ public class MimicWorldMap extends EllipticalWorldMap {
         b.appendJoinedExact2D(sb, "\t", " ", yPositions).append('\n');
         b.appendJoinedExact2D(sb, "\t", " ", zPositions).append('\n');
         b.appendJoined(sb, " ", edges).append('\n');
-        sb.append(INoise.Serializer.serialize(terrainCombined)).append('\n');
-        sb.append(INoise.Serializer.serialize(heatCombined)).append('\n');
-        sb.append(INoise.Serializer.serialize(moistureCombined)).append('\n');
         sb.append(earth.toCompressedString()).append('\n');
         sb.append(earthOriginal.toCompressedString()).append('\n');
         sb.append(coast.toCompressedString()).append('\n');
