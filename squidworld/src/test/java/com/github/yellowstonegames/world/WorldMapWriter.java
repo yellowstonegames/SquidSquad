@@ -45,8 +45,8 @@ public class WorldMapWriter extends ApplicationAdapter {
 
 //    private static final int width = 1920, height = 1080;
 //    private static int width = 256, height = 256; // localMimic
-//    private static final int width = 400, height = 400;
-    private static final int width = 512, height = 256; // mimic, elliptical
+    private static final int width = 400, height = 400;
+//    private static final int width = 512, height = 256; // mimic, elliptical
 //    private static final int width = 256, height = 128; // mimic, elliptical
 //    private static final int width = 2048, height = 1024; // mimic, elliptical
 //    private static final int width = 128, height = 128; // space view, localMimic
@@ -75,7 +75,7 @@ public class WorldMapWriter extends ApplicationAdapter {
 
     private Thesaurus thesaurus;
 
-    private final boolean classNameMode = false;
+    private final boolean classNameMode = true;
     private String makeName(final Thesaurus thesaurus)
     {
         return StringTools.capitalize(thesaurus.makePlantName(Language.MALAY).replaceAll("'s", "")).replaceAll("\\W", "");
@@ -130,7 +130,8 @@ public class WorldMapWriter extends ApplicationAdapter {
 
 //        noise = new CyclicNoise(seed, 4, 1.9f);
 //        noise = new NoiseWrapper(new FoamNoise(seed), seed, 1.6f, NoiseWrapper.FBM, 1);
-        noise = new NoiseWrapper(new VroomNoise(seed), seed, 1.6f, NoiseWrapper.FBM, 1);
+//        noise = new NoiseWrapper(new VroomNoise(seed), seed, 1.6f, NoiseWrapper.FBM, 1);
+        noise = new BasicHashNoise((int)seed, new FlawedPointHash.FlowerHash(seed));
 //        noise = new NoiseWrapper(new HoneyNoise(seed), seed, 0.9f, NoiseWrapper.FBM, 1);
 //        noise = new NoiseWrapper(new PerlueNoise(seed), seed, 1.2f, NoiseWrapper.FBM, 1);
 //        noise = new NoiseWrapper(new PerlinNoise(seed), seed, 1.5f, NoiseWrapper.FBM, 1);
@@ -143,28 +144,31 @@ public class WorldMapWriter extends ApplicationAdapter {
 //        else
 
         WorldMapGenerator[] generators =
-            {
-//                new StretchWorldMap(seed, width / cellWidth << AA, height / cellHeight << AA, noise, 2f),
-                new HyperellipticalWorldMap(seed, width / cellWidth << AA, height / cellHeight << AA, noise, 2f, 0.0625f, 2.5f),
-            };
 //            {
-//                new MimicLocalMap(seed, noise, 2f),
-//                new LocalMap(seed, width / cellWidth << AA, height / cellHeight << AA, noise, 2f),
-//                new DiagonalWorldMap(seed, width / cellWidth << AA, noise, 2f),
-//                new GlobeMap(seed, width / cellWidth << AA, height / cellHeight << AA, noise, 2f),
-//                new RotatingGlobeMap(seed, width / cellWidth << AA, height / cellHeight << AA, noise, 1.25f),
-//
-//                new MimicWorldMap(seed, noise, 2f),
-//                new TilingWorldMap(seed, width * 2 / cellWidth << AA, height / cellHeight << AA, noise, 2f),
-//                new RoundSideWorldMap(seed, width * 2 / cellWidth << AA, height / cellHeight << AA, noise, 2f),
-//                new HexagonalWorldMap(seed, width * 2 / cellWidth << AA, height / cellHeight << AA, noise, 2f),
-//                new HyperellipticalWorldMap(seed, width * 2 / cellWidth << AA, height / cellHeight << AA, noise, 2f, 0.0625f, 2.5f),
-//                new EllipticalWorldMap(seed, width * 2 / cellWidth << AA, height / cellHeight << AA, noise, 2f),
-//                new LatLonWorldMap(seed, width * 2 / cellWidth << AA, height / cellHeight << AA, noise, 2f),
-//                new StretchWorldMap(seed, width * 2 / cellWidth << AA, height / cellHeight << AA, noise, 2f),
+//                new StretchWorldMap(seed, width / cellWidth << AA, height / cellHeight << AA, noise, 2f),
+//                new HyperellipticalWorldMap(seed, width / cellWidth << AA, height / cellHeight << AA, noise, 2f, 0.0625f, 2.5f),
 //            };
+            {
+                new MimicLocalMap(seed, noise, 2f),
+                new LocalMap(seed, width / cellWidth << AA, height / cellHeight << AA, noise, 2f),
+                new DiagonalWorldMap(seed, width / cellWidth << AA, noise, 2f),
+                new GlobeMap(seed, width / cellWidth << AA, height / cellHeight << AA, noise, 2f),
+                new RotatingGlobeMap(seed, width / cellWidth << AA, height / cellHeight << AA, noise, 1.25f),
+
+                new MimicWorldMap(seed, noise, 2f),
+                new TilingWorldMap(seed, width * 2 / cellWidth << AA, height / cellHeight << AA, noise, 2f),
+                new RoundSideWorldMap(seed, width * 2 / cellWidth << AA, height / cellHeight << AA, noise, 2f),
+                new HexagonalWorldMap(seed, width * 2 / cellWidth << AA, height / cellHeight << AA, noise, 2f),
+                new HyperellipticalWorldMap(seed, width * 2 / cellWidth << AA, height / cellHeight << AA, noise, 2f, 0.0625f, 2.5f),
+                new EllipticalWorldMap(seed, width * 2 / cellWidth << AA, height / cellHeight << AA, noise, 2f),
+                new LatLonWorldMap(seed, width * 2 / cellWidth << AA, height / cellHeight << AA, noise, 2f),
+                new StretchWorldMap(seed, width * 2 / cellWidth << AA, height / cellHeight << AA, noise, 2f),
+            };
         for (int g = 0; g < generators.length; g++) {
             world = generators[g];
+            world.setTerrainNoise(new NoiseWrapper(noise, 2.1f, NoiseWrapper.FBM, 8));
+            world.setHeatNoise(new NoiseWrapper(noise, 1.9f, NoiseWrapper.FBM, 5));
+            world.setTerrainNoise(new NoiseWrapper(noise, 2.1f, NoiseWrapper.FBM, 3));
 //        wmv = new DetailedWorldMapView(world);
             wmv = new BlendedWorldMapView(world);
 //        wmv = new SimpleWorldMapView(world);
