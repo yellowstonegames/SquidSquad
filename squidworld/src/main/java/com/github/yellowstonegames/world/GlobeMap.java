@@ -17,7 +17,6 @@
 package com.github.yellowstonegames.world;
 
 import com.github.tommyettinger.digital.*;
-import com.github.tommyettinger.random.DistinctRandom;
 import com.github.tommyettinger.random.FlowRandom;
 import com.github.yellowstonegames.grid.INoise;
 import com.github.yellowstonegames.grid.Noise;
@@ -153,21 +152,20 @@ public class GlobeMap extends WorldMapGenerator {
         zPositions = new float[width][height];
         edges = new int[height << 1];
 
-        DistinctRandom random = new DistinctRandom(noiseGenerator.getSeed());
-        this.terrainRidged = new NoiseWrapper(noiseGenerator, random.nextLong(), terrainFreq,
+        this.terrainRidged = new NoiseWrapper(noiseGenerator, rng.nextLong(), terrainFreq,
             NoiseWrapper.RIDGED_MULTI, (int) (0.5f + octaveMultiplier * 8));
-        this.terrain = new NoiseWrapper(noiseGenerator, random.nextLong(), terrainLayeredFreq,
+        this.terrain = new NoiseWrapper(noiseGenerator, rng.nextLong(), terrainLayeredFreq,
             NoiseWrapper.FBM, (int) (0.5f + octaveMultiplier * 3));
-        this.heat = new NoiseWrapper(noiseGenerator, random.nextLong(), heatFreq,
+        this.heat = new NoiseWrapper(noiseGenerator, rng.nextLong(), heatFreq,
             NoiseWrapper.FBM, (int) (0.5f + octaveMultiplier * 2));
-        this.moisture = new NoiseWrapper(noiseGenerator, random.nextLong(), moistureFreq,
+        this.moisture = new NoiseWrapper(noiseGenerator, rng.nextLong(), moistureFreq,
             NoiseWrapper.FBM, (int) (0.5f + octaveMultiplier * 2));
-        this.climateRidged = new NoiseWrapper(noiseGenerator, random.nextLong(), otherFreq,
+        this.climateRidged = new NoiseWrapper(noiseGenerator, rng.nextLong(), otherFreq,
             NoiseWrapper.RIDGED_MULTI, (int) (0.5f + octaveMultiplier * 5f));
 
-        terrainNoise = new NoiseOffset(terrain, terrainRidged).randomizeScales(random, 0.5f);
-        heatNoise = new NoiseOffset(heat, climateRidged).randomizeScales(random, 0.375f);
-        moistureNoise = new NoiseOffset(heat, climateRidged).randomizeScales(random, 0.375f);
+        terrainNoise = new NoiseOffset(terrain, terrainRidged).randomizeScales(rng, 0.5f);
+        heatNoise = new NoiseOffset(heat, climateRidged).randomizeScales(rng, 0.375f);
+        moistureNoise = new NoiseOffset(heat, climateRidged).randomizeScales(rng, 0.375f);
     }
 
     /**
@@ -189,38 +187,35 @@ public class GlobeMap extends WorldMapGenerator {
      * @param initialSeed      the seed for the FlowRandom this uses; this may also be set per-call to generate
      * @param mapWidth         the width of the map(s) to generate; cannot be changed later
      * @param mapHeight        the height of the map(s) to generate; cannot be changed later
-     * @param terrainRidgedNoise a Noise generator (or subclass) that will be used to generate ridged terrain
-     * @param terrainNoise a Noise generator (or subclass) that will be used to generate general terrain
-     * @param heatNoise a Noise generator (or subclass) that will be used to generate heat values
-     * @param moistureNoise a Noise generator (or subclass) that will be used to generate moisture values
-     * @param climateRidgedNoise a Noise generator (or subclass) that will be used to generate ridges
+     * @param terrainRidged    any INoise generator that will be used to generate ridged terrain
+     * @param terrain          any INoise generator that will be used to generate general terrain
+     * @param heat             any INoise generator that will be used to generate heat values
+     * @param moisture         any INoise generator that will be used to generate moisture values
+     * @param climateRidged    any INoise generator that will be used to generate ridges
      * @param octaveMultiplier used to adjust the level of detail, with 0.5f at the bare-minimum detail and 1f normal
      */
-    public GlobeMap(long initialSeed, int mapWidth, int mapHeight, INoise terrainRidgedNoise, INoise terrainNoise,
-                    INoise heatNoise, INoise moistureNoise, INoise climateRidgedNoise, float octaveMultiplier) {
+    public GlobeMap(long initialSeed, int mapWidth, int mapHeight, INoise terrainRidged, INoise terrain,
+                    INoise heat, INoise moisture, INoise climateRidged, float octaveMultiplier) {
         super(initialSeed, mapWidth, mapHeight);
         xPositions = new float[width][height];
         yPositions = new float[width][height];
         zPositions = new float[width][height];
         edges = new int[height << 1];
 
-        this.terrainRidged = new NoiseWrapper(terrainRidgedNoise, terrainFreq,
+        this.terrainRidged = new NoiseWrapper(terrainRidged, terrainFreq,
             NoiseWrapper.RIDGED_MULTI, (int) (0.5f + octaveMultiplier * 8));
-        this.terrain = new NoiseWrapper(terrainNoise, terrainLayeredFreq,
+        this.terrain = new NoiseWrapper(terrain, terrainLayeredFreq,
             NoiseWrapper.FBM, (int) (0.5f + octaveMultiplier * 3));
-        this.heat = new NoiseWrapper(heatNoise, heatFreq,
+        this.heat = new NoiseWrapper(heat, heatFreq,
             NoiseWrapper.FBM, (int) (0.5f + octaveMultiplier * 2));
-        this.moisture = new NoiseWrapper(moistureNoise, moistureFreq,
+        this.moisture = new NoiseWrapper(moisture, moistureFreq,
             NoiseWrapper.FBM, (int) (0.5f + octaveMultiplier * 2));
-        this.climateRidged = new NoiseWrapper(climateRidgedNoise, otherFreq,
+        this.climateRidged = new NoiseWrapper(climateRidged, otherFreq,
             NoiseWrapper.RIDGED_MULTI, (int) (0.5f + octaveMultiplier * 5f));
 
-        DistinctRandom random = new DistinctRandom(terrainNoise.getSeed());
-        this.terrainNoise = new NoiseOffset(terrain, terrainRidged).randomizeScales(random, 0.5f);
-        random.setSeed(heatNoise.getSeed());
-        this.heatNoise = new NoiseOffset(heat, climateRidged).randomizeScales(random, 0.375f);
-        random.setSeed(moistureNoise.getSeed());
-        this.moistureNoise = new NoiseOffset(heat, climateRidged).randomizeScales(random, 0.375f);
+        terrainNoise = new NoiseOffset(terrain, terrainRidged).randomizeScales(rng, 0.5f);
+        heatNoise = new NoiseOffset(heat, climateRidged).randomizeScales(rng, 0.375f);
+        moistureNoise = new NoiseOffset(heat, climateRidged).randomizeScales(rng, 0.375f);
     }
 
     /**
