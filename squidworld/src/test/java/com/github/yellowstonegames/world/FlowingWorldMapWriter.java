@@ -164,7 +164,7 @@ public class FlowingWorldMapWriter extends ApplicationAdapter {
 //        iNoise = new DualMutantNoiseWrapper(new NoiseWrapper(new FoamNoise(seed), seed, 1.6f, NoiseWrapper.FBM, 1));
 //        iNoise = new DualMutantNoiseWrapper(new NoiseWrapper(new VroomNoise(seed), seed, 1.6f, NoiseWrapper.FBM, 1));
 //        iNoise = new DualMutantNoiseWrapper(new NoiseWrapper(new CyclicNoise(seed, 5, 3f), seed, 0.75f, NoiseWrapper.FBM, 1));
-        iNoise = new DualMutantNoiseWrapper(new HuskyNoise(seed, 1, 4f));
+//        iNoise = new DualMutantNoiseWrapper(new HuskyNoise(seed, 1, 4f));
 //        iNoise = new DualMutantNoiseWrapper(new PuffyNoise(seed, 3, 3f));
 //        iNoise = new DualMutantNoiseWrapper(new CyclicNoise(seed, 3, 2.7f)); SPEED *= 0.75f;
 //        iNoise = new DualMutantNoiseWrapper(new SorbetNoise(seed, 2, 3f)); SPEED *= 0.75f;
@@ -183,6 +183,8 @@ public class FlowingWorldMapWriter extends ApplicationAdapter {
 //                f -> (float)(Math.pow(2f, f) - 1.25f) * (4f/3f))); // between ms and ms
 //        iNoise = new DualMutantNoiseWrapper(new Noise((int) seed, 1f, Noise.SIMPLEX, 1)); // between 31682ms and 36851ms
 
+        iNoise = new DualMutantNoiseWrapper(new NoiseWrapper(new BasicHashNoise((int)seed, new FlawedPointHash.FlowerHash(seed)), 1.4f, NoiseWrapper.FBM, 5));
+
 //        ((NoiseWrapper)iNoise.noise).setFractalSpiral(true);
 
         if(GLOBE_SPIN)
@@ -191,6 +193,10 @@ public class FlowingWorldMapWriter extends ApplicationAdapter {
             world = new EllipticalWorldMap(seed, width, height, iNoise, 0.6f);
 //            world = new RoundSideWorldMap(seed, width, height, iNoise, 0.7f);
 //            world = new HyperellipticalWorldMap(seed, width, height, iNoise, 0.6f, 0f, 2.5f);
+
+        world.setTerrainNoise(iNoise);
+        world.setMoistureNoise(iNoise);
+        world.setHeatNoise(iNoise);
 
         path = "out/worldsFlowing/" + date + "/" +
                 world.getClass().getSimpleName() + iNoise.basis.getTag() + (SHADOW ? "_shadow/" : "/");
