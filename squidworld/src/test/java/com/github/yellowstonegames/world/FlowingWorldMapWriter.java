@@ -73,7 +73,7 @@ public class FlowingWorldMapWriter extends ApplicationAdapter {
     // Looks strange at the edges.
 
     private static final boolean FLOWING_LAND = true;
-    private static final boolean GLOBE_SPIN = true;
+    private static final boolean GLOBE_SPIN = false;
     private static final boolean ALIEN_COLORS = false;
     private static final boolean SHADOW = false;
 

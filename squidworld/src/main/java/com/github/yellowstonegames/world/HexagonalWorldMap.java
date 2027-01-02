@@ -362,6 +362,8 @@ public class HexagonalWorldMap extends WorldMapGenerator {
             maxWet = Float.NEGATIVE_INFINITY;
             cacheA = stateA;
             cacheB = stateB;
+            ArrayTools.fill(heatData, 0f);
+            ArrayTools.fill(moistureData, 0f);
             fresh = true;
         }
         rng.setState(stateA, stateB);

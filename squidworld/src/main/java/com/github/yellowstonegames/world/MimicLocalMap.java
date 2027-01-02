@@ -16,10 +16,7 @@
 
 package com.github.yellowstonegames.world;
 
-import com.github.tommyettinger.digital.Base;
-import com.github.tommyettinger.digital.Hasher;
-import com.github.tommyettinger.digital.MathTools;
-import com.github.tommyettinger.digital.TextTools;
+import com.github.tommyettinger.digital.*;
 import com.github.yellowstonegames.grid.INoise;
 import com.github.yellowstonegames.grid.Noise;
 import com.github.yellowstonegames.grid.Region;
@@ -310,6 +307,8 @@ public class MimicLocalMap extends LocalMap {
             maxWet = Float.NEGATIVE_INFINITY;
             cacheA = stateA;
             cacheB = stateB;
+            ArrayTools.fill(heatData, 0f);
+            ArrayTools.fill(moistureData, 0f);
             fresh = true;
         }
         rng.setState(stateA, stateB);

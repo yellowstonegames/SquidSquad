@@ -415,6 +415,8 @@ public class GlobeMap extends WorldMapGenerator {
             maxWet = Float.NEGATIVE_INFINITY;
             cacheA = stateA;
             cacheB = stateB;
+            ArrayTools.fill(heatData, 0f);
+            ArrayTools.fill(moistureData, 0f);
             fresh = true;
         }
         rng.setState(stateA, stateB);
@@ -523,7 +525,7 @@ public class GlobeMap extends WorldMapGenerator {
 
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
-                heatData[x][y] = (h = ((heatData[x][y] - minHeat1) * heatDiff));
+                heatData[x][y] = (h = (heatData[x][y] - minHeat1) * heatDiff);
                 moistureData[x][y] = (temp = (moistureData[x][y] - minWet0) * wetDiff);
                 if (fresh) {
                     qs = Math.min(qs, h);
